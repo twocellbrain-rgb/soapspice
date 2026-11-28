@@ -7,8 +7,8 @@ export function HookScene() {
     <motion.div {...sceneMotion} style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '3vh', padding: '0 4vh' }}>
       <motion.img src={logoNoBg} alt="SoapSpice" initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease: EASE }} style={{ height: '7vh' }} />
       <ImageWindow src={IMG('mango-coral-swirl-cover.jpeg')} size="44vh" delay={0.3}>
-        <Annotation x={40} y={60} label="Coral ribbon" side="left" color="var(--coral)" delay={0.9} />
-        <Annotation x={66} y={74} label="Mango ribbon" side="right" color="var(--mango)" delay={3.55} />
+        <Annotation x={42} y={54} label="Coral ribbon" side="left" color="var(--coral)" delay={0.9} />
+        <Annotation x={56} y={58} label="Mango ribbon" side="right" color="var(--mango)" delay={3.55} />
       </ImageWindow>
       <div style={{ textAlign: 'center' }}>
         <Kicker delay={0.9}>Cold-process recipe</Kicker>

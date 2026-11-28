@@ -13,37 +13,40 @@ export function Annotation({ x, y, label, side = 'right', up = false, color = 'v
       initial={{ opacity: 0 }}
       animate={{ opacity: [0, 1, 1, 0] }}
       transition={{ delay, duration, times: [0, 0.1, 0.82, 1], ease: 'easeInOut' }}
-      style={{ position: 'absolute', left: `${x}%`, top: `${y}%`, width: 0, height: 0, zIndex: 5, pointerEvents: 'none' }}
+      style={{ position: 'absolute', inset: 0, zIndex: 5, pointerEvents: 'none' }}
     >
       <motion.div
         initial={{ scale: 0, opacity: 0 }}
         animate={{ scale: [0, 1.6, 1], opacity: 1 }}
         transition={{ delay, duration: 0.6, ease: EASE }}
-        style={{ position: 'absolute', left: '-0.9vh', top: '-0.9vh', width: '1.8vh', height: '1.8vh', borderRadius: '50%', background: color, border: '0.35vh solid var(--paper)', boxShadow: '0 0.4vh 1.2vh rgba(20,60,59,.35)' }}
+        style={{ position: 'absolute', left: `${x}%`, top: `${y}%`, translate: '-50% -50%', width: '1.8vh', height: '1.8vh', borderRadius: '50%', background: color, border: '0.35vh solid var(--paper)', boxShadow: '0 0.4vh 1.2vh rgba(20,60,59,.35)' }}
       />
       <motion.div
         initial={{ scale: 0.6, opacity: 0.8 }}
         animate={{ scale: [0.6, 2.6], opacity: [0.7, 0] }}
         transition={{ delay: delay + 0.2, duration: 1.6, repeat: Infinity, repeatDelay: 0.4, ease: 'easeOut' }}
-        style={{ position: 'absolute', left: '-1.4vh', top: '-1.4vh', width: '2.8vh', height: '2.8vh', borderRadius: '50%', border: `0.25vh solid ${color}` }}
+        style={{ position: 'absolute', left: `${x}%`, top: `${y}%`, translate: '-50% -50%', width: '2.8vh', height: '2.8vh', borderRadius: '50%', border: `0.25vh solid ${color}` }}
       />
       <motion.div
         initial={{ scaleX: 0 }}
         animate={{ scaleX: 1 }}
         transition={{ delay: delay + 0.25, duration: 0.5, ease: EASE }}
-        style={{ position: 'absolute', top: up ? '-5vh' : '-0.15vh', left: side === 'right' ? 0 : '-6vh', width: '6vh', height: '0.3vh', background: 'var(--paper)', transformOrigin: side === 'right' ? 'left' : 'right', boxShadow: '0 0 0.6vh rgba(20,60,59,.4)' }}
+        style={{ position: 'absolute', top: `calc(${y}% - 0.15vh)`, left: side === 'right' ? `${x}%` : `calc(${x}% - 6vh)`, width: '6vh', height: '0.3vh', background: 'var(--paper)', transformOrigin: side === 'right' ? 'left' : 'right', boxShadow: '0 0 0.6vh rgba(20,60,59,.4)' }}
       />
       {up && (
         <motion.div initial={{ scaleY: 0 }} animate={{ scaleY: 1 }} transition={{ delay: delay + 0.1, duration: 0.3 }}
-          style={{ position: 'absolute', left: '-0.15vh', top: '-5vh', width: '0.3vh', height: '5vh', background: 'var(--paper)', transformOrigin: 'bottom' }} />
+          style={{ position: 'absolute', left: `calc(${x}% - 0.15vh)`, top: `calc(${y}% - 5vh)`, width: '0.3vh', height: '5vh', background: 'var(--paper)', transformOrigin: 'bottom' }} />
       )}
       <motion.div
         initial={{ opacity: 0, x: dir * -12, scale: 0.9 }}
         animate={{ opacity: 1, x: 0, scale: 1 }}
         transition={{ delay: delay + 0.45, duration: 0.45, ease: EASE }}
         style={{
-          position: 'absolute', top: up ? '-7.1vh' : '-2.1vh', whiteSpace: 'nowrap',
-          [side === 'right' ? 'left' : 'right']: '6vh',
+          position: 'absolute', top: `calc(${y}% - ${up ? '7.1vh' : '2.1vh'})`, whiteSpace: 'normal',
+          left: side === 'right' ? `calc(${x}% + 6vh)` : undefined,
+          right: side === 'left' ? `calc(100% - ${x}% + 6vh)` : undefined,
+          maxWidth: side === 'right' ? `calc(100% - ${x}% - 7vh)` : `calc(${x}% - 7vh)`,
+          boxSizing: 'border-box',
           background: 'var(--paper)', color: 'var(--teal)', padding: '0.9vh 1.6vh', borderRadius: '2vh',
           fontWeight: 700, fontSize: '1.95vh', borderLeft: side === 'right' ? `0.7vh solid ${color}` : undefined,
           borderRight: side === 'left' ? `0.7vh solid ${color}` : undefined, boxShadow: '0 0.8vh 2vh rgba(20,60,59,.18)',
