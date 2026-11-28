@@ -113,9 +113,33 @@ export default function PublishedSoapmakingPostPage() {
                       <caption>Ingredients for one batch</caption>
                       <thead><tr><th scope="col">Ingredient</th><th scope="col">Amount</th><th scope="col">Oil share</th></tr></thead>
                       <tbody>
-                        {post.recipeDetails.formula.map((item) => (
+                        {post.recipeDetails.formula.map((item, formulaIndex) => (
                           <tr key={item.name}>
-                            <th scope="row">{item.name}{item.note && <small>{item.note}</small>}</th>
+                            <th scope="row">
+                              {item.name}{item.note && <small>{item.note}</small>}
+                              {post.recipeDetails?.showIngredientAmazonLinks && item.amazonSearchTerm && (() => {
+                                const ingredientLink = getAmazonLink(
+                                  `soapspice-post-${post.slug}-formula-${formulaIndex}`,
+                                  item.amazonSearchTerm,
+                                );
+                                return (
+                                  <span className="scp-ingredient-amazon-wrap">
+                                    <a
+                                      className="scp-ingredient-amazon"
+                                      href={ingredientLink.href}
+                                      target="_blank"
+                                      rel={ingredientLink.isAffiliate ? 'sponsored nofollow noopener' : 'nofollow noopener'}
+                                      referrerPolicy="strict-origin-when-cross-origin"
+                                      aria-label={`Search Amazon for ${item.name}${ingredientLink.isAffiliate ? ', affiliate link' : ''} (opens in a new tab)`}
+                                      data-testid={`link-amazon-formula-${post.slug}-${formulaIndex + 1}`}
+                                    >
+                                      Find on Amazon
+                                    </a>
+                                    {ingredientLink.isAffiliate && <small className="scp-ingredient-affiliate">Affiliate link</small>}
+                                  </span>
+                                );
+                              })()}
+                            </th>
                             <td>{item.amount}</td>
                             <td>{item.oilShare ?? '—'}</td>
                           </tr>

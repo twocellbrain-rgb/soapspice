@@ -144,7 +144,7 @@ test('generated sitemap includes every indexable canonical page and excludes ses
   assert.equal(new Set(urls).size, urls.length);
   assert.equal(lastmods.length, urls.length);
   assert.ok(lastmods.every(date => /^\d{4}-\d{2}-\d{2}$/.test(date)));
-  assert.deepEqual([...new Set(lastmods)], ['2026-11-24'], 'keep sitemap dates aligned with the latest meaningful public content update');
+  assert.deepEqual([...new Set(lastmods)], ['2026-11-28'], 'keep sitemap dates aligned with the latest meaningful public content update');
   for (const route of staticPaths.filter(route => !indexablePaths.includes(route))) {
     assert.ok(!urls.includes(pageSeo(route).canonical), route);
   }
@@ -410,7 +410,7 @@ test('Caribbean sunset layered recipe is indexable and uses one Amazon article l
   assert.ok(article.indexOf('id="post-shopping"') > article.indexOf('</article>'));
   const schema = JSON.parse(article.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
   assert.ok(schema['@graph'].some(entity => entity['@type'] === 'Article' && entity.headline === post.title && entity.image === seo.image));
-  assert.ok(sitemapXml().includes('<lastmod>2026-11-24</lastmod>'));
+  assert.ok(sitemapXml().includes('<lastmod>2026-11-28</lastmod>'));
 
   const heroImage = await readFile(new URL('images/caribbean-sunset-layered-soap.jpg', output));
   assert.deepEqual([...heroImage.subarray(0, 3)], [0xff, 0xd8, 0xff]);
@@ -1423,6 +1423,65 @@ test('Cranberry Velvet Christmas recipe includes its formula, fragrance cautions
   assert.ok(article.includes('sponsored nofollow noopener'));
   assert.ok(!article.includes('data-testid="link-amazon-ingredient-'));
   assert.ok(!article.includes('data-testid="link-amazon-equipment-'));
+
+  const images = [
+    post.image,
+    ...post.body.flatMap(section => [
+      ...(section.images ?? []),
+      ...(section.steps ?? []).flatMap(step => typeof step === 'string' ? [] : step.images ?? []),
+    ]),
+  ];
+  assert.equal(images.length, 9, 'the cover and all eight process illustrations should be included');
+  assert.equal(new Set(images.map(image => image.src)).size, 9, 'all nine distinct PDF images should be used once');
+  for (const image of images) {
+    assert.ok(article.includes(`src="${image.src}"`), `Image should appear in the rendered recipe: ${image.src}`);
+    await readFile(new URL(`.${image.src}`, output));
+  }
+});
+
+test('Evergreen Christmas ombre recipe includes all PDF images and subtle affiliate searches for each ingredient', async () => {
+  const post = publishedSoapmakingPosts.find(entry => entry.slug === 'pine-scented-evergreen-ombre-christmas-soap');
+  assert.ok(post, 'the uploaded evergreen ombre recipe should be published');
+  const route = `/recipes/${post.slug}`;
+  assert.ok(indexablePaths.includes(route));
+  assert.ok(staticPaths.includes(route));
+  assert.ok((await readFile(new URL('sitemap.xml', output), 'utf8')).includes(pageSeo(route).canonical));
+
+  const article = await htmlFor(route);
+  const seo = pageSeo(route);
+  assert.equal(seo.title, 'Evergreen Ombré Christmas Soap Recipe | SoapSpice');
+  assert.ok(seo.description.length >= 130 && seo.description.length <= 160);
+  assert.equal(seo.canonical, `https://soapspice.com${route}/`);
+  assert.equal(seo.image, 'https://soapspice.com/images/evergreen-ombre-cover.jpeg');
+  for (const phrase of [
+    '500 g',
+    '225 g',
+    '150 g',
+    '100 g',
+    '25 g',
+    '69.52 g',
+    '165.14 g',
+    '15.97 g',
+    '5.32 g',
+    '5.33 g',
+    'V000363',
+    '28.80%',
+    'Category 9',
+    'not a dose target',
+    'current certificate',
+    'never water onto dry NaOH',
+    'do not apply vinegar to skin',
+    '4–6 weeks',
+  ]) assert.ok(article.includes(phrase), `Evergreen ombre recipe guidance missing: ${phrase}`);
+
+  assert.equal((article.match(/data-testid="link-amazon-article-shopping"/g) ?? []).length, 1);
+  assert.equal((article.match(/data-testid="link-amazon-formula-pine-scented-evergreen-ombre-christmas-soap-/g) ?? []).length, post.recipeDetails.formula.length);
+  assert.equal((article.match(/class="scp-ingredient-affiliate"/g) ?? []).length, post.recipeDetails.formula.length);
+  assert.ok(article.includes('Find what you need at Amazon'));
+  assert.ok(article.includes('Find on Amazon'));
+  assert.ok(article.includes('As an Amazon Associate I earn from qualifying purchases.'));
+  assert.ok(article.includes('tag=soapspice1-20'));
+  assert.ok(article.includes('sponsored nofollow noopener'));
 
   const images = [
     post.image,

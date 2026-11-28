@@ -35,8 +35,10 @@ export type PublishedSoapmakingPost = {
       amount: string;
       oilShare?: string;
       note?: string;
+      amazonSearchTerm?: string;
     }>;
     notes: string[];
+    showIngredientAmazonLinks?: boolean;
   };
   body: Array<{
     heading: string;
@@ -3310,6 +3312,244 @@ export const publishedSoapmakingPosts: PublishedSoapmakingPost[] = [
       { id: 'splash-goggles', name: 'Splash goggles', searchTerm: 'chemical splash safety goggles' },
       { id: 'chemical-gloves', name: 'Chemical-resistant gloves', searchTerm: 'chemical resistant gloves sodium hydroxide' },
       { id: 'protective-clothing', name: 'Long sleeves and closed shoes', searchTerm: 'protective clothing chemical resistant soap making' },
+      { id: 'soap-cutter', name: 'Soap cutter or straight blade', searchTerm: 'soap loaf cutter handmade soap' },
+      { id: 'curing-rack', name: 'Nonreactive curing rack', searchTerm: 'wire curing rack handmade soap bars' },
+    ],
+  },
+  {
+    slug: 'pine-scented-evergreen-ombre-christmas-soap',
+    title: 'Pine-Scented Evergreen Ombré Christmas Soap Recipe',
+    seoTitle: 'Evergreen Ombré Christmas Soap Recipe | SoapSpice',
+    seoDescription: 'Make pine-scented evergreen ombré soap with a 500 g cold-process formula, exact fragrance details, three green layers, safety notes, and illustrated steps.',
+    kind: 'recipe',
+    excerpt: 'Build three woodland-green layers in a pine-scented cold-process loaf with a measured 500 g oil formula, exact fragrance identification, and illustrated steps.',
+    publishedAt: '2026-11-28',
+    author: 'SoapSpice',
+    image: {
+      src: '/images/evergreen-ombre-cover.jpeg',
+      alt: 'Three finished evergreen green ombré soap bars arranged with a pine branch',
+      width: 1536,
+      height: 1024,
+      caption: 'Illustration of the intended three-tone evergreen ombré; actual colors and layers will vary.',
+    },
+    recipeDetails: {
+      yield: 'One loaf from 500 g of oils; bar count depends on cut size',
+      oilWeight: '500 g',
+      superfat: '5%',
+      cure: '4–6 weeks',
+      scent: 'Light fragrance, 15.97 g total',
+      validationNote: 'This calculated recipe uses the exact oil blend and Forest Pine fragrance identity named in the supplied guide. Confirm supplier SAP references, NaOH purity, the fragrance product code, and current bar-soap documentation before making; recalculate substitutions.',
+      showIngredientAmazonLinks: true,
+      formula: [
+        { name: 'Olive oil', amount: '225 g', oilShare: '45%', amazonSearchTerm: 'olive oil for cold process soap making' },
+        { name: 'Regular palm oil', amount: '150 g', oilShare: '30%', amazonSearchTerm: 'regular palm oil for cold process soap making' },
+        { name: 'Coconut oil (76°)', amount: '100 g', oilShare: '20%', amazonSearchTerm: '76 degree coconut oil for soap making' },
+        { name: 'Castor oil', amount: '25 g', oilShare: '5%', amazonSearchTerm: 'castor oil for cold process soap making' },
+        { name: 'Sodium hydroxide (NaOH)', amount: '69.52 g', note: 'Calculated at 5% superfat; assumes 100% NaOH purity.', amazonSearchTerm: 'sodium hydroxide beads for soap making' },
+        { name: 'Distilled water', amount: '165.14 g', note: 'Scented calculator output in the supplied recipe.', amazonSearchTerm: 'distilled water for soap making' },
+        { name: 'Forest Pine fragrance oil · Christmas Forest / V000363', amount: '15.97 g', note: 'Use the exact product identified in the guide; verify the current supplier listing and certificate.', amazonSearchTerm: 'Forest Pine Christmas Forest fragrance oil V000363 soap making' },
+        { name: 'Cold-process green cosmetic mica', amount: 'Planned: 0.10 g pale, 0.30 g medium, 0.50 g deep', note: 'Use each amount only within the exact colorant supplier’s permitted rate for its portion.', amazonSearchTerm: 'green mica cold process soap colorant' },
+      ],
+      notes: [
+        'Reserve 5 g olive oil from the measured 225 g for each of the three mica dispersions (15 g total); do not add it as extra oil.',
+        'The supplied guide reports a 28.80% Category 9 maximum for Forest Pine fragrance oil. Confirm the current certificate for the exact V000363 product; this maximum is a ceiling, not a dose target.',
+        'The 15.97 g fragrance amount is the guide’s light-scent setting, not a guarantee of scent strength, personal tolerance, or finished-product certification.',
+        'The water figure is the guide’s calculator output. Recalculate when changing any oil, fragrance, superfat, NaOH purity, or liquid setting.',
+      ],
+    },
+    body: [
+      {
+        heading: 'A quiet evergreen ombré',
+        paragraphs: [
+          'This cold-process design stacks three equal portions of green soap batter from deep forest at the base to pale moss on top. It is a controlled layered pour rather than a fine swirl: the colors are mixed separately, then placed in the mold in sequence.',
+          'The recipe names Forest Pine fragrance oil, identified in the supplied guide as Christmas Forest / V000363. Treat a similarly named scent from another supplier as a different product and verify its current soap-use documentation before substituting.',
+        ],
+        bullets: [
+          '500 g total oils and a 5% superfat',
+          'Three approximately equal batter portions; all three are scented',
+          '15.97 g fragrance split into 5.32 g, 5.32 g, and 5.33 g',
+          'Allow about 60–90 minutes to make, 24–48 hours or longer before unmolding, and 4–6 weeks to cure',
+        ],
+      },
+      {
+        heading: 'Formula and fragrance checks',
+        paragraphs: [
+          'For the exact four-oil blend below, the supplied guide lists 69.52 g sodium hydroxide (NaOH), 165.14 g distilled water, and 15.97 g fragrance at a 5% superfat. The NaOH figure assumes 100% purity. Check the oil type and supplier SAP references, NaOH purity, weights, and fragrance identity before weighing.',
+          'The guide reports a 28.80% Category 9 ceiling for the named Forest Pine fragrance. A supplier’s maximum is not a recommended usage amount. Confirm the current certificate for the exact product and use the calculator’s fragrance screening only as a check—not as finished-product certification.',
+        ],
+        table: {
+          caption: 'Evergreen Christmas ombré soap formula',
+          headers: ['Ingredient or setting', 'Amount'],
+          rows: [
+            ['Olive oil', '225 g (45%)'],
+            ['Regular palm oil', '150 g (30%)'],
+            ['Coconut oil (76°)', '100 g (20%)'],
+            ['Castor oil', '25 g (5%)'],
+            ['Total oils', '500 g'],
+            ['Superfat', '5%'],
+            ['Sodium hydroxide (NaOH)', '69.52 g'],
+            ['Distilled water', '165.14 g'],
+            ['Forest Pine fragrance oil · Christmas Forest / V000363', '15.97 g total'],
+            ['Three fragrance portions', '5.32 g / 5.32 g / 5.33 g'],
+            ['Green cosmetic mica', 'Planned 0.10 g pale, 0.30 g medium, 0.50 g deep'],
+          ],
+        },
+        bullets: [
+          'Use regular palm oil and coconut oil listed as 76°; palm kernel oil and fractionated coconut oil are different ingredients.',
+          'The supplied recipe reports 28.80% as the Category 9 ceiling for the exact fragrance identity. Confirm current supplier documentation; do not treat this maximum as a target.',
+          'Reserve 5 g of the measured olive oil for each mica dispersion. The three dispersions use 15 g total from the 225 g already in the formula.',
+        ],
+      },
+      {
+        heading: 'Equipment and safe preparation',
+        paragraphs: [
+          'Gather calibrated gram scales, a scale suitable for small mica amounts, a thermometer, stainless-steel pot, lye-rated heat-resistant polypropylene pitcher, three batter pitchers, silicone spatulas, an immersion blender, and a nonreactive curing rack. Use a loaf mold with at least 800 g capacity and a soap cutter or straight blade.',
+          'Wear splash goggles, chemical-resistant gloves, long sleeves, and closed shoes. Ventilate the workspace and keep children and pets away. Use dedicated soapmaking tools; avoid aluminum and fragile glass for NaOH and raw soap.',
+          'Weigh 165.14 g distilled water and 69.52 g NaOH separately. Wearing protective equipment, slowly add NaOH to the water while stirring—never water onto dry NaOH. Avoid breathing vapor and let the solution cool securely. If exposure occurs, rinse with running water and follow supplier emergency guidance; do not apply vinegar to skin.',
+        ],
+        images: [
+          {
+            src: '/images/evergreen-ombre-prepare-lye.jpeg',
+            alt: 'A soapmaker in protective gloves slowly adding sodium hydroxide to a lye-safe pitcher',
+            width: 627,
+            height: 627,
+            caption: 'Illustration: add NaOH slowly to water while wearing splash protection.',
+          },
+          {
+            src: '/images/evergreen-ombre-combine-oils.jpeg',
+            alt: 'A soapmaker stirring melted oils in a stainless-steel pot',
+            width: 627,
+            height: 627,
+            caption: 'Illustration: combine the measured oils after fully melting the hard fats.',
+          },
+        ],
+      },
+      {
+        heading: 'Measure the scent and prepare three greens',
+        paragraphs: [
+          'Prepare the mold, fragrance portions, and color dispersions before bringing the batter to trace. Weigh fragrance rather than measuring it in drops. Set the pitchers in darkest-to-lightest order so the pour sequence is clear.',
+        ],
+        steps: [
+          {
+            text: 'Weigh 15.97 g of the exact Forest Pine fragrance. Divide into 5.32 g, 5.32 g, and 5.33 g portions if scenting each layer separately. Cap and label the supplier bottle.',
+            images: [{
+              src: '/images/evergreen-ombre-weigh-scent.jpeg',
+              alt: 'A small cup of fragrance oil being weighed beside the fragrance bottle',
+              width: 627,
+              height: 418,
+              caption: 'Illustration: weigh fragrance precisely on a gram scale.',
+            }],
+          },
+          {
+            text: 'Disperse the planned pale, medium, and deep green mica amounts—0.10 g, 0.30 g, and 0.50 g—with separate 5 g portions of olive oil reserved from the measured 225 g. Keep each color within its supplier’s rate for the batter portion.',
+            images: [{
+              src: '/images/evergreen-ombre-disperse-greens.jpeg',
+              alt: 'Three green color dispersions being stirred in separate cups',
+              width: 627,
+              height: 418,
+              caption: 'Illustration: keep pale, medium, and deep green dispersions separate.',
+            }],
+          },
+          {
+            text: 'Melt and combine the measured oils, fully melting the palm and coconut oils. Aim for oils and lye solution around 38–43°C (100–110°F), with all hard fats fully liquid.',
+          },
+          {
+            text: 'Slowly pour the cooled lye solution into the oils. Keep the blender head submerged and alternate short pulses with hand stirring. Stop at a stable, uniform light trace with no separate oil streaks.',
+            images: [{
+              src: '/images/evergreen-ombre-light-trace.jpeg',
+              alt: 'An immersion blender mixing pale soap batter in a stainless-steel pot',
+              width: 627,
+              height: 418,
+              caption: 'Illustration: stop blending when the batter is emulsified and lightly traced.',
+            }],
+          },
+        ],
+      },
+      {
+        heading: 'Divide, scent, and build the ombré',
+        paragraphs: [
+          'Weigh the batter into three approximately equal portions. Stir one green dispersion into each portion. Keep the lighter batter fluid enough to pour; avoid prolonged blending after the colors are added.',
+          'Add one measured fragrance portion to each color and mix by hand. Place deep green at the base, medium sage in the middle, and pale moss on top. All three portions are scented; none is intended to remain white.',
+        ],
+        steps: [
+          {
+            text: 'Divide the batter into three equal portions. Add the deep, medium, and pale green dispersions, then hand-stir 5.32 g fragrance into each of the first two portions and 5.33 g into the last. Scrape each cup thoroughly.',
+            images: [{
+              src: '/images/evergreen-ombre-divide-color-scent.jpeg',
+              alt: 'Three green soap batter portions in pitchers being stirred and prepared for layering',
+              width: 627,
+              height: 418,
+              caption: 'Illustration: color and scent all three portions before layering.',
+            }],
+          },
+          {
+            text: 'Spread the deep green evenly in the mold. When it can support a gentle pour, add the medium sage over a spatula held close to the surface. Repeat with pale moss. Work in one session; do not wait for the lower layers to develop a dry skin.',
+            images: [{
+              src: '/images/evergreen-ombre-build-layers.jpeg',
+              alt: 'Pale sage batter being poured gently over the deep green base in a loaf mold',
+              width: 627,
+              height: 418,
+              caption: 'Illustration: pour each layer gently over a spatula to protect the bands.',
+            }],
+          },
+          {
+            text: 'Protect the mold from dust and leave it securely at room temperature. Check after 24–48 hours or longer. Wear gloves, unmold only when the loaf releases without denting, and cut bars about 2.5 cm (1 inch) thick with fingers clear of the blade.',
+            images: [{
+              src: '/images/evergreen-ombre-cut-bars.jpeg',
+              alt: 'A soapmaker cutting a firm three-tone green ombré loaf into bars',
+              width: 627,
+              height: 418,
+              caption: 'Illustration: cut the loaf only after it releases and holds its shape.',
+            }],
+          },
+        ],
+      },
+      {
+        heading: 'Cure and assess the finished bars',
+        paragraphs: [
+          'Stand the bars apart on a nonreactive rack in a cool, dry place with airflow for 4–6 weeks, turning periodically. Record the batch date, oil and NaOH lots, supplier purity, fragrance code, temperatures, and exact weights. Do not wrap damp bars tightly or judge the scent from raw batter.',
+          'Assess a fully cured trial for color, scent, hardness, and lather before scaling or gifting. The illustrations show the planned design, not a guaranteed result. If you see oily weeping, unusual liquid pockets, or uncertain measurements, isolate the batch and seek recipe-specific assessment rather than gifting it.',
+        ],
+        table: {
+          caption: 'Common evergreen ombré observations',
+          headers: ['What you notice', 'What to review'],
+          rows: [
+            ['Bands merge together', 'The lower layer may have been too fluid or the next pour too forceful. Work in one session and use a spatula close to the surface.'],
+            ['Layers separate', 'Avoid long pauses and dry interfaces. Do not add unmeasured oil or mica-only lines between layers.'],
+            ['Green shades warm during cure', 'The guide notes tan discoloration for the fragrance. Evaluate cured color rather than adding extra pigment without checking its supplier rate.'],
+            ['Batter thickens after scent', 'If it is smooth and already emulsified, stop powered blending and simplify the design. False trace, ricing, and separation are different problems; do not add unmeasured water, oil, alcohol, or lye.'],
+          ],
+        },
+        bullets: [
+          'A “Light” scent setting does not guarantee mild fragrance or individual tolerance. Assess and label the finished soap accurately.',
+          'If changing or omitting fragrance, recalculate the batch and verify the liquid setting rather than mixing figures from different recipe sheets.',
+          'Allow extra time before holiday gifting so the soap can cure and you can assess a finished bar.',
+        ],
+      },
+    ],
+    ingredients: [
+      { id: 'olive-oil', name: 'Olive oil · 225 g', searchTerm: 'olive oil for cold process soap making', note: 'Reserve 15 g from this measured amount for three mica dispersions.' },
+      { id: 'palm-oil', name: 'Regular palm oil · 150 g', searchTerm: 'regular palm oil for cold process soap making', note: 'Mix thoroughly before weighing; do not substitute palm kernel oil.' },
+      { id: 'coconut-oil-76', name: 'Coconut oil (76°) · 100 g', searchTerm: '76 degree coconut oil for soap making' },
+      { id: 'castor-oil', name: 'Castor oil · 25 g', searchTerm: 'castor oil for cold process soap making' },
+      { id: 'sodium-hydroxide', name: 'Sodium hydroxide (NaOH) · 69.52 g', searchTerm: 'sodium hydroxide beads for soap making', note: 'Assumes 100% purity. Confirm supplier specifications.' },
+      { id: 'distilled-water', name: 'Distilled water · 165.14 g', searchTerm: 'distilled water for soap making' },
+      { id: 'forest-pine-fragrance', name: 'Forest Pine fragrance oil · 15.97 g', searchTerm: 'Forest Pine Christmas Forest fragrance oil V000363 soap making', note: 'The supplied guide identifies Christmas Forest / V000363. Confirm exact product and current supplier documentation.' },
+      { id: 'green-mica', name: 'Three green cosmetic mica shades', searchTerm: 'green mica cold process soap colorant', note: 'Planned doses: 0.10 g pale, 0.30 g medium, 0.50 g deep; follow each colorant supplier’s permitted rate.' },
+    ],
+    equipment: [
+      { id: 'digital-scale', name: 'Calibrated gram scale', searchTerm: 'digital gram scale for cold process soap making' },
+      { id: 'precision-scale', name: 'Scale for small mica weights', searchTerm: 'precision scale 0.01 g soap colorant' },
+      { id: 'thermometer', name: 'Thermometer', searchTerm: 'thermometer cold process soap making' },
+      { id: 'stainless-pot', name: 'Stainless-steel pot', searchTerm: 'stainless steel pot soap making' },
+      { id: 'lye-pitcher', name: 'Lye-rated polypropylene pitcher', searchTerm: 'lye safe polypropylene pitcher soap making' },
+      { id: 'batter-pitchers', name: 'Three batter pitchers', searchTerm: 'soap making batter pitchers' },
+      { id: 'silicone-spatulas', name: 'Silicone spatulas', searchTerm: 'silicone spatula soap making' },
+      { id: 'stick-blender', name: 'Immersion blender', searchTerm: 'immersion stick blender soap making' },
+      { id: 'loaf-mold', name: 'Loaf mold · at least 800 g capacity', searchTerm: '800 g silicone loaf mold cold process soap making' },
+      { id: 'splash-goggles', name: 'Splash goggles', searchTerm: 'chemical splash safety goggles' },
+      { id: 'chemical-gloves', name: 'Chemical-resistant gloves', searchTerm: 'chemical resistant gloves sodium hydroxide' },
+      { id: 'protective-clothing', name: 'Long sleeves and closed shoes', searchTerm: 'protective clothing soap making safety' },
       { id: 'soap-cutter', name: 'Soap cutter or straight blade', searchTerm: 'soap loaf cutter handmade soap' },
       { id: 'curing-rack', name: 'Nonreactive curing rack', searchTerm: 'wire curing rack handmade soap bars' },
     ],
