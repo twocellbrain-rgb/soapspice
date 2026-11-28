@@ -14,3 +14,10 @@ mtime_ms = 1794669675424
 storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:c166ec32-3ea1-4b4c-a92a-a8b850957c77/85ff0a08-ce1e-459c-a0e4-898eda0463cb/0160ec98-d3a0-4911-a07c-d1f6da570d34"
 storage_version_token = "1794669689470667"
 content_type = "application/octet-stream"
+
+[[outputs]]
+id = "Tio1ZNfpNTZwAOxFgi48w"
+uri = "file://artifacts/mango-coral-soap-tutorial/public/audio/bg_music.mp3"
+type = "audio"
+title = "background music"
+description = "Generated music: Warm acoustic tropical lo-fi instrumental for a calm soapmaking tutorial: nylon guitar, marimba, soft hand percussion, gentle bass, 92 BPM, sunny and flowing, steady groove throughou…"

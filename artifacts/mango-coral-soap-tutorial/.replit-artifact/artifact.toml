@@ -1,0 +1,29 @@
+kind = "video"
+videoAspectRatio = "9:16"
+previewPath = "/mango-coral-soap-tutorial/"
+title = "Mango & Coral Swirl — Soap Tutorial"
+description = "A 90-second vertical YouTube Shorts tutorial based on SoapSpice's Mango & Coral Swirl cold-process soap recipe, with animated annotations and fluid process illustrations."
+version = "1.0.0"
+id = "artifacts/mango-coral-soap-tutorial"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/mango-coral-soap-tutorial/" ]
+localPort = 21245
+
+[services.development]
+run = "pnpm --filter @workspace/mango-coral-soap-tutorial run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/mango-coral-soap-tutorial", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/mango-coral-soap-tutorial/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "21245"
+BASE_PATH = "/mango-coral-soap-tutorial/"
