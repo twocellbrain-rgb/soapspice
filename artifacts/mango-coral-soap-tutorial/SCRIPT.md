@@ -29,4 +29,4 @@ The established 90-second arc and all scene compositions remain intact. These no
 **Transition contract:** Keep the established liquid clip-path reveal, scale settle, opacity/y exit, and persistent fluid layer. For process steps, carry the image's dominant circle or contour into the next scene; never carry an annotation bubble across a boundary. In the outro, the cut soap's round end carries into the product aperture and the official logo remains an unmodified image asset.
 
 ## Audio spec
-- Runtime: 90 s. Music: warm acoustic tropical lo-fi, 92 BPM, no vocals. bg_music.mp3. No VO/SFX (not requested).
+- Runtime: 90 s. Silent. No music, VO, or SFX.

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { PointerEvent as RPointerEvent } from 'react';
-import { ChevronDown, ChevronUp, Pause, Play, Repeat, Volume2, VolumeX } from 'lucide-react';
+import { ChevronDown, ChevronUp, Pause, Play, Repeat } from 'lucide-react';
 import VideoTemplate, { SCENE_DURATIONS } from './VideoTemplate';
 import { useSceneControls } from './useSceneControls';
 
@@ -63,7 +63,6 @@ const BTN = 'w-14 h-14 flex items-center justify-center transition-colors rounde
 export default function VideoWithControls() {
   const isIframed = typeof window !== 'undefined' && window.self !== window.top;
   const { sceneKeys, activeIndex, locked, paused, mountKey, tick, durations, activeDuration, activeStartTime, totalDuration, onSceneChange, jumpTo, toggleLock, togglePause } = useSceneControls(SCENE_DURATIONS);
-  const [muted, setMuted] = useState(false);
   const handleJumpTo = useCallback((i: number) => { jumpTo(i); announceSceneSelection(i, sceneKeys); }, [jumpTo, sceneKeys]);
 
   useEffect(() => {
@@ -93,13 +92,12 @@ export default function VideoWithControls() {
 
   return (
     <div className="relative w-full h-screen">
-      <VideoTemplate key={mountKey} durations={durations} loop paused={paused} muted={muted} onSceneChange={onSceneChange} />
+      <VideoTemplate key={mountKey} durations={durations} loop paused={paused} onSceneChange={onSceneChange} />
       <div ref={sensorRef} className="absolute bottom-0 left-0 right-0 z-50 flex flex-col justify-end" style={{ height: '25%' }} onPointerEnter={onEnter} onPointerLeave={onLeave} onPointerDown={onDown}>
         <div className="flex-1 w-full" aria-hidden="true" />
         <div className={`flex items-center gap-3 bg-black/50 backdrop-blur-sm px-5 py-4 transition-all duration-200 ease-out ${visible ? 'translate-y-0 opacity-100 pointer-events-auto' : 'translate-y-full opacity-0 pointer-events-none'}`} aria-hidden={!visible}>
           <button onClick={togglePause} className={`${BTN} text-white/60 hover:text-white hover:bg-white/10`} aria-label={paused ? 'Play' : 'Pause'}>{paused ? <Play className="w-8 h-8" /> : <Pause className="w-8 h-8" />}</button>
           <button onClick={toggleLock} className={`${BTN} ${locked ? 'text-white bg-white/15 hover:bg-white/25' : 'text-white/60 hover:text-white hover:bg-white/10'}`} aria-pressed={locked} aria-label="Loop current scene"><Repeat className="w-8 h-8" /></button>
-          <button onClick={() => setMuted((m) => !m)} className={`${BTN} text-white/60 hover:text-white hover:bg-white/10`} aria-label={muted ? 'Unmute' : 'Mute'}>{muted ? <VolumeX className="w-8 h-8" /> : <Volume2 className="w-8 h-8" />}</button>
           <div className="w-px self-stretch bg-white/15" aria-hidden="true" />
           <PlaybackStatus sceneKeys={sceneKeys} activeIndex={activeIndex} activeDuration={activeDuration} activeStartTime={activeStartTime} totalDuration={totalDuration} tick={tick} paused={paused} onJumpTo={handleJumpTo} />
           <button onClick={toggleCollapsed} className={`${BTN} text-white/60 hover:text-white hover:bg-white/10`} aria-label={collapsed ? 'Show controls' : 'Hide controls'}>{collapsed ? <ChevronUp className="w-10 h-10" /> : <ChevronDown className="w-10 h-10" />}</button>
