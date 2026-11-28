@@ -11,11 +11,11 @@ export function SafetyScene() {
         <Words text="Never the reverse." size="5.4vh" italic color="var(--orange)" delay={0.6} />
       </div>
       <ImageWindow src={IMG('mango-coral-step-mix-lye.jpeg')} size="44vh" delay={0.4}>
-        <Annotation x={30} y={30} label="Splash goggles" side="right" color="var(--link)" delay={1.6} />
-        <Annotation x={45} y={58} label="Chemical gloves" side="left" color="var(--link)" delay={2.4} />
-        <Annotation x={60} y={80} label="Lye-rated pitcher" side="right" color="var(--orange)" delay={3.2} />
+        <Annotation x={30} y={30} label="Splash goggles" side="right" color="var(--link)" delay={0.65} />
+        <Annotation x={45} y={58} label="Chemical gloves" side="left" color="var(--link)" delay={3.25} />
+        <Annotation x={60} y={80} label="Lye-rated pitcher" side="right" color="var(--orange)" delay={5.85} />
       </ImageWindow>
-      <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 4.4, duration: 0.6, ease: EASE }}
+      <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 6.85, duration: 0.6, ease: EASE }}
         style={{ background: 'var(--teal)', color: 'var(--paper)', borderRadius: '2vh', padding: '1.6vh 2.2vh', fontSize: '2vh', fontWeight: 600, lineHeight: 1.35 }}>
         Long sleeves · ventilation · no kids or pets. Splashed? Flush with running water — no vinegar.
       </motion.div>

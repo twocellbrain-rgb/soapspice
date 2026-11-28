@@ -4,15 +4,15 @@ import type { ReactNode } from 'react';
 export const IMG = (n: string) => `${import.meta.env.BASE_URL}images/${n}`;
 export const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
-export interface Note { x: number; y: number; label: string; side?: 'left' | 'right'; up?: boolean; color?: string; delay: number }
+export interface Note { x: number; y: number; label: string; side?: 'left' | 'right'; up?: boolean; color?: string; delay: number; duration?: number }
 
-export function Annotation({ x, y, label, side = 'right', up = false, color = 'var(--orange)', delay }: Note) {
+export function Annotation({ x, y, label, side = 'right', up = false, color = 'var(--orange)', delay, duration = 2.45 }: Note) {
   const dir = side === 'right' ? 1 : -1;
   return (
     <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: [0, 1, 1, 0] }}
-      transition={{ delay, duration: 1.85, times: [0, 0.12, 0.72, 1], ease: 'easeInOut' }}
+      transition={{ delay, duration, times: [0, 0.1, 0.82, 1], ease: 'easeInOut' }}
       style={{ position: 'absolute', left: `${x}%`, top: `${y}%`, width: 0, height: 0, zIndex: 5, pointerEvents: 'none' }}
     >
       <motion.div
@@ -40,7 +40,7 @@ export function Annotation({ x, y, label, side = 'right', up = false, color = 'v
       <motion.div
         initial={{ opacity: 0, x: dir * -12, scale: 0.9 }}
         animate={{ opacity: 1, x: 0, scale: 1 }}
-        transition={{ delay: delay + 0.6, duration: 0.55, ease: EASE }}
+        transition={{ delay: delay + 0.45, duration: 0.45, ease: EASE }}
         style={{
           position: 'absolute', top: up ? '-7.1vh' : '-2.1vh', whiteSpace: 'nowrap',
           [side === 'right' ? 'left' : 'right']: '6vh',
