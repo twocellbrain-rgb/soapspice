@@ -9,7 +9,12 @@ export interface Note { x: number; y: number; label: string; side?: 'left' | 'ri
 export function Annotation({ x, y, label, side = 'right', up = false, color = 'var(--orange)', delay }: Note) {
   const dir = side === 'right' ? 1 : -1;
   return (
-    <div style={{ position: 'absolute', left: `${x}%`, top: `${y}%`, width: 0, height: 0, zIndex: 5 }}>
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: [0, 1, 1, 0] }}
+      transition={{ delay, duration: 1.85, times: [0, 0.12, 0.72, 1], ease: 'easeInOut' }}
+      style={{ position: 'absolute', left: `${x}%`, top: `${y}%`, width: 0, height: 0, zIndex: 5, pointerEvents: 'none' }}
+    >
       <motion.div
         initial={{ scale: 0, opacity: 0 }}
         animate={{ scale: [0, 1.6, 1], opacity: 1 }}
@@ -44,7 +49,7 @@ export function Annotation({ x, y, label, side = 'right', up = false, color = 'v
           borderRight: side === 'left' ? `0.7vh solid ${color}` : undefined, boxShadow: '0 0.8vh 2vh rgba(20,60,59,.18)',
         } as React.CSSProperties}
       >{label}</motion.div>
-    </div>
+    </motion.div>
   );
 }
 
