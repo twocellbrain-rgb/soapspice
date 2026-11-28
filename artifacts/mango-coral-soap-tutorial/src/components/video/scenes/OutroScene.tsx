@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import logoNoBg from '@assets/soapspice-video-logo-no-bg.png';
 import { Chip, IMG, Kicker, Words, sceneMotion, EASE } from '../ui';
 
 export function OutroScene() {
@@ -15,7 +16,7 @@ export function OutroScene() {
         style={{ width: '28vh', height: '28vh', borderRadius: '50%', overflow: 'hidden', border: '0.7vh solid var(--paper)', boxShadow: '0 2.4vh 5vh rgba(20,60,59,.22)' }}>
         <motion.img src={IMG('mango-coral-swirl-cover.jpeg')} alt="" initial={{ scale: 1.3 }} animate={{ scale: 1.05 }} transition={{ duration: 6, ease: 'easeOut' }} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
       </motion.div>
-      <motion.img src={IMG('logo.webp')} alt="SoapSpice" initial={{ opacity: 0, y: 30, scale: 0.9 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ delay: 3.2, duration: 0.9, ease: EASE }} style={{ width: '34vh', mixBlendMode: 'multiply' }} />
+      <motion.img src={logoNoBg} alt="SoapSpice" initial={{ opacity: 0, y: 30, scale: 0.9 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ delay: 3.2, duration: 0.9, ease: EASE }} style={{ width: '34vh'}} />
       <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 4.2 }} className="fm" style={{ fontSize: '2vh', fontWeight: 700, color: 'var(--link)' }}>
         Full recipe → soapspice.com
       </motion.div>
