@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
-import { indexablePaths, staticPaths, pageSeo, sitemapXml, soapmakingLibraryResources, publishedSoapmakingPosts, render, buildFirstBatchShoppingList, firstBatchSupplies, loadPrintableFormula, savePrintableFormula, createStarterFormula, renderFormulaResults } from '../dist/prerender/entry-server.mjs';
+import { indexablePaths, staticPaths, pageSeo, sitemapXml, soapmakingLibraryResources, publishedSoapmakingPosts, render, buildFirstBatchShoppingList, firstBatchSupplies, getAmazonLink, loadPrintableFormula, savePrintableFormula, createStarterFormula, renderFormulaResults } from '../dist/prerender/entry-server.mjs';
 
 const output = new URL('../dist/public/', import.meta.url);
 const escape = value => value.replace(/[&<>"']/g, char => ({
@@ -743,6 +743,9 @@ test('the first-batch shopping list uses calculator weights and links each item'
     generatedAt: '2026-11-08T00:00:00.000Z',
   };
   const list = buildFirstBatchShoppingList(formula);
+  const oliveOilItem = list.materials.find((item) => item.id === 'olive-oil');
+  assert.equal(oliveOilItem?.href, 'https://link.amazon/B05XVs4dh');
+  assert.equal(oliveOilItem?.isAffiliate, true);
   const amounts = new Map(list.materials.map((item) => [item.id, item.amount]));
   assert.equal(amounts.get('olive-oil'), '350.00 g');
   assert.equal(amounts.get('coconut-oil-76'), '100.00 g');
@@ -754,17 +757,39 @@ test('the first-batch shopping list uses calculator weights and links each item'
   for (const item of [...list.materials, ...list.tools, ...list.safety]) {
     const url = new URL(item.href);
     assert.equal(url.protocol, 'https:');
-    assert.ok(['www.amazon.com', 'amazon.com', 'amzn.to'].includes(url.hostname), item.id);
+    assert.ok(['www.amazon.com', 'amazon.com', 'amzn.to', 'link.amazon'].includes(url.hostname), item.id);
     assert.equal(item.isAffiliate, true, item.id);
-    assert.equal(url.searchParams.get('tag'), 'soapspice1-20', item.id);
-    assert.ok(url.searchParams.get('k'), `Product-specific search missing: ${item.id}`);
+    if (item.id === 'olive-oil') {
+      assert.equal(url.href, 'https://link.amazon/B05XVs4dh');
+      assert.equal(url.searchParams.get('tag'), null);
+    } else {
+      assert.equal(url.searchParams.get('tag'), 'soapspice1-20', item.id);
+      assert.ok(url.searchParams.get('k'), `Product-specific search missing: ${item.id}`);
+    }
   }
-
   const zeroDose = buildFirstBatchShoppingList({
     ...formula,
     fragrances: [{ id: 'unknown-limit', name: 'Unscreened scent', amount: 0, unit: 'g' }],
   });
   assert.equal(zeroDose.materials.find((item) => item.id === 'fragrance-unknown-limit')?.level, 'verify');
+});
+
+test('the owner olive-oil Special Link covers all olive-oil placements without changing other items', async () => {
+  const oliveOilUrl = 'https://link.amazon/B05XVs4dh';
+  for (const [id, search] of [
+    ['olive-oil', 'Olive Oil soap making'],
+    ['olive-oil-pomace', 'Olive Oil (pomace) soap making'],
+    ['soapspice-post-spring-bloom-layered-soap-recipe-formula-0', 'regular olive oil for cold process soap making'],
+  ]) {
+    assert.deepEqual(getAmazonLink(id, search), { href: oliveOilUrl, isAffiliate: true });
+  }
+
+  const nonOliveLink = getAmazonLink('soapspice-post-spring-bloom-layered-soap-recipe-formula-5', 'sodium hydroxide beads for soap making');
+  const nonOliveUrl = new URL(nonOliveLink.href);
+  assert.equal(nonOliveLink.isAffiliate, true);
+  assert.equal(nonOliveUrl.hostname, 'www.amazon.com');
+  assert.equal(nonOliveUrl.searchParams.get('tag'), 'soapspice1-20');
+  assert.match(await htmlFor('/recipes/spring-bloom-layered-soap-recipe'), /class="scp-ingredient-amazon" href="https:\/\/link\.amazon\/B05XVs4dh"/);
 });
 
 test('Amazon shopping pages disclose paid links and do not mislabel them as untracked', async () => {
@@ -1481,6 +1506,7 @@ test('Evergreen Christmas ombre recipe includes all PDF images and subtle affili
   assert.ok(article.includes('Find on Amazon'));
   assert.ok(article.includes('As an Amazon Associate I earn from qualifying purchases.'));
   assert.ok(article.includes('tag=soapspice1-20'));
+  assert.match(article, /class="scp-ingredient-amazon" href="https:\/\/link\.amazon\/B05XVs4dh"/);
   assert.ok(article.includes('sponsored nofollow noopener'));
 
   const images = [

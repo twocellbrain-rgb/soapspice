@@ -8,6 +8,7 @@ export { publishedSoapmakingPosts } from './data/published-soapmaking-posts';
 export { soapmakingLibraryResources } from './data/soapmaking-library-resources';
 export { firstBatchSupplies } from './data/first-batch-supplies';
 export { buildFirstBatchShoppingList } from './lib/first-batch-shopping';
+export { getAmazonLink } from './lib/amazon-links';
 export { loadPrintableFormula, savePrintableFormula } from './lib/formula-sheet';
 export { createStarterFormula } from './lib/starter-batch';
 
