@@ -20,13 +20,16 @@ export function getAmazonLink(id: string, search: string) {
     (/\bolive[\s-]+oil\b/i.test(search) && /\bpomace\b/i.test(search));
   const hasOliveOilMatch = !isPomaceOliveOil &&
     (/^olive-oil(?:-|$)/i.test(id) || /\bolive[\s-]+oil\b/i.test(search));
-  const isFractionatedCoconut = /\bfractionated\b/i.test(`${id} ${search}`);
+  const isFractionatedCoconut = /^fractionated-coconut-oil(?:-|$)/i.test(id) ||
+    (/\bcoconut[\s-]+oil\b/i.test(search) && /\bfractionated\b/i.test(search));
   const hasCoconutOilMatch = !isFractionatedCoconut &&
     (/^coconut-oil(?:-|$)/i.test(id) || /\bcoconut[\s-]+oil\b/i.test(search));
   const categoryLinkId = isPomaceOliveOil
     ? 'olive-oil-pomace'
     : hasOliveOilMatch
       ? 'olive-oil'
+      : isFractionatedCoconut
+        ? 'fractionated-coconut-oil'
       : hasCoconutOilMatch
         ? 'coconut-oil'
         : undefined;

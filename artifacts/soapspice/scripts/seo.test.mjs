@@ -809,9 +809,7 @@ test('the owner coconut-oil Special Link covers regular coconut oil but not frac
   }
 
   const fractionatedLink = getAmazonLink('fractionated-coconut-oil', 'fractionated coconut oil for soap making');
-  const fractionatedUrl = new URL(fractionatedLink.href);
-  assert.equal(fractionatedUrl.hostname, 'www.amazon.com');
-  assert.equal(fractionatedUrl.searchParams.get('tag'), 'soapspice1-20');
+  assert.deepEqual(fractionatedLink, { href: 'https://link.amazon/B083Ba6Rs', isAffiliate: true });
 });
 
 test('Amazon shopping pages disclose paid links and do not mislabel them as untracked', async () => {
