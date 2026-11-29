@@ -746,6 +746,9 @@ test('the first-batch shopping list uses calculator weights and links each item'
   const oliveOilItem = list.materials.find((item) => item.id === 'olive-oil');
   assert.equal(oliveOilItem?.href, 'https://link.amazon/B05XVs4dh');
   assert.equal(oliveOilItem?.isAffiliate, true);
+  const coconutOilItem = list.materials.find((item) => item.id === 'coconut-oil-76');
+  assert.equal(coconutOilItem?.href, 'https://link.amazon/B0ftBOaqY');
+  assert.equal(coconutOilItem?.isAffiliate, true);
   const amounts = new Map(list.materials.map((item) => [item.id, item.amount]));
   assert.equal(amounts.get('olive-oil'), '350.00 g');
   assert.equal(amounts.get('coconut-oil-76'), '100.00 g');
@@ -759,8 +762,8 @@ test('the first-batch shopping list uses calculator weights and links each item'
     assert.equal(url.protocol, 'https:');
     assert.ok(['www.amazon.com', 'amazon.com', 'amzn.to', 'link.amazon'].includes(url.hostname), item.id);
     assert.equal(item.isAffiliate, true, item.id);
-    if (item.id === 'olive-oil') {
-      assert.equal(url.href, 'https://link.amazon/B05XVs4dh');
+    if (item.id === 'olive-oil' || item.id === 'coconut-oil-76') {
+      assert.equal(url.href, item.id === 'olive-oil' ? 'https://link.amazon/B05XVs4dh' : 'https://link.amazon/B0ftBOaqY');
       assert.equal(url.searchParams.get('tag'), null);
     } else {
       assert.equal(url.searchParams.get('tag'), 'soapspice1-20', item.id);
@@ -790,6 +793,21 @@ test('the owner olive-oil Special Link covers all olive-oil placements without c
   assert.equal(nonOliveUrl.hostname, 'www.amazon.com');
   assert.equal(nonOliveUrl.searchParams.get('tag'), 'soapspice1-20');
   assert.match(await htmlFor('/recipes/spring-bloom-layered-soap-recipe'), /class="scp-ingredient-amazon" href="https:\/\/link\.amazon\/B05XVs4dh"/);
+});
+
+test('the owner coconut-oil Special Link covers regular coconut oil but not fractionated oil', () => {
+  const coconutOilUrl = 'https://link.amazon/B0ftBOaqY';
+  for (const [id, search] of [
+    ['coconut-oil-76', '76 degree coconut oil for soap making'],
+    ['soapspice-post-spring-bloom-layered-soap-recipe-formula-2', 'coconut oil (76°F) for soap making'],
+  ]) {
+    assert.deepEqual(getAmazonLink(id, search), { href: coconutOilUrl, isAffiliate: true });
+  }
+
+  const fractionatedLink = getAmazonLink('fractionated-coconut-oil', 'fractionated coconut oil for soap making');
+  const fractionatedUrl = new URL(fractionatedLink.href);
+  assert.equal(fractionatedUrl.hostname, 'www.amazon.com');
+  assert.equal(fractionatedUrl.searchParams.get('tag'), 'soapspice1-20');
 });
 
 test('Amazon shopping pages disclose paid links and do not mislabel them as untracked', async () => {
@@ -1507,6 +1525,7 @@ test('Evergreen Christmas ombre recipe includes all PDF images and subtle affili
   assert.ok(article.includes('As an Amazon Associate I earn from qualifying purchases.'));
   assert.ok(article.includes('tag=soapspice1-20'));
   assert.match(article, /class="scp-ingredient-amazon" href="https:\/\/link\.amazon\/B05XVs4dh"/);
+  assert.match(article, /class="scp-ingredient-amazon" href="https:\/\/link\.amazon\/B0ftBOaqY"/);
   assert.ok(article.includes('sponsored nofollow noopener'));
 
   const images = [

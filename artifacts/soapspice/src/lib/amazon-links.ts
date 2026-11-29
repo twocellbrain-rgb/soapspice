@@ -1,7 +1,7 @@
 import approvedLinks from '@/data/amazon-affiliate-links.json';
 
 // Only manually supplied Amazon-issued Associates links belong in this map.
-// "olive-oil" is a category-wide override requested by the site owner.
+// Ingredient IDs here are category-wide overrides requested by the site owner.
 const links: Record<string, string> = approvedLinks;
 // Public Associates ID from the owner's Amazon Associates account.
 const associateTag = 'soapspice1-20';
@@ -16,8 +16,12 @@ for (const [id, href] of Object.entries(links)) {
 export const hasAmazonAffiliateLinks = Boolean(associateTag) || Object.keys(links).length > 0;
 
 export function getAmazonLink(id: string, search: string) {
-  const isOliveOil = /^olive-oil(?:-|$)/i.test(id) || /\bolive[\s-]+oil\b/i.test(search);
-  const approved = isOliveOil ? links['olive-oil'] ?? links[id] : links[id];
+  const hasOliveOilMatch = /^olive-oil(?:-|$)/i.test(id) || /\bolive[\s-]+oil\b/i.test(search);
+  const isFractionatedCoconut = /\bfractionated\b/i.test(`${id} ${search}`);
+  const hasCoconutOilMatch = !isFractionatedCoconut &&
+    (/^coconut-oil(?:-|$)/i.test(id) || /\bcoconut[\s-]+oil\b/i.test(search));
+  const categoryLinkId = hasOliveOilMatch ? 'olive-oil' : hasCoconutOilMatch ? 'coconut-oil' : undefined;
+  const approved = categoryLinkId ? links[categoryLinkId] ?? links[id] : links[id];
   const searchUrl = new URL('https://www.amazon.com/s');
   searchUrl.searchParams.set('k', search);
   if (associateTag) searchUrl.searchParams.set('tag', associateTag);
