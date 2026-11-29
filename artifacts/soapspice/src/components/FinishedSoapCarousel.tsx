@@ -8,6 +8,22 @@ const finishedSoapPosts = publishedSoapmakingPosts.filter(
   (post) => post.kind === 'recipe' && post.image,
 );
 
+const slideVariants = {
+  enter: (direction: number) => ({
+    opacity: 0,
+    x: direction > 0 ? 44 : -44,
+    rotateY: direction > 0 ? 6 : -6,
+    scale: 0.985,
+  }),
+  center: { opacity: 1, x: 0, rotateY: 0, scale: 1 },
+  exit: (direction: number) => ({
+    opacity: 0,
+    x: direction > 0 ? -44 : 44,
+    rotateY: direction > 0 ? -6 : 6,
+    scale: 0.985,
+  }),
+};
+
 function carouselImageAlt(alt: string) {
   return alt
     .replace(/^Two AI-generated views of /i, 'Two views of ')
@@ -19,9 +35,10 @@ export default function FinishedSoapCarousel() {
   const [isPaused, setIsPaused] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
   const [isFocused, setIsFocused] = useState(false);
+  const [slideDirection, setSlideDirection] = useState(1);
   const readyImages = useRef(new Set<number>([0]));
   const imageLoads = useRef(new Map<number, Promise<void>>());
-  const pendingIndex = useRef<number | null>(null);
+  const pendingIndex = useRef<{ index: number; direction: number } | null>(null);
   const isMounted = useRef(true);
   const prefersReducedMotion = useReducedMotion();
 
@@ -42,7 +59,8 @@ export default function FinishedSoapCarousel() {
         if (finished) return;
         finished = true;
         readyImages.current.add(index);
-        if (isMounted.current && pendingIndex.current === index) {
+        if (isMounted.current && pendingIndex.current?.index === index) {
+          setSlideDirection(pendingIndex.current.direction);
           pendingIndex.current = null;
           setActiveIndex(index);
         }
@@ -67,20 +85,21 @@ export default function FinishedSoapCarousel() {
     }
   }, [activeIndex, preloadImage]);
 
-  const moveTo = (index: number) => {
+  const moveTo = (index: number, direction: number) => {
     if (readyImages.current.has(index)) {
       pendingIndex.current = null;
+      setSlideDirection(direction);
       setActiveIndex(index);
       return;
     }
-    pendingIndex.current = index;
+    pendingIndex.current = { index, direction };
     void preloadImage(index);
   };
 
   useEffect(() => {
     if (isPaused || isHovered || isFocused || prefersReducedMotion || finishedSoapPosts.length < 2) return;
     const interval = window.setInterval(() => {
-      moveTo((activeIndex + 1) % finishedSoapPosts.length);
+      moveTo((activeIndex + 1) % finishedSoapPosts.length, 1);
     }, 5500);
     return () => window.clearInterval(interval);
   }, [activeIndex, isFocused, isHovered, isPaused, prefersReducedMotion]);
@@ -89,8 +108,8 @@ export default function FinishedSoapCarousel() {
 
   const activePost = finishedSoapPosts[activeIndex];
   const image = activePost.image!;
-  const showPrevious = () => moveTo((activeIndex - 1 + finishedSoapPosts.length) % finishedSoapPosts.length);
-  const showNext = () => moveTo((activeIndex + 1) % finishedSoapPosts.length);
+  const showPrevious = () => moveTo((activeIndex - 1 + finishedSoapPosts.length) % finishedSoapPosts.length, -1);
+  const showNext = () => moveTo((activeIndex + 1) % finishedSoapPosts.length, 1);
 
   return (
     <section className="sc-finished" aria-labelledby="sc-finished-title">
@@ -115,20 +134,32 @@ export default function FinishedSoapCarousel() {
         }}
       >
         <div className="sc-finished-stage">
-          <AnimatePresence mode="sync" initial={false}>
+          <AnimatePresence mode="sync" initial={false} custom={slideDirection}>
             <motion.article
               key={activePost.slug}
               className="sc-finished-slide"
+              custom={slideDirection}
               role="group"
               aria-roledescription="slide"
               aria-label={`${activeIndex + 1} of ${finishedSoapPosts.length}: ${activePost.title}`}
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={prefersReducedMotion ? undefined : { opacity: 0, y: -4 }}
-              transition={{ duration: prefersReducedMotion ? 0 : 0.42, ease: [0.22, 1, 0.36, 1] }}
+              variants={slideVariants}
+              initial={prefersReducedMotion ? false : 'enter'}
+              animate="center"
+              exit={prefersReducedMotion ? undefined : 'exit'}
+              transition={{ duration: prefersReducedMotion ? 0 : 0.62, ease: [0.22, 1, 0.36, 1] }}
             >
               <Link href={`/recipes/${activePost.slug}`} className="sc-finished-image-link" aria-label={`Read ${activePost.title}`}>
                 <img
+                  className="sc-finished-image-backdrop"
+                  src={image.src}
+                  alt=""
+                  aria-hidden="true"
+                  width={image.width}
+                  height={image.height}
+                  loading="eager"
+                />
+                <img
+                  className="sc-finished-image-main"
                   src={image.src}
                   alt={carouselImageAlt(image.alt)}
                   width={image.width}
