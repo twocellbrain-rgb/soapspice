@@ -150,15 +150,6 @@ export default function FinishedSoapCarousel() {
             >
               <Link href={`/recipes/${activePost.slug}`} className="sc-finished-image-link" aria-label={`Read ${activePost.title}`}>
                 <img
-                  className="sc-finished-image-backdrop"
-                  src={image.src}
-                  alt=""
-                  aria-hidden="true"
-                  width={image.width}
-                  height={image.height}
-                  loading="eager"
-                />
-                <img
                   className="sc-finished-image-main"
                   src={image.src}
                   alt={carouselImageAlt(image.alt)}

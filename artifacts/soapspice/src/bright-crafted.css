@@ -193,9 +193,7 @@
 .sc-finished-stage { display: grid; perspective: 1400px; }
 .sc-finished-slide { display: grid; min-height: 390px; grid-area: 1 / 1; grid-template-columns: 1.08fr .92fr; transform-style: preserve-3d; backface-visibility: hidden; }
 .sc-finished-image-link { position: relative; isolation: isolate; display: grid; height: 390px; min-height: 390px; overflow: hidden; place-items: center; background: #e7eee3; }
-.sc-finished-image-link::after { position: absolute; z-index: 1; inset: 0; background: rgb(231 238 227 / .2); content: ''; }
-.sc-finished-image-backdrop { position: absolute; z-index: 0; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; filter: blur(18px); opacity: .42; transform: scale(1.08); }
-.sc-finished-image-main { position: relative; z-index: 2; display: block; width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; }
+.sc-finished-image-main { display: block; width: 100%; height: 100%; min-height: 0; object-fit: cover; object-position: center; }
 .sc-finished-image-caption { position: absolute; right: 16px; bottom: 16px; left: 16px; padding: 9px 12px; background: rgb(20 60 59 / .82); color: #fffdf7; font-size: 11px; line-height: 1.45; }
 .sc-finished-copy { display: flex; min-width: 0; padding: clamp(27px, 4vw, 54px); flex-direction: column; align-items: flex-start; justify-content: center; }
 .sc-finished-meta { display: flex; align-items: center; gap: 9px; color: #678078; font-family: 'Space Mono', monospace; font-size: 9px; font-weight: 700; letter-spacing: .11em; }
@@ -922,7 +920,7 @@
   .sc-finished-head > p { margin-top: 12px; }
   .sc-finished-slide { grid-template-columns: 1fr; }
   .sc-finished-image-link { height: auto; min-height: 0; aspect-ratio: 4 / 3; }
-  .sc-finished-image-main { width: auto; height: auto; min-height: 0; max-width: 100%; max-height: 100%; }
+  .sc-finished-image-main { width: 100%; height: 100%; min-height: 0; }
   .sc-finished-copy { padding: 25px 22px 28px; }
   .sc-finished-copy h3 { margin-top: 16px; font-size: 32px; }
   .sc-finished-copy > p { margin-top: 12px; font-size: 13px; }
