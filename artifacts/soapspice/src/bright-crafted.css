@@ -185,6 +185,32 @@
 .sc-inspiration-card img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
 .sc-inspiration-card figcaption { min-height: 48px; padding: 13px 14px; color: var(--sc-ink); font-family: 'Fraunces', Georgia, serif; font-size: 15px; line-height: 1.25; }
 
+.sc-finished { max-width: 1270px; margin: auto; padding: 0 44px 88px; }
+.sc-finished-head { display: flex; align-items: end; justify-content: space-between; gap: 30px; margin-bottom: 25px; }
+.sc-finished-head h2 { max-width: 700px; margin: 12px 0 0; font-family: 'Fraunces', Georgia, serif; font-size: clamp(35px, 4.2vw, 52px); letter-spacing: -.05em; line-height: 1; }
+.sc-finished-head > p { max-width: 390px; margin: 0 0 3px; color: #526c66; font-size: 13px; line-height: 1.7; }
+.sc-finished-carousel { overflow: hidden; border: 1px solid #e3e7d7; border-radius: 4px; background: #fffefa; box-shadow: 0 14px 34px rgb(24 76 58 / .07); }
+.sc-finished-slide { display: grid; min-height: 390px; grid-template-columns: 1.08fr .92fr; }
+.sc-finished-image-link { position: relative; display: block; min-height: 390px; overflow: hidden; background: #e7eee3; }
+.sc-finished-image-link img { display: block; width: 100%; height: 100%; min-height: 390px; object-fit: cover; transition: transform .6s cubic-bezier(.2,.8,.2,1); }
+.sc-finished-image-link:hover img { transform: scale(1.035); }
+.sc-finished-image-caption { position: absolute; right: 16px; bottom: 16px; left: 16px; padding: 9px 12px; background: rgb(20 60 59 / .82); color: #fffdf7; font-size: 11px; line-height: 1.45; }
+.sc-finished-copy { display: flex; min-width: 0; padding: clamp(27px, 4vw, 54px); flex-direction: column; align-items: flex-start; justify-content: center; }
+.sc-finished-meta { display: flex; align-items: center; gap: 9px; color: #678078; font-family: 'Space Mono', monospace; font-size: 9px; font-weight: 700; letter-spacing: .11em; }
+.sc-finished-meta span { padding: 6px 9px; border-radius: 99px; background: #e6f3e9; color: var(--sc-teal); }
+.sc-finished-meta i { width: 5px; height: 5px; border-radius: 50%; background: var(--sc-orange); }
+.sc-finished-copy h3 { margin: 22px 0 0; font-family: 'Fraunces', Georgia, serif; font-size: clamp(29px, 3.5vw, 43px); letter-spacing: -.045em; line-height: 1.05; }
+.sc-finished-copy > p { max-width: 470px; margin: 16px 0 0; color: #526c66; font-size: 14px; line-height: 1.75; }
+.sc-finished-link { display: inline-flex; min-height: 46px; margin-top: 24px; padding: 0 17px; align-items: center; gap: 10px; border-radius: 999px; background: var(--sc-ink); color: #fff !important; font-size: 12px; font-weight: 700; transition: transform .2s, background .2s; }
+.sc-finished-link:hover { transform: translateY(-2px); background: var(--sc-teal); }
+.sc-finished-controls { display: flex; min-height: 62px; padding: 10px 18px; align-items: center; justify-content: space-between; border-top: 1px solid #e5e8dc; background: #fffaf0; }
+.sc-finished-count { color: #708078; font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: .04em; }
+.sc-finished-count strong { color: var(--sc-ink); font-size: 13px; }
+.sc-finished-buttons { display: flex; align-items: center; gap: 8px; }
+.sc-finished-buttons button { display: grid; width: 38px; height: 38px; place-items: center; border: 1px solid #dfe7dc; border-radius: 50%; background: #fffefa; color: var(--sc-ink); cursor: pointer; transition: border-color .18s, background .18s, color .18s; }
+.sc-finished-buttons button:hover { border-color: var(--sc-teal); background: #e6f3e9; color: var(--sc-teal); }
+.sc-finished-buttons button:focus-visible { outline: 3px solid var(--sc-orange); outline-offset: 3px; }
+
 .sc-page-intro { position: relative; display: flex; justify-content: space-between; gap: 32px; }
 .sc-page-intro > div { position: relative; z-index: 1; }
 .sc-intro-photo { width: 185px; height: 185px; flex: none; margin: 8px 26px 0 0; transform: rotate(3deg); border: 8px solid white; object-fit: cover; box-shadow: 0 16px 35px rgb(27 66 57 / .14); }
@@ -878,12 +904,29 @@
   .sc-home *, .sc-home *::before, .sc-home *::after, .sc-header *, .sc-header *::before, .sc-header *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
 @media (max-width: 900px) {
+  .sc-finished-slide { min-height: 330px; }
+  .sc-finished-image-link, .sc-finished-image-link img { min-height: 330px; }
+  .sc-finished-copy { padding: 27px; }
+  .sc-finished-head h2 { font-size: 39px; }
   .fb-wrap { padding-right: 26px; padding-left: 26px; }
   .fb-hero { grid-template-columns: minmax(0,1fr) 240px; gap: 36px; }
   .fb-content-grid { grid-template-columns: minmax(0,1fr) minmax(270px,.85fr); gap: 15px; }
   .fb-primary-column .fb-section,.fb-section { padding: 18px; }
 }
 @media (max-width: 700px) {
+  .sc-finished { padding: 0 20px 62px; }
+  .sc-finished-head { display: block; margin-bottom: 18px; }
+  .sc-finished-head h2 { font-size: clamp(34px, 9vw, 43px); }
+  .sc-finished-head > p { margin-top: 12px; }
+  .sc-finished-slide { grid-template-columns: 1fr; }
+  .sc-finished-image-link, .sc-finished-image-link img { min-height: 0; height: auto; aspect-ratio: 4 / 3; }
+  .sc-finished-copy { padding: 25px 22px 28px; }
+  .sc-finished-copy h3 { margin-top: 16px; font-size: 32px; }
+  .sc-finished-copy > p { margin-top: 12px; font-size: 13px; }
+  .sc-finished-link { margin-top: 18px; }
+  .sc-finished-controls { min-height: 58px; padding: 9px 13px; }
+  .sc-finished-buttons { gap: 6px; }
+  .sc-finished-buttons button { width: 36px; height: 36px; }
   .fb-wrap { padding: 20px 20px 55px; }
   .fb-hero { min-height: 0; padding: 35px 0 39px; grid-template-columns: 1fr; gap: 30px; }
   .fb-hero h1 { font-size: clamp(47px, 10vw, 66px); }
@@ -997,6 +1040,8 @@
   .fb-item { grid-template-columns: 1fr auto; }
 }
 @media (prefers-reduced-motion: reduce) {
+  .sc-finished-image-link img, .sc-finished-link, .sc-finished-buttons button { transition-duration: .01ms !important; }
+  .sc-finished-image-link:hover img, .sc-finished-link:hover { transform: none; }
   .fb-page *, .fb-page *::before, .fb-page *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
   .fb-primary-link:hover { transform: none; }
 }

@@ -43,6 +43,7 @@ import SoapmakingLibraryPage from '@/pages/soapmaking-library';
 import PublishedRecipesIndexPage from '@/pages/published-recipes-index';
 import PublishedSoapmakingPostPage from '@/pages/published-soapmaking-post';
 import AmazonDisclosure from '@/components/AmazonDisclosure';
+import FinishedSoapCarousel from '@/components/FinishedSoapCarousel';
 import { updatePageSeo } from '@/lib/seo';
 import './bright-crafted.css';
 
@@ -220,33 +221,7 @@ function Home() {
             </div>
           </div>
         </section>
-        <section className="sc-inspiration" aria-labelledby="sc-inspiration-title">
-          <div className="sc-inspiration-head">
-            <div>
-              <span className="sc-eyebrow">Color, texture, and craft</span>
-              <h2 id="sc-inspiration-title">A little inspiration for your next batch.</h2>
-            </div>
-            <p>Every handmade bar has its own colors, textures, and finishing touches. Find a detail you love and make it your own.</p>
-          </div>
-          <div className="sc-inspiration-grid">
-            <figure className="sc-inspiration-card">
-              <img src={`${publicImages}soap-inspiration-color.webp`} alt="Colorful swirled soap bars displayed with wooden tools" width="1600" height="1067" loading="lazy" />
-              <figcaption>Color and craft in every cut</figcaption>
-            </figure>
-            <figure className="sc-inspiration-card">
-              <img src={`${publicImages}soap-inspiration-stack.webp`} alt="Three bright handmade soap bars stacked beside woven cloths" width="1600" height="1063" loading="lazy" />
-              <figcaption>Play with color and texture</figcaption>
-            </figure>
-            <figure className="sc-inspiration-card">
-              <img src={`${publicImages}soap-inspiration-earthy.webp`} alt="Warm-toned soap bars displayed beside cinnamon sticks and a small jar" width="1600" height="938" loading="lazy" />
-              <figcaption>Earthy colors, natural details</figcaption>
-            </figure>
-            <figure className="sc-inspiration-card">
-              <img src={`${publicImages}soap-inspiration-botanical.webp`} alt="Finished handmade bars arranged with leaves and pink blossoms" width="1600" height="987" loading="lazy" />
-              <figcaption>Botanical finishing touches</figcaption>
-            </figure>
-          </div>
-        </section>
+        <FinishedSoapCarousel />
         <section className="sc-caveat">
           <div className="sc-caveat-mark"><ShieldCheck size={24} /></div>
           <div><span className="sc-eyebrow">Careful by design</span><h2>Useful data. Sources in sight.</h2><p>Ingredient SAP values are source-linked references, not a substitute for checking your supplier’s data. Review every formula and use appropriate cold-process safety practices before making.</p></div>
