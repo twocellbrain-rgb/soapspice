@@ -1497,3 +1497,57 @@ test('Evergreen Christmas ombre recipe includes all PDF images and subtle affili
     await readFile(new URL(`.${image.src}`, output));
   }
 });
+
+test('Spring Bloom recipe includes the checked formula, all PDF artwork, and subtle ingredient Amazon searches', async () => {
+  const post = publishedSoapmakingPosts.find(entry => entry.slug === 'spring-bloom-layered-soap-recipe');
+  assert.ok(post, 'the Spring Bloom recipe should be published');
+  const route = `/recipes/${post.slug}`;
+  assert.ok(indexablePaths.includes(route));
+  assert.ok(staticPaths.includes(route));
+  assert.ok((await readFile(new URL('sitemap.xml', output), 'utf8')).includes(pageSeo(route).canonical));
+
+  const article = await htmlFor(route);
+  const seo = pageSeo(route);
+  assert.equal(seo.title, 'Spring Bloom Layered Soap Recipe (500 g) | SoapSpice');
+  assert.ok(seo.description.length >= 130 && seo.description.length <= 160);
+  assert.equal(seo.canonical, `https://soapspice.com${route}/`);
+  assert.equal(seo.image, 'https://soapspice.com/images/spring-bloom-layered-cover.webp');
+  for (const phrase of [
+    '500 g',
+    '225 g',
+    '125 g',
+    '100 g',
+    '25 g',
+    '69.18 g',
+    '160.54 g',
+    '5% superfat',
+    '0 g · unscented',
+    '0.30 g each',
+    'never pour water onto dry NaOH',
+    'Never apply vinegar to skin',
+    '4–6 weeks',
+    'not a physically batch-tested formula',
+  ]) assert.ok(article.includes(phrase), `Spring Bloom recipe guidance missing: ${phrase}`);
+
+  assert.equal((article.match(/data-testid="link-amazon-article-shopping"/g) ?? []).length, 1);
+  assert.equal((article.match(/data-testid="link-amazon-formula-spring-bloom-layered-soap-recipe-/g) ?? []).length, post.recipeDetails.formula.length);
+  assert.equal((article.match(/class="scp-ingredient-affiliate"/g) ?? []).length, post.recipeDetails.formula.length);
+  assert.ok(article.includes('Find what you need at Amazon'));
+  assert.ok(article.includes('Find on Amazon'));
+  assert.ok(article.includes('As an Amazon Associate I earn from qualifying purchases.'));
+  assert.ok(article.includes('tag=soapspice1-20'));
+
+  const images = [
+    post.image,
+    ...post.body.flatMap(section => [
+      ...(section.images ?? []),
+      ...(section.steps ?? []).flatMap(step => typeof step === 'string' ? [] : step.images ?? []),
+    ]),
+  ];
+  assert.equal(images.length, 6, 'the cover and all five process/setup illustrations should be included');
+  assert.equal(new Set(images.map(image => image.src)).size, 6, 'all six PDF images should be distinct');
+  for (const image of images) {
+    assert.ok(article.includes(`src="${image.src}"`), `Image should appear in the rendered recipe: ${image.src}`);
+    await readFile(new URL(`.${image.src}`, output));
+  }
+});
