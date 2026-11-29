@@ -25,6 +25,12 @@ The owner supplied an Amazon-issued homepage affiliate link and asked to apply i
 
 **Why:** The user explicitly requested this wording and rejected the gold buttons because they did not match the site. Keep labels conspicuous and readable while avoiding large badges or overlays. Pair “Affiliate link” with a nearby plain-language commission explanation rather than relying on that label alone.
 
+Owner-supplied Amazon Special Links are direct destinations and must be returned unchanged for their matched product category. They do not need an Associates tag appended in the query string. Tests should assert the exact Special Link and ensure safety gear searches do not get mistaken for a lye product.
+
+**Why:** Product-specific links are already tracked by Amazon; rewriting them as searches or appending another tag can break the intended destination. Broad lye text can also occur in equipment descriptions.
+
+**How to apply:** Keep category matching specific to product IDs or product-form search terms, preserve exact owner-supplied URLs, and test adjacent categories and safety/tool searches separately.
+
 These searches are affiliate discovery links, not verified product matches or live prices; later curated product URLs must map to the matching ingredient ID.
 
 **Why:** Persisting API-sourced titles or URLs indefinitely can violate Amazon's catalog-content cache limits; manual recommendations do not require Amazon API credentials.

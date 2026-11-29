@@ -762,8 +762,13 @@ test('the first-batch shopping list uses calculator weights and links each item'
     assert.equal(url.protocol, 'https:');
     assert.ok(['www.amazon.com', 'amazon.com', 'amzn.to', 'link.amazon'].includes(url.hostname), item.id);
     assert.equal(item.isAffiliate, true, item.id);
-    if (item.id === 'olive-oil' || item.id === 'coconut-oil-76') {
-      assert.equal(url.href, item.id === 'olive-oil' ? 'https://link.amazon/B05XVs4dh' : 'https://link.amazon/B0ftBOaqY');
+    if (['olive-oil', 'coconut-oil-76', 'sodium-hydroxide'].includes(item.id)) {
+      const expectedUrl = {
+        'olive-oil': 'https://link.amazon/B05XVs4dh',
+        'coconut-oil-76': 'https://link.amazon/B0ftBOaqY',
+        'sodium-hydroxide': 'https://link.amazon/B0auKg6My',
+      }[item.id];
+      assert.equal(url.href, expectedUrl);
       assert.equal(url.searchParams.get('tag'), null);
     } else {
       assert.equal(url.searchParams.get('tag'), 'soapspice1-20', item.id);
@@ -786,7 +791,7 @@ test('the owner olive-oil Special Link covers all olive-oil placements without c
     assert.deepEqual(getAmazonLink(id, search), { href: oliveOilUrl, isAffiliate: true });
   }
 
-  const nonOliveLink = getAmazonLink('soapspice-post-spring-bloom-layered-soap-recipe-formula-5', 'sodium hydroxide beads for soap making');
+  const nonOliveLink = getAmazonLink('fragrance-lavender', 'lavender fragrance oil for soap making');
   const nonOliveUrl = new URL(nonOliveLink.href);
   assert.equal(nonOliveLink.isAffiliate, true);
   assert.equal(nonOliveUrl.hostname, 'www.amazon.com');
@@ -818,6 +823,26 @@ test('the owner palm-oil Special Link excludes palm-kernel products', () => {
 
   const palmKernel = getAmazonLink('palm-kernel-oil', 'palm kernel oil for soap making');
   assert.deepEqual(palmKernel, { href: 'https://link.amazon/B0g4Z4mhy', isAffiliate: true });
+});
+
+test('the owner sodium-hydroxide Special Link covers lye products but not lye equipment or safety searches', () => {
+  const sodiumHydroxideUrl = 'https://link.amazon/B0auKg6My';
+  for (const [id, search] of [
+    ['sodium-hydroxide', 'sodium hydroxide beads for soap making'],
+    ['naoh-beads', 'NaOH beads for soap making'],
+    ['lye-beads', 'lye beads for soap making'],
+  ]) {
+    assert.deepEqual(getAmazonLink(id, search), { href: sodiumHydroxideUrl, isAffiliate: true });
+  }
+
+  for (const [id, search] of [
+    ['lye-pitcher', 'heat resistant lye safe plastic pitcher soap making'],
+    ['lye-burn-first-aid', 'lye burn first aid'],
+  ]) {
+    const equipmentOrSafetyLink = getAmazonLink(id, search);
+    assert.notEqual(equipmentOrSafetyLink.href, sodiumHydroxideUrl);
+    assert.equal(new URL(equipmentOrSafetyLink.href).hostname, 'www.amazon.com');
+  }
 });
 
 test('Amazon shopping pages disclose paid links and do not mislabel them as untracked', async () => {
