@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight, ChevronLeft, ChevronRight, Pause, Play, Sparkles } from 'lucide-react';
 import { Link } from 'wouter';
@@ -19,22 +19,78 @@ export default function FinishedSoapCarousel() {
   const [isPaused, setIsPaused] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
   const [isFocused, setIsFocused] = useState(false);
+  const readyImages = useRef(new Set<number>([0]));
+  const imageLoads = useRef(new Map<number, Promise<void>>());
+  const pendingIndex = useRef<number | null>(null);
+  const isMounted = useRef(true);
   const prefersReducedMotion = useReducedMotion();
+
+  useEffect(() => {
+    isMounted.current = true;
+    return () => { isMounted.current = false; };
+  }, []);
+
+  const preloadImage = useCallback((index: number) => {
+    if (readyImages.current.has(index)) return Promise.resolve();
+    const existingLoad = imageLoads.current.get(index);
+    if (existingLoad) return existingLoad;
+
+    const image = new Image();
+    const load = new Promise<void>((resolve) => {
+      let finished = false;
+      const markReady = () => {
+        if (finished) return;
+        finished = true;
+        readyImages.current.add(index);
+        if (isMounted.current && pendingIndex.current === index) {
+          pendingIndex.current = null;
+          setActiveIndex(index);
+        }
+        resolve();
+      };
+
+      image.onload = () => {
+        void image.decode().catch(() => undefined).then(markReady);
+      };
+      image.onerror = markReady;
+      image.src = finishedSoapPosts[index].image!.src;
+      if (image.complete && image.naturalWidth > 0) markReady();
+    });
+
+    imageLoads.current.set(index, load);
+    return load;
+  }, []);
+
+  useEffect(() => {
+    if (finishedSoapPosts.length > 1) {
+      void preloadImage((activeIndex + 1) % finishedSoapPosts.length);
+    }
+  }, [activeIndex, preloadImage]);
+
+  const moveTo = (index: number) => {
+    if (readyImages.current.has(index)) {
+      pendingIndex.current = null;
+      setActiveIndex(index);
+      return;
+    }
+    pendingIndex.current = index;
+    void preloadImage(index);
+  };
 
   useEffect(() => {
     if (isPaused || isHovered || isFocused || prefersReducedMotion || finishedSoapPosts.length < 2) return;
     const interval = window.setInterval(() => {
-      setActiveIndex((current) => (current + 1) % finishedSoapPosts.length);
+      moveTo((activeIndex + 1) % finishedSoapPosts.length);
     }, 5500);
     return () => window.clearInterval(interval);
-  }, [isFocused, isHovered, isPaused, prefersReducedMotion]);
+  }, [activeIndex, isFocused, isHovered, isPaused, prefersReducedMotion]);
 
   if (finishedSoapPosts.length === 0) return null;
 
   const activePost = finishedSoapPosts[activeIndex];
   const image = activePost.image!;
-  const showPrevious = () => setActiveIndex((current) => (current - 1 + finishedSoapPosts.length) % finishedSoapPosts.length);
-  const showNext = () => setActiveIndex((current) => (current + 1) % finishedSoapPosts.length);
+  const showPrevious = () => moveTo((activeIndex - 1 + finishedSoapPosts.length) % finishedSoapPosts.length);
+  const showNext = () => moveTo((activeIndex + 1) % finishedSoapPosts.length);
 
   return (
     <section className="sc-finished" aria-labelledby="sc-finished-title">
@@ -58,37 +114,40 @@ export default function FinishedSoapCarousel() {
           if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setIsFocused(false);
         }}
       >
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.article
-            key={activePost.slug}
-            className="sc-finished-slide"
-            role="group"
-            aria-roledescription="slide"
-            aria-label={`${activeIndex + 1} of ${finishedSoapPosts.length}: ${activePost.title}`}
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={prefersReducedMotion ? undefined : { opacity: 0, y: -8 }}
-            transition={{ duration: prefersReducedMotion ? 0 : 0.28 }}
-          >
-            <Link href={`/recipes/${activePost.slug}`} className="sc-finished-image-link" aria-label={`Read ${activePost.title}`}>
-              <img
-                src={image.src}
-                alt={carouselImageAlt(image.alt)}
-                width={image.width}
-                height={image.height}
-                loading="eager"
-              />
-            </Link>
-            <div className="sc-finished-copy">
-              <div className="sc-finished-meta"><span>RECIPE</span><i aria-hidden="true" /> SOAPSPICE JOURNAL</div>
-              <h3>{activePost.title}</h3>
-              <p>{activePost.excerpt}</p>
-              <Link href={`/recipes/${activePost.slug}`} className="sc-finished-link">
-                Open the recipe <ArrowRight size={17} aria-hidden="true" />
+        <div className="sc-finished-stage">
+          <AnimatePresence mode="sync" initial={false}>
+            <motion.article
+              key={activePost.slug}
+              className="sc-finished-slide"
+              role="group"
+              aria-roledescription="slide"
+              aria-label={`${activeIndex + 1} of ${finishedSoapPosts.length}: ${activePost.title}`}
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={prefersReducedMotion ? undefined : { opacity: 0, y: -4 }}
+              transition={{ duration: prefersReducedMotion ? 0 : 0.42, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <Link href={`/recipes/${activePost.slug}`} className="sc-finished-image-link" aria-label={`Read ${activePost.title}`}>
+                <img
+                  src={image.src}
+                  alt={carouselImageAlt(image.alt)}
+                  width={image.width}
+                  height={image.height}
+                  loading="eager"
+                  decoding="async"
+                />
               </Link>
-            </div>
-          </motion.article>
-        </AnimatePresence>
+              <div className="sc-finished-copy">
+                <div className="sc-finished-meta"><span>RECIPE</span><i aria-hidden="true" /> SOAPSPICE JOURNAL</div>
+                <h3>{activePost.title}</h3>
+                <p>{activePost.excerpt}</p>
+                <Link href={`/recipes/${activePost.slug}`} className="sc-finished-link">
+                  Open the recipe <ArrowRight size={17} aria-hidden="true" />
+                </Link>
+              </div>
+            </motion.article>
+          </AnimatePresence>
+        </div>
 
         <div className="sc-finished-controls" aria-label="Carousel controls">
           <span className="sc-finished-count" aria-live="polite">
