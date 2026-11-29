@@ -762,11 +762,12 @@ test('the first-batch shopping list uses calculator weights and links each item'
     assert.equal(url.protocol, 'https:');
     assert.ok(['www.amazon.com', 'amazon.com', 'amzn.to', 'link.amazon'].includes(url.hostname), item.id);
     assert.equal(item.isAffiliate, true, item.id);
-    if (['olive-oil', 'coconut-oil-76', 'sodium-hydroxide'].includes(item.id)) {
+    if (['olive-oil', 'coconut-oil-76', 'sodium-hydroxide', 'first-batch-lye-pitcher'].includes(item.id)) {
       const expectedUrl = {
         'olive-oil': 'https://link.amazon/B05XVs4dh',
         'coconut-oil-76': 'https://link.amazon/B0ftBOaqY',
         'sodium-hydroxide': 'https://link.amazon/B0auKg6My',
+        'first-batch-lye-pitcher': 'https://link.amazon/B0cE7Qk6r',
       }[item.id];
       assert.equal(url.href, expectedUrl);
       assert.equal(url.searchParams.get('tag'), null);
@@ -835,14 +836,30 @@ test('the owner sodium-hydroxide Special Link covers lye products but not lye eq
     assert.deepEqual(getAmazonLink(id, search), { href: sodiumHydroxideUrl, isAffiliate: true });
   }
 
-  for (const [id, search] of [
-    ['lye-pitcher', 'heat resistant lye safe plastic pitcher soap making'],
-    ['lye-burn-first-aid', 'lye burn first aid'],
-  ]) {
+  const lyePitcher = getAmazonLink('lye-pitcher', 'heat resistant lye safe plastic pitcher soap making');
+  assert.equal(lyePitcher.href, 'https://link.amazon/B0cE7Qk6r');
+  assert.notEqual(lyePitcher.href, sodiumHydroxideUrl);
+
+  for (const [id, search] of [['lye-burn-first-aid', 'lye burn first aid']]) {
     const equipmentOrSafetyLink = getAmazonLink(id, search);
     assert.notEqual(equipmentOrSafetyLink.href, sodiumHydroxideUrl);
     assert.equal(new URL(equipmentOrSafetyLink.href).hostname, 'www.amazon.com');
   }
+});
+
+test('the owner lye-vessel Special Link covers lye pitchers and vessels but not batter pitchers', () => {
+  const lyeVesselUrl = 'https://link.amazon/B0cE7Qk6r';
+  for (const [id, search] of [
+    ['lye-pitcher', 'heat resistant lye safe plastic pitcher soap making'],
+    ['first-batch-lye-pitcher', 'HDPE #2 lye mixing pitcher soap making'],
+    ['lye-safe-cups', 'soap making lye safe pouring cups'],
+  ]) {
+    assert.deepEqual(getAmazonLink(id, search), { href: lyeVesselUrl, isAffiliate: true });
+  }
+
+  const batterPitchers = getAmazonLink('batter-pitchers', 'soap making batter pitchers');
+  assert.notEqual(batterPitchers.href, lyeVesselUrl);
+  assert.equal(new URL(batterPitchers.href).hostname, 'www.amazon.com');
 });
 
 test('Amazon shopping pages disclose paid links and do not mislabel them as untracked', async () => {

@@ -29,6 +29,11 @@ export function getAmazonLink(id: string, search: string) {
     (/^palm-kernel(?:-|$)/i.test(id) || /\bpalm[\s-]+kernel\b/i.test(search));
   const hasPalmOilMatch = !isPalmKernel &&
     (/^palm-oil(?:-|$)/i.test(id) || /\bpalm[\s-]+oil\b/i.test(search));
+  const normalizedSearch = search.toLowerCase().replace(/[^a-z0-9]+/g, ' ');
+  const hasLyeVesselMatch = /^(?:first-batch-)?lye-(?:safe-)?(?:pitcher|vessel|container)s?(?:-|$)/i.test(id) ||
+    /^lye-safe-containers(?:-|$)/i.test(id) ||
+    (/\blye\b.*\b(?:pitchers?|vessels?|containers?|cups?)\b/.test(normalizedSearch) ||
+      /\b(?:pitchers?|vessels?|containers?|cups?)\b.*\blye\b/.test(normalizedSearch));
   const hasLyeChemicalName = /\b(?:sodium hydroxide|naoh)\b/i.test(search);
   const hasLyeProductTerms = /\b(?:beads|crystals|flakes|granules|pellets)\b/i.test(search) ||
     /\blye for soap making\b/i.test(search);
@@ -49,9 +54,11 @@ export function getAmazonLink(id: string, search: string) {
           ? 'palm-kernel-oil'
           : hasPalmOilMatch
             ? 'palm-oil'
-          : hasLyeProductMatch
-            ? 'sodium-hydroxide'
-            : undefined;
+            : hasLyeVesselMatch
+              ? 'lye-vessel'
+              : hasLyeProductMatch
+                ? 'sodium-hydroxide'
+                : undefined;
   const approved = categoryLinkId ? links[categoryLinkId] ?? links[id] : links[id];
   const searchUrl = new URL('https://www.amazon.com/s');
   searchUrl.searchParams.set('k', search);
