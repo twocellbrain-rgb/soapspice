@@ -817,9 +817,7 @@ test('the owner palm-oil Special Link excludes palm-kernel products', () => {
   assert.deepEqual(regularPalm, { href: 'https://link.amazon/B0dSC1T4M', isAffiliate: true });
 
   const palmKernel = getAmazonLink('palm-kernel-oil', 'palm kernel oil for soap making');
-  const palmKernelUrl = new URL(palmKernel.href);
-  assert.equal(palmKernelUrl.hostname, 'www.amazon.com');
-  assert.equal(palmKernelUrl.searchParams.get('tag'), 'soapspice1-20');
+  assert.deepEqual(palmKernel, { href: 'https://link.amazon/B0g4Z4mhy', isAffiliate: true });
 });
 
 test('Amazon shopping pages disclose paid links and do not mislabel them as untracked', async () => {

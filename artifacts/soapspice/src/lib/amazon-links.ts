@@ -25,6 +25,8 @@ export function getAmazonLink(id: string, search: string) {
   const hasCoconutOilMatch = !isFractionatedCoconut &&
     (/^coconut-oil(?:-|$)/i.test(id) || /\bcoconut[\s-]+oil\b/i.test(search));
   const isPalmKernel = /^palm-kernel(?:-|$)/i.test(id) || /\bpalm[\s-]+kernel\b/i.test(search);
+  const hasPalmKernelMatch = isPalmKernel &&
+    (/^palm-kernel(?:-|$)/i.test(id) || /\bpalm[\s-]+kernel\b/i.test(search));
   const hasPalmOilMatch = !isPalmKernel &&
     (/^palm-oil(?:-|$)/i.test(id) || /\bpalm[\s-]+oil\b/i.test(search));
   const categoryLinkId = isPomaceOliveOil
@@ -35,9 +37,11 @@ export function getAmazonLink(id: string, search: string) {
         ? 'fractionated-coconut-oil'
       : hasCoconutOilMatch
         ? 'coconut-oil'
-        : hasPalmOilMatch
-          ? 'palm-oil'
-          : undefined;
+        : hasPalmKernelMatch
+          ? 'palm-kernel-oil'
+          : hasPalmOilMatch
+            ? 'palm-oil'
+            : undefined;
   const approved = categoryLinkId ? links[categoryLinkId] ?? links[id] : links[id];
   const searchUrl = new URL('https://www.amazon.com/s');
   searchUrl.searchParams.set('k', search);
