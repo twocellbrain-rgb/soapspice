@@ -812,6 +812,16 @@ test('the owner coconut-oil Special Link covers regular coconut oil but not frac
   assert.deepEqual(fractionatedLink, { href: 'https://link.amazon/B083Ba6Rs', isAffiliate: true });
 });
 
+test('the owner palm-oil Special Link excludes palm-kernel products', () => {
+  const regularPalm = getAmazonLink('palm-oil', 'regular palm oil for soap making');
+  assert.deepEqual(regularPalm, { href: 'https://link.amazon/B0dSC1T4M', isAffiliate: true });
+
+  const palmKernel = getAmazonLink('palm-kernel-oil', 'palm kernel oil for soap making');
+  const palmKernelUrl = new URL(palmKernel.href);
+  assert.equal(palmKernelUrl.hostname, 'www.amazon.com');
+  assert.equal(palmKernelUrl.searchParams.get('tag'), 'soapspice1-20');
+});
+
 test('Amazon shopping pages disclose paid links and do not mislabel them as untracked', async () => {
   for (const route of ['/first-batch-shopping-list', '/how-to-start-soapmaking']) {
     const html = (await htmlFor(route)).replaceAll('<!-- -->', '');
