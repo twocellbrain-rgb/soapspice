@@ -781,7 +781,6 @@ test('the owner olive-oil Special Link covers all olive-oil placements without c
   const oliveOilUrl = 'https://link.amazon/B05XVs4dh';
   for (const [id, search] of [
     ['olive-oil', 'Olive Oil soap making'],
-    ['olive-oil-pomace', 'Olive Oil (pomace) soap making'],
     ['soapspice-post-spring-bloom-layered-soap-recipe-formula-0', 'regular olive oil for cold process soap making'],
   ]) {
     assert.deepEqual(getAmazonLink(id, search), { href: oliveOilUrl, isAffiliate: true });
@@ -793,6 +792,11 @@ test('the owner olive-oil Special Link covers all olive-oil placements without c
   assert.equal(nonOliveUrl.hostname, 'www.amazon.com');
   assert.equal(nonOliveUrl.searchParams.get('tag'), 'soapspice1-20');
   assert.match(await htmlFor('/recipes/spring-bloom-layered-soap-recipe'), /class="scp-ingredient-amazon" href="https:\/\/link\.amazon\/B05XVs4dh"/);
+});
+
+test('the owner pomace olive-oil link takes precedence over the general olive-oil link', () => {
+  const link = getAmazonLink('olive-oil-pomace', 'Olive Oil (pomace) soap making');
+  assert.deepEqual(link, { href: 'https://link.amazon/B0j0Ovfqe', isAffiliate: true });
 });
 
 test('the owner coconut-oil Special Link covers regular coconut oil but not fractionated oil', () => {

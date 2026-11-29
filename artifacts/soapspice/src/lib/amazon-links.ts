@@ -16,11 +16,20 @@ for (const [id, href] of Object.entries(links)) {
 export const hasAmazonAffiliateLinks = Boolean(associateTag) || Object.keys(links).length > 0;
 
 export function getAmazonLink(id: string, search: string) {
-  const hasOliveOilMatch = /^olive-oil(?:-|$)/i.test(id) || /\bolive[\s-]+oil\b/i.test(search);
+  const isPomaceOliveOil = /^olive-oil-pomace(?:-|$)/i.test(id) ||
+    (/\bolive[\s-]+oil\b/i.test(search) && /\bpomace\b/i.test(search));
+  const hasOliveOilMatch = !isPomaceOliveOil &&
+    (/^olive-oil(?:-|$)/i.test(id) || /\bolive[\s-]+oil\b/i.test(search));
   const isFractionatedCoconut = /\bfractionated\b/i.test(`${id} ${search}`);
   const hasCoconutOilMatch = !isFractionatedCoconut &&
     (/^coconut-oil(?:-|$)/i.test(id) || /\bcoconut[\s-]+oil\b/i.test(search));
-  const categoryLinkId = hasOliveOilMatch ? 'olive-oil' : hasCoconutOilMatch ? 'coconut-oil' : undefined;
+  const categoryLinkId = isPomaceOliveOil
+    ? 'olive-oil-pomace'
+    : hasOliveOilMatch
+      ? 'olive-oil'
+      : hasCoconutOilMatch
+        ? 'coconut-oil'
+        : undefined;
   const approved = categoryLinkId ? links[categoryLinkId] ?? links[id] : links[id];
   const searchUrl = new URL('https://www.amazon.com/s');
   searchUrl.searchParams.set('k', search);
