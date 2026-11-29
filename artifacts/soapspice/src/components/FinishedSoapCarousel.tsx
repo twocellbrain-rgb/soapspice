@@ -134,7 +134,6 @@ export default function FinishedSoapCarousel() {
                   width={image.width}
                   height={image.height}
                   loading="eager"
-                  decoding="async"
                 />
               </Link>
               <div className="sc-finished-copy">
