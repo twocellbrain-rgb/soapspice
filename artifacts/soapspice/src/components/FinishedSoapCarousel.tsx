@@ -8,6 +8,12 @@ const finishedSoapPosts = publishedSoapmakingPosts.filter(
   (post) => post.kind === 'recipe' && post.image,
 );
 
+function carouselImageAlt(alt: string) {
+  return alt
+    .replace(/^Two AI-generated views of /i, 'Two views of ')
+    .replace(/^AI-generated (?:illustration|views?) of /i, '');
+}
+
 export default function FinishedSoapCarousel() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
@@ -67,12 +73,11 @@ export default function FinishedSoapCarousel() {
             <Link href={`/recipes/${activePost.slug}`} className="sc-finished-image-link" aria-label={`Read ${activePost.title}`}>
               <img
                 src={image.src}
-                alt={image.alt}
+                alt={carouselImageAlt(image.alt)}
                 width={image.width}
                 height={image.height}
                 loading="eager"
               />
-              <span className="sc-finished-image-caption">{image.caption}</span>
             </Link>
             <div className="sc-finished-copy">
               <div className="sc-finished-meta"><span>RECIPE</span><i aria-hidden="true" /> SOAPSPICE JOURNAL</div>
