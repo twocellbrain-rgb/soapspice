@@ -1,5 +1,6 @@
 import { Check } from 'lucide-react';
 import { fragranceIfraScreen, fragranceWeightGrams, GRAMS_PER_OUNCE, type FragranceRow } from '@/lib/formulation';
+import FormulaAmountFlow, { type FormulaFlowMaterial } from '@/components/FormulaAmountFlow';
 
 export type OilResultRow = {
   id: string;
@@ -36,6 +37,17 @@ export default function FormulaResults({
     { id: 'result-liquid', name: `${liquidName} for NaOH solution`, grams: result.liquid },
     { id: 'result-fragrance-total', name: fragrances.length ? 'Total fragrance' : 'Fragrance · unscented', grams: result.fragranceTotalGrams },
   ];
+  const flowMaterials: FormulaFlowMaterial[] = [
+    ...oils.map((oil) => ({ id: `oil-${oil.id}`, name: oil.name, weightGrams: oil.weight, kind: 'oil' as const })),
+    { id: 'naoh', name: `NaOH · ${superfat}% superfat`, weightGrams: result.naoh, kind: 'naoh' },
+    { id: 'liquid', name: liquidName, weightGrams: result.liquid, kind: 'liquid' },
+    ...fragrances.map((fragrance) => ({
+      id: `fragrance-${fragrance.id}`,
+      name: fragrance.name,
+      weightGrams: fragranceWeightGrams(fragrance, totalOilGrams),
+      kind: 'fragrance' as const,
+    })),
+  ];
 
   return (
     <section
@@ -55,6 +67,15 @@ export default function FormulaResults({
           {' '}Sodium hydroxide (NaOH) is commonly called lye.
         </p>
       </header>
+
+      <div className="mt-5">
+        <FormulaAmountFlow
+          title="Full-batch composition"
+          description="A visual view of this validated formula."
+          materials={flowMaterials}
+          testId="validated-formula-flow"
+        />
+      </div>
 
       <section className="mt-6" aria-labelledby="results-required-heading">
         <h3 id="results-required-heading" className="mb-3 font-bold">Required amounts</h3>

@@ -25,6 +25,7 @@ import bundledSoapmakingNotes from '@/data/ingredient-soapmaking-notes.json';
 import { calculateNaohFormula, convertFragrancesToWeightUnit, fragranceUnitForOilUnit, fragrancesAtScentStrength, GRAMS_PER_OUNCE, inferScentStrength, oilWeightTotal, percentagesFromWeights, scentStrengthAmounts, validateNaohFormula, type FragranceRow, type ScentStrength } from '@/lib/formulation';
 import FragranceSection from '@/components/FragranceSection';
 import FormulaResults from '@/components/FormulaResults';
+import FormulaAmountFlow from '@/components/FormulaAmountFlow';
 import CalculatorIngredientProductRecommendations from '@/components/CalculatorIngredientProductRecommendations';
 import { ErrorBoundary } from '@/components/error-boundary';
 import { Toaster } from '@/components/ui/toaster';
@@ -718,6 +719,21 @@ function CalculatorPage({ mode = 'edit' }: { mode?: 'edit' | 'results' }) {
                 </div>;
               })}
               <div className={`mt-4 flex flex-wrap items-center justify-between gap-2 rounded-2xl px-4 py-3 text-sm font-bold ${totalOilGrams > 0 && Math.abs(totalPercent - 100) <= .01 ? 'bg-[hsl(184_75%_35%/.1)] text-[hsl(var(--primary))]' : 'bg-[hsl(var(--destructive)/.08)] text-[hsl(var(--destructive))]'}`} data-testid="result-oil-total"><span>Total oils · {totalPercent.toFixed(1)}%</span><span className="font-data">{totalOilGrams.toFixed(1)} g · {(totalOilGrams / GRAMS_PER_OUNCE).toFixed(2)} oz</span></div>
+              {oils.length > 0 && (
+                <div className="mt-5">
+                  <FormulaAmountFlow
+                    title="Live oil blend"
+                    description="Shares adjust as you change oil weights."
+                    materials={oils.map((oil) => ({
+                      id: oil.id,
+                      name: ingredientMap.get(oil.id)?.name ?? oil.name,
+                      weightGrams: oil.weight,
+                      kind: 'oil' as const,
+                    }))}
+                    testId="live-oil-blend-flow"
+                  />
+                </div>
+              )}
             </div>}
           </div>
           <div id="calculator-step-liquid" className="print-card scroll-mt-32 rounded-3xl border border-[hsl(var(--border))] bg-white p-5 shadow-card sm:p-7">
