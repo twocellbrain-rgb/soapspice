@@ -34,6 +34,11 @@ export function getAmazonLink(id: string, search: string) {
     /^lye-safe-containers(?:-|$)/i.test(id) ||
     (/\blye\b.*\b(?:pitchers?|vessels?|containers?|cups?)\b/.test(normalizedSearch) ||
       /\b(?:pitchers?|vessels?|containers?|cups?)\b.*\blye\b/.test(normalizedSearch));
+  const hasSoapMoldOrCuttingMatch =
+    /^(?:(?:first-batch-)?(?:soap|loaf|supported-loaf)-mold|first-batch-mold|soap-cutter|cutting-board-knife)(?:-|$)/i.test(id) ||
+    /\b(?:soap|loaf)\s+molds?\b/i.test(search) ||
+    /\bsoap\s+(?:wire\s+)?cutters?\b/i.test(search) ||
+    /\b(?:straight\s+(?:blade|knife)|wire\s+cutter)\b.*\bsoap\b/i.test(search);
   const hasLyeChemicalName = /\b(?:sodium hydroxide|naoh)\b/i.test(search);
   const hasLyeProductTerms = /\b(?:beads|crystals|flakes|granules|pellets)\b/i.test(search) ||
     /\blye for soap making\b/i.test(search);
@@ -54,11 +59,13 @@ export function getAmazonLink(id: string, search: string) {
           ? 'palm-kernel-oil'
           : hasPalmOilMatch
             ? 'palm-oil'
-            : hasLyeVesselMatch
-              ? 'lye-vessel'
-              : hasLyeProductMatch
-                ? 'sodium-hydroxide'
-                : undefined;
+              : hasLyeVesselMatch
+                ? 'lye-vessel'
+                : hasLyeProductMatch
+                  ? 'sodium-hydroxide'
+                  : hasSoapMoldOrCuttingMatch
+                    ? 'soap-mold-cutting'
+                    : undefined;
   const approved = categoryLinkId ? links[categoryLinkId] ?? links[id] : links[id];
   const searchUrl = new URL('https://www.amazon.com/s');
   searchUrl.searchParams.set('k', search);

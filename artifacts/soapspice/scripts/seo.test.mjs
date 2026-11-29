@@ -762,12 +762,13 @@ test('the first-batch shopping list uses calculator weights and links each item'
     assert.equal(url.protocol, 'https:');
     assert.ok(['www.amazon.com', 'amazon.com', 'amzn.to', 'link.amazon'].includes(url.hostname), item.id);
     assert.equal(item.isAffiliate, true, item.id);
-    if (['olive-oil', 'coconut-oil-76', 'sodium-hydroxide', 'first-batch-lye-pitcher'].includes(item.id)) {
+    if (['olive-oil', 'coconut-oil-76', 'sodium-hydroxide', 'first-batch-lye-pitcher', 'first-batch-mold'].includes(item.id)) {
       const expectedUrl = {
         'olive-oil': 'https://link.amazon/B05XVs4dh',
         'coconut-oil-76': 'https://link.amazon/B0ftBOaqY',
         'sodium-hydroxide': 'https://link.amazon/B0auKg6My',
         'first-batch-lye-pitcher': 'https://link.amazon/B0cE7Qk6r',
+        'first-batch-mold': 'https://link.amazon/B0a6mpTMx',
       }[item.id];
       assert.equal(url.href, expectedUrl);
       assert.equal(url.searchParams.get('tag'), null);
@@ -860,6 +861,22 @@ test('the owner lye-vessel Special Link covers lye pitchers and vessels but not 
   const batterPitchers = getAmazonLink('batter-pitchers', 'soap making batter pitchers');
   assert.notEqual(batterPitchers.href, lyeVesselUrl);
   assert.equal(new URL(batterPitchers.href).hostname, 'www.amazon.com');
+});
+
+test('the owner soap-mold and cutting Special Link covers molds and soap-cutting tools', () => {
+  const moldAndCuttingUrl = 'https://link.amazon/B0a6mpTMx';
+  for (const [id, search] of [
+    ['first-batch-mold', 'small silicone loaf soap mold'],
+    ['loaf-mold', '800 g silicone loaf mold cold process soap making'],
+    ['soap-cutter', 'soap loaf cutter straight knife soap making'],
+    ['cutting-board-knife', 'cutting board kitchen knife soap making embeds'],
+  ]) {
+    assert.deepEqual(getAmazonLink(id, search), { href: moldAndCuttingUrl, isAffiliate: true });
+  }
+
+  const unrelatedKnife = getAmazonLink('kitchen-knife', 'kitchen knife');
+  assert.notEqual(unrelatedKnife.href, moldAndCuttingUrl);
+  assert.equal(new URL(unrelatedKnife.href).hostname, 'www.amazon.com');
 });
 
 test('Amazon shopping pages disclose paid links and do not mislabel them as untracked', async () => {
