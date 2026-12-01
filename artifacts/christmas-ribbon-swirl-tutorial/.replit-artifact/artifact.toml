@@ -1,0 +1,29 @@
+kind = "video"
+videoAspectRatio = "9:16"
+previewPath = "/christmas-ribbon-swirl-tutorial/"
+title = "Christmas Ribbon Swirl Soap — YouTube Short"
+description = "A vibrant 60-second vertical soapmaking video based on SoapSpice’s Christmas Ribbon Swirl recipe, with animated process annotations and finished-bar views."
+version = "1.0.0"
+id = "artifacts/christmas-ribbon-swirl-tutorial"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/christmas-ribbon-swirl-tutorial/" ]
+localPort = 19754
+
+[services.development]
+run = "pnpm --filter @workspace/christmas-ribbon-swirl-tutorial run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/christmas-ribbon-swirl-tutorial", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/christmas-ribbon-swirl-tutorial/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "19754"
+BASE_PATH = "/christmas-ribbon-swirl-tutorial/"
