@@ -311,17 +311,21 @@
 .scp-recipe-summary dt { color:#698078; font-family:'Space Mono',monospace; font-size:10px; letter-spacing:.08em; text-transform:uppercase; }
 .scp-recipe-summary dd { margin:5px 0 0; color:#173d3c; font-size:14px; font-weight:700; line-height:1.45; }
 .scp-formula-table-wrap { margin-top:18px; overflow-x:auto; border:1px solid #e4e7dc; background:#fffdf7; }
-.scp-formula-table { width:100%; min-width:440px; border-collapse:collapse; text-align:left; }
+.scp-formula-table { width:100%; min-width:520px; table-layout:fixed; border-collapse:collapse; text-align:left; }
 .scp-formula-table caption { padding:12px 13px 8px; color:#64766f; font-size:13px; line-height:1.5; text-align:left; caption-side:top; }
 .scp-formula-table thead th { padding:10px 12px; border-bottom:1px solid #dce4d6; color:#557168; font-family:'Space Mono',monospace; font-size:10px; letter-spacing:.06em; text-transform:uppercase; }
+.scp-formula-table thead th:first-child,.scp-formula-table tbody th { width:58%; }
+.scp-formula-table thead th:nth-child(2),.scp-formula-table tbody td:nth-child(2) { width:22%; }
+.scp-formula-table thead th:nth-child(3),.scp-formula-table tbody td:nth-child(3) { width:20%; }
 .scp-formula-table tbody tr + tr { border-top:1px solid #edf0e8; }
 .scp-formula-table tbody th,.scp-formula-table tbody td { padding:11px 12px; color:#294d48; font-size:14px; line-height:1.55; vertical-align:top; }
 .scp-formula-table tbody th { font-weight:700; }
 .scp-formula-table tbody th small { display:block; max-width:270px; margin-top:3px; color:#718079; font-size:12px; font-weight:400; line-height:1.5; }
-.scp-formula-ingredient-title { display:flex; flex-wrap:wrap; align-items:center; gap:5px 9px; }
-.scp-formula-ingredient-title .scp-ingredient-amazon-wrap { margin-top:0; flex:none; }
-.scp-ingredient-amazon-wrap { display:inline-flex; margin-top:0; flex-direction:column; align-items:center; gap:3px; vertical-align:middle; }
-.scp-page a.amazon-price-button.scp-ingredient-amazon,.scp-page a.amazon-price-button.scp-ingredient-amazon:hover { width:max-content; min-height:28px; padding:5px 10px; border-radius:999px; font-size:10px; line-height:1.2; text-decoration:none; }
+.scp-formula-ingredient-title { display:grid; grid-template-columns:minmax(0,1fr) 104px; align-items:center; gap:8px; }
+.scp-formula-ingredient-title > span:first-child { min-width:0; overflow-wrap:anywhere; }
+.scp-formula-ingredient-title .scp-ingredient-amazon-wrap { width:104px; margin-top:0; }
+.scp-ingredient-amazon-wrap { display:inline-flex; width:104px; margin-top:0; flex-direction:column; align-items:center; gap:3px; vertical-align:middle; }
+.scp-page a.amazon-price-button.scp-ingredient-amazon,.scp-page a.amazon-price-button.scp-ingredient-amazon:hover { width:100%; min-height:32px; padding:6px 7px; border-radius:999px; font-size:10px; line-height:1.2; text-decoration:none; }
 .scp-page a.amazon-price-button.scp-ingredient-amazon:hover { transform:translateY(-1px); }
 .scp-page a.amazon-price-button.scp-ingredient-amazon:focus-visible { outline:2px solid #087d7d; outline-offset:3px; }
 .scp-ingredient-affiliate { display:block; margin-top:0 !important; color:#718079 !important; font-size:9px !important; font-weight:500 !important; line-height:1.25 !important; text-align:center; }
@@ -382,8 +386,8 @@
 .scp-shopping-item { display:flex; min-height:0; padding:14px 0; align-items:center; justify-content:flex-start; gap:13px; border-bottom:1px solid #e1e5d9; }
 .scp-shopping-item-copy { display:flex; min-width:0; align-items:flex-start; gap:10px; }
 .scp-shopping-item-detail { min-width:0; flex:1; }
-.scp-shopping-item-title { display:flex; min-width:0; flex-wrap:wrap; align-items:baseline; gap:0 9px; }
-.scp-shopping-item-title .scp-ingredient-amazon-wrap { margin-top:0; }
+.scp-shopping-item-title { display:grid; min-width:0; grid-template-columns:minmax(0,1fr) 104px; align-items:center; gap:10px; }
+.scp-shopping-item-title .scp-ingredient-amazon-wrap { width:104px; margin-top:0; }
 .scp-checkmark { display:grid; width:25px; height:25px; flex:none; margin-top:2px; place-items:center; border:1px solid #bfd8c6; border-radius:50%; color:var(--scp-teal); }
 .scp-shopping-item h4 { margin:0; font-family:'Fraunces',Georgia,serif; font-size:17px; letter-spacing:-.02em; line-height:1.15; }
 .scp-shopping-item-copy p { margin:4px 0 0; color:#718079; font-size:12px; line-height:1.55; }
