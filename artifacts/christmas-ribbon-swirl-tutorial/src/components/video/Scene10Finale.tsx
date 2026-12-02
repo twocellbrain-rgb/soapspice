@@ -1,5 +1,4 @@
 import { motion } from 'framer-motion';
-import soapSpiceLogo from '@assets/soapspice-logo.webp';
 import { Photo, SceneShell, imagePath } from './shotKit';
 
 export function Scene10Finale() {
@@ -27,7 +26,7 @@ export function Scene10Finale() {
         UNSCENTED · 500 G OILS · 4–6 WEEK CURE
       </motion.div>
       <motion.div style={{ position: 'absolute', left: '7%', width: '86%', top: '76%', height: '16vh', zIndex: 12, display: 'grid', placeItems: 'center' }} initial={{ opacity: 0, scale: 0.88, y: 14 }} animate={{ opacity: 1, scale: 1, y: 0 }} transition={{ delay: 3.25, duration: 0.55 }}>
-        <img src={soapSpiceLogo} alt="SoapSpice" style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
+        <img src={imagePath('soapspice-logo-transparent.png')} alt="SoapSpice" style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
       </motion.div>
       <motion.div style={{ position: 'absolute', bottom: '5%', left: '7%', right: '7%', textAlign: 'center', zIndex: 12, font: '600 2.3vmin var(--font-body)', color: '#143c3b' }} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 3.8 }}>Illustrative design · actual pattern varies.</motion.div>
       <motion.div

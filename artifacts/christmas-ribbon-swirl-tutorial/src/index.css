@@ -40,7 +40,7 @@ body {
   font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  background: var(--color-primary);
+  background: var(--color-cream);
   overflow: hidden;
 }
 
@@ -72,6 +72,7 @@ body {
   overflow: hidden;
   border-radius: 2.4vmin;
   background: var(--color-cream);
+  border: .5vmin solid var(--color-paper);
   box-shadow: 0 2.2vmin 6vmin rgba(20,60,59,.22);
 }
 .photo-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -90,10 +91,13 @@ body {
 }
 .pill {
   border-radius: 99px;
-  padding: 1.1vmin 2vmin;
-  font: 700 2.05vmin/1 var(--font-mono);
-  letter-spacing: .04em;
+  padding: 1.35vmin 2.25vmin;
+  border: .2vmin solid currentColor;
+  font: 700 2.55vmin/1.05 var(--font-mono);
+  letter-spacing: .035em;
   text-transform: uppercase;
+  text-shadow: 0 1px 1px rgba(0,0,0,.2);
+  box-shadow: 0 .65vmin 1.5vmin rgba(20,60,59,.22);
 }
 .outlined {
   -webkit-text-stroke: .22vmin var(--outline-color, currentColor);

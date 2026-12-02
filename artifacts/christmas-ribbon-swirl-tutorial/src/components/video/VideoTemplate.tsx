@@ -1,10 +1,10 @@
-import { useEffect, useRef } from 'react';
+import { useSyncExternalStore } from 'react';
 import { AnimatePresence } from 'framer-motion';
+import { playerBridge } from '@/lib/video/playerBridge';
 import {
   VideoCanvas,
   type VideoAspectRatio,
   VideoPausedContext,
-  useVideoAudio,
   useVideoPlayer,
 } from '@/lib/video';
 import { Scene01Hook } from './Scene01Hook';
@@ -17,6 +17,7 @@ import { Scene07Return } from './Scene07Return';
 import { Scene08Sweep } from './Scene08Sweep';
 import { Scene09Cure } from './Scene09Cure';
 import { Scene10Finale } from './Scene10Finale';
+import { RibbonLayer } from './RibbonLayer';
 
 export const SCENE_DURATIONS = {
   hook: 6000,
@@ -32,16 +33,6 @@ export const SCENE_DURATIONS = {
 };
 
 const VIDEO_ASPECT_RATIO: VideoAspectRatio = '9:16';
-const SCENE_START_SEC: Record<string, number> = (() => {
-  const starts: Record<string, number> = {};
-  let elapsedMs = 0;
-  for (const [key, duration] of Object.entries(SCENE_DURATIONS)) {
-    starts[key] = elapsedMs / 1000;
-    elapsedMs += duration;
-  }
-  return starts;
-})();
-
 const SCENES = [
   Scene01Hook,
   Scene02Palette,
@@ -55,41 +46,15 @@ const SCENES = [
   Scene10Finale,
 ];
 
-type AudioPlayback = {
-  volume: number;
-  currentTime: number;
-  pause: () => void;
-  play: () => Promise<void>;
-};
-
 export default function VideoTemplate() {
   const { currentScene, currentSceneKey } = useVideoPlayer({
     durations: SCENE_DURATIONS,
   });
-  const { muted, paused } = useVideoAudio();
-  const audioRef = useRef<HTMLAudioElement | null>(null);
-  const lastSceneKeyRef = useRef<string | null>(null);
-
-  useEffect(() => {
-    const mediaNode = audioRef.current;
-    if (!mediaNode) return;
-    const audio = mediaNode as unknown as AudioPlayback;
-    audio.volume = 0.48;
-    if (paused) {
-      audio.pause();
-      return;
-    }
-    if (lastSceneKeyRef.current !== currentSceneKey) {
-      lastSceneKeyRef.current = currentSceneKey;
-      const targetTime = SCENE_START_SEC[currentSceneKey] ?? 0;
-      if (Math.abs(audio.currentTime - targetTime) > 0.18) {
-        audio.currentTime = targetTime;
-      }
-    }
-    audio.play().catch(() => {
-      // Browser autoplay may be blocked. The film still plays silently.
-    });
-  }, [currentSceneKey, muted, paused]);
+  const paused = useSyncExternalStore(
+    playerBridge.subscribe,
+    () => playerBridge.getState().paused,
+    () => playerBridge.getState().paused,
+  );
 
   const Scene = SCENES[currentScene];
 
@@ -102,14 +67,7 @@ export default function VideoTemplate() {
         <AnimatePresence mode="sync" initial={false}>
           {Scene && <Scene key={currentSceneKey} />}
         </AnimatePresence>
-        <audio
-          ref={audioRef}
-          src={`${import.meta.env.BASE_URL}audio/bg_music.mp3`}
-          preload="auto"
-          autoPlay
-          muted={muted}
-          aria-label="SoapSpice holiday instrumental"
-        />
+        <RibbonLayer sceneIndex={currentScene} />
       </VideoPausedContext.Provider>
     </VideoCanvas>
   );

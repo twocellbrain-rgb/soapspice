@@ -33,7 +33,7 @@
 **Choreography:** 0.0 red vein crop already visible, headline snaps in at 0.1; 0.5 first 1.08x beat; 0.95 second image crop punches to edge swirl; 1.4 photo pulls back into three-bar composition; 2.0 tiny labels tick on; 3.2 glint line passes over the central face; 4.8 camera pushes into one ivory/red boundary, then carries it to edge. New visual event every 0.5s in first second, then at least once each second.
 **Transition contract:** One red curved vein stays on-screen and transforms into the red mica pool in Shot 02; paired with an ivory circular iris.
 **Assets/technique:** Existing cover photo `public/images/christmas-ribbon-swirl-cover.jpeg`; photo plane, masked crop, SVG annotation stroke. Fraunces + DM Sans + Space Mono.
-**Sound intent:** Bright, playful instrumental beat; opening cut at nearest usable onset, alignment pending audio.
+**Sound intent:** Silent playback; visual rhythm is carried by the cuts and annotation motion.
 
 ### Shot 02 / 6.00–12.00s / 6s — “THREE COLORS. ONE BASE.”
 **Purpose:** Explain the color system and that colors are mica in soap batter, not kitchen ingredients.
@@ -43,7 +43,7 @@
 **Choreography:** 0.0 red orbital line becomes red circle at upper left; 0.2 cream aperture opens to photo; 0.7 red annotation traces to left cup; 1.7 green label traces to right cup; 2.8 ivory label marks front cup; 3.8 photo gently reframes tighter; 4.6 footer writes on; 5.2 panel splits into three measured lanes toward next shot.
 **Transition contract:** The three vertical color lanes carry position and color into the next shot's formula ruler; image exits through a fast cream split with the numeric ruler already appearing.
 **Assets/technique:** Existing `christmas-ribbon-step-divide-color.jpeg`; SVG annotation lines; solid teal field.
-**Sound intent:** Keep beat; sync color labels and split to nearest accents after music analysis.
+**Sound intent:** Silent playback; the color labels and split provide the rhythm.
 
 ### Shot 03 / 12.00–18.00s / 6s — “MEASURE THIS BATCH.”
 **Purpose:** Give a compact, accurate recipe snapshot while avoiding a dangerously misleading implied full formula.
@@ -53,7 +53,7 @@
 **Choreography:** 0.0 three lanes slam in and lock; 0.35 “500 g” scales to 25vmin; 1.0 oils tick down one at a time every 0.4s; 2.9 bracket traces around total; 3.4 superfat stamps; 4.0 NaOH and water are paired under a warning asterisk; 5.0 footnote types in as ruler ticks turn into safety borders; 5.6 border closes around next image.
 **Transition contract:** Ruler's two tall side bars fold inward to become the safety boundary around a lye pitcher, while the large “500” wipes into the next heading.
 **Assets/technique:** Typography and SVG measurement bracket; no product photo. Distinct graphic medium after prior photo.
-**Sound intent:** Metered clicks implied visually on beat; no added effects. Music alignment pending.
+**Sound intent:** Silent playback; no added effects.
 
 ### Shot 04 / 18.00–24.00s / 6s — “LYE: SAFETY FIRST.”
 **Purpose:** Convey the essential direction and PPE before showing later batter handling; avoid simplifying chemical safety.
@@ -63,7 +63,7 @@
 **Choreography:** 0.0 safety border opens from the formula brackets; 0.25 image reveals; 0.8 goggles/gloves/sleeves appear sequentially; 2.0 directional arrow draws down into pitcher; 2.7 “NaOH → WATER” locks; 3.6 “NEVER reverse it” appears as a crossed arrow; 4.5 ventilation note arrives; 5.4 pitcher rim scales forward to become the bowl rim in next scene.
 **Transition contract:** Pitcher rim enlarges into round mixing bowl rim; photo fades only after incoming bowl crop is present, and headline shears upward on the same beat.
 **Assets/technique:** Existing `christmas-ribbon-step-mix-lye-solution.jpeg`; only show the illustration as a visual reference, safety copy remains dominant.
-**Sound intent:** Beat continues with a lower-energy moment; no independent SFX.
+**Sound intent:** Silent playback; safety copy remains the dominant cue.
 
 ### Shot 05 / 24.00–30.00s / 6s — “STOP AT LIGHT TRACE.”
 **Purpose:** Show the fluid-batter stage that preserves clean ribbons.
@@ -73,7 +73,7 @@
 **Choreography:** 0.0 pitcher rim match reveal; 0.5 “BLEND” brackets enter; 1.0 image scale 1.05, then settles; 2.0 arc draws to a faint trail; 2.8 word changes to “STOP”; 3.5 microcaption appears; 4.4 red/green slivers enter from opposite sides without covering the blender; 5.3 frame splits into three color panes and transitions.
 **Transition contract:** Teal frame splits into three narrow panels in exact red/green/ivory order, becoming the next image's three pitchers.
 **Assets/technique:** Existing `christmas-ribbon-step-light-trace.jpeg`; warm cream field, SVG trail, no simulated liquid.
-**Sound intent:** A clear musical accent on “STOP” if present; align after measuring audio.
+**Sound intent:** Silent playback; the “STOP” reveal is emphasized visually.
 
 ### Shot 06 / 30.00–36.00s / 6s — “DIVIDE. COLOR.”
 **Purpose:** Make the proportion legible: about half stays ivory, one quarter each gets color.
@@ -83,7 +83,7 @@
 **Choreography:** 0.0 three panels collapse into photo; 0.35 header slams in; 0.9 “½ PLAIN” window opens over ivory; 1.8 red window opens; 2.7 green window opens; 3.6 bracket sums ½+¼+¼; 4.4 olive-oil note appears; 5.2 bracket splits toward opposite sides and pushes into two pour streams.
 **Transition contract:** Opposing bracket ends become the red and green pour paths in Shot 07; photo shifts from overhead triptych to actual pouring still.
 **Assets/technique:** Existing `christmas-ribbon-step-divide-color.jpeg`; image mask and lines, no extra photo.
-**Sound intent:** Color steps on beats; cuts to be aligned after audio analysis.
+**Sound intent:** Silent playback; each color reveal lands as a distinct visual beat.
 
 ### Shot 07 / 36.00–42.00s / 6s — “RETURN TO THE POT.”
 **Purpose:** Show the red and green portions poured into opposite sides of the ivory base.
@@ -93,7 +93,7 @@
 **Choreography:** 0.0 two bracket ends match pouring streams; 0.3 photo emerges through two-part split; 1.0 red label with precise leader; 1.8 green label; 2.8 central ivory line is emphasized; 3.6 “keep distinct” locks; 4.5 photo crop pushes slightly toward the bowl; 5.3 thin path emerges from spatula direction and takes over as next shot's sweep.
 **Transition contract:** Spatula path travels around a circular aperture; the aperture reveals the single sweep image, not a generic wipe.
 **Assets/technique:** Existing `christmas-ribbon-step-return-colors.jpeg`; labels aligned to pour streams; compound split + perspective push.
-**Sound intent:** Two quick color impacts on music pulses; no generated SFX.
+**Sound intent:** Silent playback; no generated SFX.
 
 ### Shot 08 / 42.00–48.00s / 6s — “ONE SWEEP. THAT’S IT.”
 **Purpose:** Deliver the signature technique and warning against overmixing.
@@ -103,7 +103,7 @@
 **Choreography:** 0.0 circular aperture reveals bowl; 0.45 curve traces once along existing swirled contour; 1.3 label “ONE BROAD SWEEP” reveals with each word following curve; 2.3 “Then stop.” punches in; 3.0 a second ghost path starts then visibly breaks/crosses out to illustrate overmixing risk; 4.0 actual image tightens to most vivid ribbon detail; 5.1 traced line exits upward and transforms into a flowing pour silhouette.
 **Transition contract:** The traced curve sweeps up to reveal the loaf-mold pour photo below it; two simultaneous mechanics: arc wipe + crop push.
 **Assets/technique:** Existing `christmas-ribbon-step-slow-sweep.jpeg`; SVG trace is a visual annotation, not animated footage.
-**Sound intent:** Slow measured visual sweep over steady upbeat music; exact accent pending.
+**Sound intent:** Silent playback; the single sweep is the scene’s only rhythmic accent.
 
 ### Shot 09 / 48.00–54.00s / 6s — “CUT. THEN CURE.”
 **Purpose:** Show realistic wait/cure stages and avoid suggesting freshly cut bars are ready to use.
@@ -113,7 +113,7 @@
 **Choreography:** 0.0 pour curve reveals cutter image; 0.4 “UNMOLD WHEN FIRM”; 1.2 thin wire alignment brightens; 1.9 vertical split runs through image; 2.2 rack photo replaces cutter; 2.7 bars move visually into two-column rhythm via clipped panels; 3.4 “4–6 WEEKS” stamps across safe center; 4.2 airflow arrows draw between bars; 5.0 soft? note appears; 5.5 bars scale up and connect to hero close.
 **Transition contract:** Rack's front-most bar becomes central bar in product close; photo's same product motif carries forward while cream field becomes brand close field.
 **Assets/technique:** Existing `christmas-ribbon-step-unmold-cut.jpeg` and `christmas-ribbon-step-cure-rack.jpeg`; hard graphic cut + scale match.
-**Sound intent:** Measured transition beat; timeline's two distinct textures remain clear.
+**Sound intent:** Silent playback; the hard cut separates the two textures.
 
 ### Shot 10 / 54.00–60.00s / 6s — “A DIFFERENT SWIRL IN EVERY CUT.”
 **Purpose:** Pay off the finished product at multiple viewing distances and end on a clean brand/recipe identity.
@@ -123,13 +123,11 @@
 **Choreography:** 0.0 rack bar carries in; 0.45 three quick crop changes at 0.25s intervals; 1.6 cover photo macro fills 76% short edge, light sweep crosses real soap; 2.7 title reveals in Fraunces; 3.6 recipe data types in Space Mono; 4.3 existing SoapSpice logo scales in from 0.88 and settles; 5.0 all copy remains readable, then red ribbon stroke curls around edge and returns to opening's initial crop on final 0.5s.
 **Transition contract:** Final red line and macro crop meet opening frame's red soap vein, giving a clean loop handoff. Logo and recipe title fade into the cream aperture while product continues to carry the cut.
 **Assets/technique:** Existing `christmas-ribbon-step-cure-rack.jpeg`, existing cover photo; official brand logo imported as module from `@assets/soapspice-logo.webp`; no logo redraw.
-**Sound intent:** Music resolves naturally at 60s, no extra VO or SFX. End-to-start cut should land on red-line match; beat alignment pending audio measurement.
+**Sound intent:** Silent playback; the red-line match provides a visual loop handoff.
 
 ## Variety review
 This sequence alternates real product imagery, a high-contrast palette photo, editorial numeric composition, safety photo, trace macro, portion diagram, pouring action, macro technique, cut/cure split, and a distinct branded close. Adjacent shots change at least two of medium, scale, dominant mechanic, and composition. Every shot has post-entrance action; the last fifth of each uses a handoff motion. The actual product photograph is the first visual and returns in the ending, while the ingredient recipe and safety information remain precise.
 
 ## Audio spec
 - Runtime: 60 seconds (10 scenes, 6 seconds each).
-- Music: playful acoustic/electronic holiday editorial instrumental, 120 BPM, hand percussion, plucked marimba/kalimba, warm bass, subtle bell-like accents; bright, crafty, not saccharine. Accents at 0, 6, 12, 18, 24, 30, 36, 42, 48, 54 seconds and resolved ending at 60; no vocals.
-- Playback file: `bg_music.mp3`
-- Alignment: Music callback generation required paid mode unavailable in this run. A deterministic in-house instrumental bed was synthesized to match the specified pulse; measured RMS onsets occur at each 0.5s beat, with stronger scene accents at 6-second multiples. All cuts remain on those measured accents; runtime remains exactly 60 seconds.
+- Playback: Silent. No music, voiceover, or sound effects.

@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { Eyebrow, Photo, SceneShell, Tag } from './shotKit';
+import { Annotation, Eyebrow, Photo, SceneShell, Tag } from './shotKit';
 
 export function Scene02Palette() {
   return (
@@ -15,9 +15,9 @@ export function Scene02Palette() {
         style={{ left: '7%', width: '86%', top: '31%', height: '48%', border: '.5vmin solid #fff8e9', borderRadius: '3vmin' }}
         delay={0.22}
       />
-      <motion.div className="pill" style={{ position: 'absolute', top: '34%', left: '9%', zIndex: 12, color: '#fff8e9', background: '#a82537' }} initial={{ x: -24, opacity: 0 }} animate={{ x: 0, opacity: 1 }} transition={{ delay: 0.9, duration: 0.35 }}>CRANBERRY MICA</motion.div>
-      <motion.div className="pill" style={{ position: 'absolute', top: '42%', right: '9%', zIndex: 12, color: '#fff8e9', background: '#23583e' }} initial={{ x: 24, opacity: 0 }} animate={{ x: 0, opacity: 1 }} transition={{ delay: 1.6, duration: 0.35 }}>EVERGREEN MICA</motion.div>
-      <motion.div className="pill" style={{ position: 'absolute', bottom: '24%', left: '31%', zIndex: 12, color: '#143c3b', background: '#fff8e9' }} initial={{ y: 18, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 2.3, duration: 0.35 }}>NATURAL IVORY</motion.div>
+      <Annotation x={23} y={44} label="CRANBERRY MICA" color="#a82537" side="right" delay={0.55} />
+      <Annotation x={78} y={52} label="EVERGREEN MICA" color="#23583e" side="left" delay={2.35} />
+      <Annotation x={49} y={67} label="NATURAL IVORY" color="#ffc83d" side="right" delay={4.15} />
       <motion.div style={{ position: 'absolute', bottom: '10%', left: '7%', right: '7%', borderTop: '1px solid rgba(255,248,233,.38)', paddingTop: '2.5vmin', font: '600 3vmin/1.2 var(--font-body)' }} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 3.5 }}>
         Soap-safe colorants only. No berries, no pine needles.
       </motion.div>

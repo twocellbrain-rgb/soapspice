@@ -8,7 +8,7 @@ export function Scene08Sweep() {
         src="christmas-ribbon-step-slow-sweep.jpeg"
         alt="One broad spatula sweep through red, green, and ivory soap batter"
         position="center"
-        style={{ inset: 0, borderRadius: 0, boxShadow: 'none' }}
+        style={{ inset: 0, border: 'none', borderRadius: 0, boxShadow: 'none' }}
         delay={0}
       />
       <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg,rgba(20,60,59,.55),transparent 34%,transparent 65%,rgba(20,60,59,.68))', zIndex: 2 }} />
