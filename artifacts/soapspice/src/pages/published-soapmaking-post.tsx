@@ -224,7 +224,7 @@ export default function PublishedSoapmakingPostPage() {
                     )}
                     {section.bullets && section.bullets.length > 0 && <ul>{section.bullets.map((bullet, bulletIndex) => <li key={`${post.slug}-bullet-${index}-${bulletIndex}`}>{bullet}</li>)}</ul>}
                     {section.images && section.images.length > 0 && (
-                      <div className="scp-step-images is-multi" role="group" aria-label={`Illustrations for ${section.heading}`}>
+                      <div className={`scp-step-images${section.images.length > 1 ? ' is-multi' : ''}`} role="group" aria-label={`Illustrations for ${section.heading}`}>
                         {section.images.map((image, imageIndex) => (
                           <figure className="scp-step-image" key={`${post.slug}-section-image-${index}-${imageIndex}`} data-testid="article-section-image">
                             <img src={image.src} alt={image.alt} width={image.width} height={image.height} loading="lazy" />

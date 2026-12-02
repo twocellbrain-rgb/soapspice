@@ -1764,3 +1764,14 @@ test('Icicle Cascade recipe includes its exact formula, all PDF images, and Amaz
     await readFile(new URL(`.${image.src}`, output));
   }
 });
+
+test('recipe illustrations preserve their full image ratio and center single-image sections', async () => {
+  const css = await readFile(new URL('../src/bright-crafted.css', import.meta.url), 'utf8');
+  const pageSource = await readFile(new URL('../src/pages/published-soapmaking-post.tsx', import.meta.url), 'utf8');
+  assert.match(css, /\.scp-article-figure img\s*\{[^}]*height:\s*auto[^}]*object-fit:\s*contain/s);
+  assert.match(css, /\.scp-step-image img\s*\{[^}]*height:\s*auto[^}]*aspect-ratio:\s*auto[^}]*object-fit:\s*contain/s);
+  assert.match(pageSource, /section\.images\.length > 1 \? ' is-multi' : ''/);
+
+  const article = await htmlFor('/recipes/icicle-cascade-dark-blue-soap-recipe');
+  assert.ok(article.includes('class="scp-step-images" role="group"'), 'a single technique image should use the centered one-column layout');
+});
