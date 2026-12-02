@@ -118,11 +118,11 @@
 ### Shot 10 / 54.00–60.00s / 6s — “A DIFFERENT SWIRL IN EVERY CUT.”
 **Purpose:** Pay off the finished product at multiple viewing distances and end on a clean brand/recipe identity.
 **Exact content:** “A DIFFERENT SWIRL IN EVERY CUT.”; “Christmas Ribbon Swirl Soap”; “Unscented · 500 g oils · 4–6 week cure”; site/brand: “SoapSpice”; no CTA button or invented claim.
-**Composition:** Cure-rack and cover photos fill the frame edge-to-edge, centered on the bars. The title and unscented/cure details overlay a neutral darkened lower field; the unchanged transparent SoapSpice logo sits directly over the photo without a backing panel.
-**Artistic idea:** Wide rack → single cut face → three different swirl faces becomes a visual sampling sequence, then returns to the opening's photographed soap detail. Brand logo is the visual resolution, unlike any previous shot.
-**Choreography:** 0.0 centered full-frame rack photo begins a gentle pull; 1.35 centered cover photo replaces it with a measured push; 1.75 title arrives; 2.6 “UNSCENTED · 500 G OILS · 4–6 WEEK CURE” appears; 3.25 the existing transparent SoapSpice logo scales directly over the photo; all copy remains readable as the centered product crop returns toward the opener.
+**Composition:** Two new portrait-friendly product photos fill the 9:16 frame edge-to-edge. The first shows three complete bars; the second shows two complete bars centered in the upper portion, leaving calm stone background beneath for the title, recipe, transparent logo, and disclosure. Bars remain fully in frame and the logo sits directly over the photo without a backing panel.
+**Artistic idea:** Three complete bars → two complete hero bars gives the ending a clearer product read without cropping the soap or adding graphic flourishes.
+**Choreography:** 0.0 the centered three-bar portrait photo begins a gentle pull; 1.35 the centered two-bar portrait photo replaces it with a measured push; 1.75 title arrives; 2.6 “UNSCENTED · 500 G OILS · 4–6 WEEK CURE” appears; 3.25 the existing transparent SoapSpice logo scales directly over the open photo area; all copy and the “actual pattern varies” disclosure remain readable.
 **Transition contract:** The final macro crop meets the opening frame's photographed red soap vein for a clean loop handoff. Logo and recipe title fade into the cream aperture while product continues to carry the cut.
-**Assets/technique:** Existing `christmas-ribbon-step-cure-rack.jpeg`, existing cover photo, and existing transparent `public/images/soapspice-logo-transparent.png`; no logo redraw or backing panel.
+**Assets/technique:** Generated portrait product photos `public/images/christmas-ribbon-finale-bars-portrait.png` and `public/images/christmas-ribbon-finale-hero-portrait.png`; existing transparent `public/images/soapspice-logo-transparent.png`; no logo redraw or backing panel.
 **Sound intent:** Silent playback; the product-crop match provides a visual loop handoff.
 
 ## Variety review

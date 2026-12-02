@@ -5,15 +5,15 @@ export function Scene10Finale() {
   return (
     <SceneShell background="#143c3b" color="#fff8e9" className="scene-finale">
       <Photo
-        src="christmas-ribbon-step-cure-rack.jpeg"
-        alt="Different cut faces of cured red, green, and ivory soap bars"
+        src="christmas-ribbon-finale-bars-portrait.png"
+        alt="Three complete cranberry, ivory, and evergreen Christmas ribbon soap bars centered on a warm stone surface"
         fullBleed
         camera="pull"
         delay={0}
       />
       <Photo
-        src="christmas-ribbon-swirl-cover.jpeg"
-        alt="Close view of the red and green ribbon swirl on the finished soap bars"
+        src="christmas-ribbon-finale-hero-portrait.png"
+        alt="Two complete Christmas ribbon swirl soap bars centered above open space for the final title and logo"
         fullBleed
         camera="push"
         position="center"
