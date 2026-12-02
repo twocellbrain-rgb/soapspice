@@ -1665,3 +1665,32 @@ test('Spring Bloom recipe includes the checked formula, all PDF artwork, and sub
     await readFile(new URL(`.${image.src}`, output));
   }
 });
+
+test('every published recipe or article links each listed ingredient once', async () => {
+  for (const post of publishedSoapmakingPosts) {
+    const route = `/recipes/${post.slug}`;
+    const article = await htmlFor(route);
+    const formulaLinks = article.match(new RegExp(`data-testid="link-amazon-formula-${post.slug}-\\d+"`, 'g')) ?? [];
+    const shoppingIngredientLinks = article.match(new RegExp(`data-testid="link-amazon-article-ingredient-${post.slug}-[^"]+"`, 'g')) ?? [];
+    const expectedFormulaLinks = post.recipeDetails?.formula.length ?? 0;
+    const expectedShoppingIngredientLinks = post.recipeDetails ? 0 : post.ingredients.length;
+
+    assert.equal(formulaLinks.length, expectedFormulaLinks, `${post.slug}: formula rows should each have one link`);
+    assert.equal(shoppingIngredientLinks.length, expectedShoppingIngredientLinks, `${post.slug}: listed article ingredients should each have one link`);
+    assert.equal(
+      (article.match(/class="scp-ingredient-amazon"/g) ?? []).length,
+      expectedFormulaLinks + expectedShoppingIngredientLinks,
+      `${post.slug}: avoid duplicate ingredient links`,
+    );
+    assert.equal(
+      (article.match(/data-testid="link-amazon-article-shopping"/g) ?? []).length,
+      post.ingredients.length || post.equipment.length ? 1 : 0,
+      `${post.slug}: preserve the single general shopping link`,
+    );
+    assert.ok(article.includes('As an Amazon Associate I earn from qualifying purchases.'), `${post.slug}: keep the affiliate disclosure`);
+    if (expectedFormulaLinks + expectedShoppingIngredientLinks > 0) {
+      assert.ok(article.includes('Affiliate link'), `${post.slug}: identify affiliate ingredient links`);
+      assert.ok(article.includes('sponsored nofollow noopener'), `${post.slug}: mark paid links appropriately`);
+    }
+  }
+});

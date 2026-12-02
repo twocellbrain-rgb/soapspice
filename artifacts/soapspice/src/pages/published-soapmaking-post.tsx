@@ -23,10 +23,14 @@ function ShoppingGroup({
   title,
   items,
   group,
+  postSlug,
+  showIngredientLinks,
 }: {
   title: string;
   items: Array<{ id: string; name: string; searchTerm: string; note?: string }>;
   group: 'ingredient' | 'equipment';
+  postSlug: string;
+  showIngredientLinks: boolean;
 }) {
   if (!items.length) return null;
   return (
@@ -40,7 +44,34 @@ function ShoppingGroup({
           <article className="scp-shopping-item" key={item.id} data-testid={`shopping-item-${group}-${item.id}`}>
             <div className="scp-shopping-item-copy">
               <span className="scp-checkmark" aria-hidden="true"><Check size={14} /></span>
-              <div><h4>{item.name}</h4>{item.note && <p>{item.note}</p>}</div>
+              <div className="scp-shopping-item-detail">
+                <div className="scp-shopping-item-title">
+                  <h4>{item.name}</h4>
+                  {group === 'ingredient' && showIngredientLinks && (() => {
+                    const ingredientLink = getAmazonLink(
+                      `soapspice-post-${postSlug}-ingredient-${item.id}`,
+                      item.searchTerm,
+                    );
+                    return (
+                      <span className="scp-ingredient-amazon-wrap print-hide">
+                        <a
+                          className="scp-ingredient-amazon"
+                          href={ingredientLink.href}
+                          target="_blank"
+                          rel={ingredientLink.isAffiliate ? 'sponsored nofollow noopener' : 'nofollow noopener'}
+                          referrerPolicy="strict-origin-when-cross-origin"
+                          aria-label={`Search Amazon for ${item.name}${ingredientLink.isAffiliate ? ', affiliate link' : ''} (opens in a new tab)`}
+                          data-testid={`link-amazon-article-ingredient-${postSlug}-${item.id}`}
+                        >
+                          Amazon <ArrowUpRight size={12} aria-hidden="true" />
+                        </a>
+                        {ingredientLink.isAffiliate && <small className="scp-ingredient-affiliate">Affiliate link</small>}
+                      </span>
+                    );
+                  })()}
+                </div>
+                {item.note && <p>{item.note}</p>}
+              </div>
             </div>
           </article>
         ))}
@@ -116,29 +147,33 @@ export default function PublishedSoapmakingPostPage() {
                         {post.recipeDetails.formula.map((item, formulaIndex) => (
                           <tr key={item.name}>
                             <th scope="row">
-                              {item.name}{item.note && <small>{item.note}</small>}
-                              {post.recipeDetails?.showIngredientAmazonLinks && item.amazonSearchTerm && (() => {
-                                const ingredientLink = getAmazonLink(
-                                  `soapspice-post-${post.slug}-formula-${formulaIndex}`,
-                                  item.amazonSearchTerm,
-                                );
-                                return (
-                                  <span className="scp-ingredient-amazon-wrap">
-                                    <a
-                                      className="scp-ingredient-amazon"
-                                      href={ingredientLink.href}
-                                      target="_blank"
-                                      rel={ingredientLink.isAffiliate ? 'sponsored nofollow noopener' : 'nofollow noopener'}
-                                      referrerPolicy="strict-origin-when-cross-origin"
-                                      aria-label={`Search Amazon for ${item.name}${ingredientLink.isAffiliate ? ', affiliate link' : ''} (opens in a new tab)`}
-                                      data-testid={`link-amazon-formula-${post.slug}-${formulaIndex + 1}`}
-                                    >
-                                      Find on Amazon
-                                    </a>
-                                    {ingredientLink.isAffiliate && <small className="scp-ingredient-affiliate">Affiliate link</small>}
-                                  </span>
-                                );
-                              })()}
+                              <div className="scp-formula-ingredient-title">
+                                <span>{item.name}</span>
+                                {(() => {
+                                  const searchTerm = item.amazonSearchTerm ?? `${item.name} for soap making`;
+                                  const linkId = /\b(?:sodium hydroxide|naoh|lye)\b/i.test(item.name)
+                                    ? 'sodium-hydroxide'
+                                    : `soapspice-post-${post.slug}-formula-${formulaIndex}`;
+                                  const ingredientLink = getAmazonLink(linkId, searchTerm);
+                                  return (
+                                    <span className="scp-ingredient-amazon-wrap print-hide">
+                                      <a
+                                        className="scp-ingredient-amazon"
+                                        href={ingredientLink.href}
+                                        target="_blank"
+                                        rel={ingredientLink.isAffiliate ? 'sponsored nofollow noopener' : 'nofollow noopener'}
+                                        referrerPolicy="strict-origin-when-cross-origin"
+                                        aria-label={`Search Amazon for ${item.name}${ingredientLink.isAffiliate ? ', affiliate link' : ''} (opens in a new tab)`}
+                                        data-testid={`link-amazon-formula-${post.slug}-${formulaIndex + 1}`}
+                                      >
+                                        Find on Amazon
+                                      </a>
+                                      {ingredientLink.isAffiliate && <small className="scp-ingredient-affiliate">Affiliate link</small>}
+                                    </span>
+                                  );
+                                })()}
+                              </div>
+                              {item.note && <small>{item.note}</small>}
                             </th>
                             <td>{item.amount}</td>
                             <td>{item.oilShare ?? '—'}</td>
@@ -261,8 +296,20 @@ export default function PublishedSoapmakingPostPage() {
             </header>
             <AmazonDisclosure />
             <div className="scp-shopping-groups">
-              <ShoppingGroup title="Ingredients" items={post.ingredients} group="ingredient" />
-              <ShoppingGroup title="Equipment" items={post.equipment} group="equipment" />
+              <ShoppingGroup
+                title="Ingredients"
+                items={post.ingredients}
+                group="ingredient"
+                postSlug={post.slug}
+                showIngredientLinks={!post.recipeDetails}
+              />
+              <ShoppingGroup
+                title="Equipment"
+                items={post.equipment}
+                group="equipment"
+                postSlug={post.slug}
+                showIngredientLinks={false}
+              />
             </div>
             <div className="scp-shopping-action">
               <a
