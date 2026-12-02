@@ -1694,3 +1694,12 @@ test('every published recipe or article links each listed ingredient once', asyn
     }
   }
 });
+
+test('public pages omit the supplier name from visible text', async () => {
+  for (const route of staticPaths) {
+    const html = visibleMarkup(await htmlFor(route))
+      .replace(/\b(?:href|src|content)="[^"]*"/gi, ' ')
+      .replace(/<[^>]*>/g, ' ');
+    assert.doesNotMatch(html, /bramble\s*berry|brambleberry/i, route);
+  }
+});

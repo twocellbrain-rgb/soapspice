@@ -1026,7 +1026,7 @@ export const publishedSoapmakingPosts: PublishedSoapmakingPost[] = [
       {
         heading: 'Support the lather and texture',
         paragraphs: [
-          'Castor oil is commonly used as a supporting oil for lather. Bramble Berry suggests 2–5% as a lather option in its substitution guide. [2] Larger amounts can soften the bar, so weigh it carefully and keep the entire blend in view. [3]',
+          'Castor oil is commonly used as a supporting oil for lather. The cited oil-substitution guide suggests 2–5% as a lather option. [2] Larger amounts can soften the bar, so weigh it carefully and keep the entire blend in view. [3]',
           'Shea butter adds a firming butter component to cold-process soap. Soap Queen’s beginner guide recommends using it up to 15%; the best amount depends on the complete recipe. [4] It can be a useful small-batch variation. Fully melt and combine it as the recipe requires, and recalculate when replacing another oil with shea.',
         ],
         images: [
@@ -1135,8 +1135,8 @@ export const publishedSoapmakingPosts: PublishedSoapmakingPost[] = [
       { id: 'batch-notebook', name: 'Batch notebook', searchTerm: 'soap making batch notebook', note: 'Record the formula, date, cure, and observations.' },
     ],
     citations: [
-      { title: 'Formulating Cold Process Soap Recipes — Bramble Berry', url: 'https://www.brambleberry.com/cold-process/formulating-cold-process-soap-recipes.html' },
-      { title: 'How to Substitute Oil in Cold Process Recipes — Bramble Berry', url: 'https://www.brambleberry.com/cold-process/how-to-substitute-oil-in-cold-process-recipes.html' },
+      { title: 'Formulating Cold Process Soap Recipes', url: 'https://www.brambleberry.com/cold-process/formulating-cold-process-soap-recipes.html' },
+      { title: 'How to Substitute Oil in Cold Process Recipes', url: 'https://www.brambleberry.com/cold-process/how-to-substitute-oil-in-cold-process-recipes.html' },
       { title: 'Base Oils — Handcrafted Soap & Cosmetic Guild', url: 'https://www.soapguild.org/tools-and-resources/resource-center/140/base-oils/' },
       { title: 'Common Soapmaking Oils — Soap Queen', url: 'https://soapqueen.com/bath-and-body-tutorials/tips-and-tricks/free-beginners-guide-to-soapmaking-common-soapmaking-oils/' },
     ],
@@ -1339,9 +1339,9 @@ export const publishedSoapmakingPosts: PublishedSoapmakingPost[] = [
     ],
     citations: [
       { title: 'Soft Soap: Setting Time, Water, Superfat and Additives — Soap Queen', url: 'https://soapqueen.com/bath-and-body-tutorials/tips-and-tricks/cold-process-soap-soft/' },
-      { title: 'Formulating Cold Process Soap Recipes — Bramble Berry', url: 'https://www.brambleberry.com/soap/formulating-cold-process-soap-recipes.html' },
-      { title: 'All About Trace — Bramble Berry', url: 'https://www.brambleberry.com/cold-process/trace.html' },
-      { title: 'Troubleshooting Lye-Heavy Soap — Bramble Berry', url: 'https://www.brambleberry.com/soap/troubleshooting-lye-heavy-soap.html' },
+      { title: 'Formulating Cold Process Soap Recipes', url: 'https://www.brambleberry.com/soap/formulating-cold-process-soap-recipes.html' },
+      { title: 'All About Trace', url: 'https://www.brambleberry.com/cold-process/trace.html' },
+      { title: 'Troubleshooting Lye-Heavy Soap', url: 'https://www.brambleberry.com/soap/troubleshooting-lye-heavy-soap.html' },
       { title: 'Storing Handmade Soap and Curing Conditions — Soap Queen', url: 'https://soapqueen.com/bath-and-body-tutorials/tips-and-tricks/how-to-store-handmade-bath-products/' },
       { title: 'Making Soap Last Longer in the Shower — Soap Queen', url: 'https://soapqueen.com/bath-and-body-tutorials/tips-and-tricks/make-soap-last-longer-shower/' },
     ],
@@ -2867,7 +2867,7 @@ export const publishedSoapmakingPosts: PublishedSoapmakingPost[] = [
         { name: 'Castor oil', amount: '25 g', oilShare: '5%' },
         { name: 'Sodium hydroxide (NaOH)', amount: '67.69 g', note: 'Calculated at 5% superfat; assumes 100% NaOH purity.' },
         { name: 'Distilled water', amount: '164.61 g', note: 'Scented calculator output stated in the supplied recipe.' },
-        { name: 'Bramble Berry Frankincense And Myrrh fragrance oil (V000177)', amount: '15.92 g', note: 'Use the exact named product. Divide 11.14 g for the gold portion and 4.78 g for the black portion.' },
+        { name: 'Frankincense And Myrrh fragrance oil (V000177)', amount: '15.92 g', note: 'Use the exact named product. Divide 11.14 g for the gold portion and 4.78 g for the black portion.' },
         { name: 'Antique-gold cosmetic mica', amount: 'Planned 0.80 g', note: 'Use only within the colorant supplier’s rate for the gold portion.' },
         { name: 'Black cosmetic mica', amount: 'Planned 0.25 g', note: 'Use only within the colorant supplier’s rate for the black portion.' },
       ],
@@ -2883,7 +2883,7 @@ export const publishedSoapmakingPosts: PublishedSoapmakingPost[] = [
         heading: 'A Three Kings-inspired gold and charcoal swirl',
         paragraphs: [
           'This palm-free cold-process loaf pairs a warm antique-gold portion with a smaller charcoal-black portion. One slow sweep combines the two colors into ribbons while leaving each bar with its own marbled pattern. The gold is intended to look softly bronze and matte, not like shiny gold leaf.',
-          'The fragrance is the exact Bramble Berry Frankincense And Myrrh Fragrance Oil, product V000177. Keep the recipe unswapped unless you recalculate it for the new fragrance and its current supplier documentation.',
+          'The fragrance is the exact Frankincense And Myrrh Fragrance Oil, product V000177. Keep the recipe unswapped unless you recalculate it for the new fragrance and its current supplier documentation.',
         ],
         bullets: [
           '500 g total oils with a 5% superfat',
@@ -3046,7 +3046,7 @@ export const publishedSoapmakingPosts: PublishedSoapmakingPost[] = [
           ],
         },
         bullets: [
-          'For the exact scent, recheck the current documentation for Bramble Berry Frankincense And Myrrh Fragrance Oil V000177; a similarly named product from another supplier is a different formula variation.',
+          'For the exact scent, recheck the current documentation for Frankincense And Myrrh Fragrance Oil V000177; a similarly named product from another supplier is a different formula variation.',
           'A light calculator setting does not guarantee mild scent or no irritation. Assess and label the finished soap accurately.',
           'If omitting fragrance, recalculate the batch rather than mixing values from scented and unscented sheets.',
         ],
@@ -3059,7 +3059,7 @@ export const publishedSoapmakingPosts: PublishedSoapmakingPost[] = [
       { id: 'castor-oil', name: 'Castor oil · 25 g', searchTerm: 'castor oil for cold process soap making' },
       { id: 'sodium-hydroxide', name: 'Sodium hydroxide (NaOH) · 67.69 g', searchTerm: 'sodium hydroxide beads for soap making', note: 'Assumes 100% purity. Confirm supplier specifications.' },
       { id: 'distilled-water', name: 'Distilled water · 164.61 g', searchTerm: 'distilled water for soap making' },
-      { id: 'frankincense-myrrh-fragrance', name: 'Frankincense And Myrrh fragrance oil · 15.92 g', searchTerm: 'Bramble Berry Frankincense And Myrrh Fragrance Oil V000177', note: 'The recipe specifies Bramble Berry product V000177. Confirm current supplier documentation and do not substitute without recalculating.' },
+      { id: 'frankincense-myrrh-fragrance', name: 'Frankincense And Myrrh fragrance oil · 15.92 g', searchTerm: 'Frankincense And Myrrh fragrance oil V000177', note: 'The recipe specifies product V000177. Confirm current supplier documentation and do not substitute without recalculating.' },
       { id: 'antique-gold-mica', name: 'Antique-gold cosmetic mica · planned 0.80 g', searchTerm: 'antique gold mica cold process soap colorant', note: 'Use only within the colorant supplier’s permitted rate.' },
       { id: 'black-mica', name: 'Black cosmetic mica · planned 0.25 g', searchTerm: 'black mica cold process soap colorant', note: 'Use only within the colorant supplier’s permitted rate.' },
     ],
@@ -3110,12 +3110,12 @@ export const publishedSoapmakingPosts: PublishedSoapmakingPost[] = [
         { name: 'Castor oil', amount: '25 g', oilShare: '5%' },
         { name: 'Sodium hydroxide (NaOH)', amount: '69.52 g', note: 'Calculated at 5% superfat; assumes 100% NaOH purity.' },
         { name: 'Distilled water', amount: '165.14 g', note: 'Scented calculator output stated in the supplied recipe.' },
-        { name: 'Bramble Berry Cranberry Fig fragrance oil (V000373)', amount: '15.97 g', note: 'Use the exact named product. Divide 7.99 g for ivory and 7.98 g for burgundy.' },
+        { name: 'Cranberry Fig fragrance oil (V000373)', amount: '15.97 g', note: 'Use the exact named product. Divide 7.99 g for ivory and 7.98 g for burgundy.' },
         { name: 'Burgundy cosmetic mica', amount: 'Planned 0.60 g', note: 'Use only within the exact colorant supplier’s rate for the red portion.' },
       ],
       notes: [
         'Reserve 5 g from the measured 225 g olive oil to disperse the burgundy mica; do not add it as extra oil.',
-        'The supplied recipe reports a 5.80% Category 9 maximum for Bramble Berry Cranberry Fig Fragrance Oil V000373. Confirm the current certificate and product identity before making; this ceiling is not a dose target.',
+        'The supplied recipe reports a 5.80% Category 9 maximum for Cranberry Fig Fragrance Oil V000373. Confirm the current certificate and product identity before making; this ceiling is not a dose target.',
         'The 15.97 g fragrance amount is a light-scent recipe setting, not a guarantee of scent strength, skin tolerance, or finished-product certification.',
         'The water figure is the recipe’s calculator output, not a universal water ratio. Recalculate if any oil, fragrance, superfat, purity, or liquid setting changes.',
       ],
@@ -3125,7 +3125,7 @@ export const publishedSoapmakingPosts: PublishedSoapmakingPost[] = [
         heading: 'Cranberry-red and ivory velvet ribbons',
         paragraphs: [
           'This holiday loaf uses two approximately equal portions of cold-process batter: naturally creamy ivory and burgundy colored with a small amount of mica. Alternating generous spoonfuls creates bold, irregular patches rather than a fine, repeatable swirl. The broader spoon-marble technique leaves room to work if the fragrance makes the batter thicken sooner than expected.',
-          'The scent comes from the exact Bramble Berry Cranberry Fig Fragrance Oil, product V000373—not cranberry juice, fruit purée, kitchen extract, or an essential-oil blend.',
+          'The scent comes from the exact Cranberry Fig Fragrance Oil, product V000373—not cranberry juice, fruit purée, kitchen extract, or an essential-oil blend.',
         ],
         bullets: [
           '500 g total oils with a 5% superfat',
@@ -3296,7 +3296,7 @@ export const publishedSoapmakingPosts: PublishedSoapmakingPost[] = [
       { id: 'castor-oil', name: 'Castor oil · 25 g', searchTerm: 'castor oil for cold process soap making' },
       { id: 'sodium-hydroxide', name: 'Sodium hydroxide (NaOH) · 69.52 g', searchTerm: 'sodium hydroxide beads for soap making', note: 'Assumes 100% purity. Confirm supplier specifications.' },
       { id: 'distilled-water', name: 'Distilled water · 165.14 g', searchTerm: 'distilled water for soap making' },
-      { id: 'cranberry-fig-fragrance', name: 'Cranberry Fig fragrance oil · 15.97 g', searchTerm: 'Bramble Berry Cranberry Fig Fragrance Oil V000373', note: 'The recipe specifies Bramble Berry product V000373. Confirm the current supplier certificate and do not substitute without recalculating.' },
+      { id: 'cranberry-fig-fragrance', name: 'Cranberry Fig fragrance oil · 15.97 g', searchTerm: 'Cranberry Fig fragrance oil V000373', note: 'The recipe specifies product V000373. Confirm the current supplier certificate and do not substitute without recalculating.' },
       { id: 'burgundy-mica', name: 'Burgundy cosmetic mica · planned 0.60 g', searchTerm: 'burgundy mica cold process soap colorant', note: 'Use only within the exact colorant supplier’s permitted rate.' },
     ],
     equipment: [
