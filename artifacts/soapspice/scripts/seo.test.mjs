@@ -798,7 +798,7 @@ test('the owner olive-oil Special Link covers all olive-oil placements without c
   assert.equal(nonOliveLink.isAffiliate, true);
   assert.equal(nonOliveUrl.hostname, 'www.amazon.com');
   assert.equal(nonOliveUrl.searchParams.get('tag'), 'soapspice1-20');
-  assert.match(await htmlFor('/recipes/spring-bloom-layered-soap-recipe'), /class="scp-ingredient-amazon" href="https:\/\/link\.amazon\/B05XVs4dh"/);
+  assert.match(await htmlFor('/recipes/spring-bloom-layered-soap-recipe'), /class="amazon-price-button scp-ingredient-amazon" href="https:\/\/link\.amazon\/B05XVs4dh"/);
 });
 
 test('the owner pomace olive-oil link takes precedence over the general olive-oil link', () => {
@@ -1593,8 +1593,8 @@ test('Evergreen Christmas ombre recipe includes all PDF images and subtle affili
   assert.ok(article.includes('Find on Amazon'));
   assert.ok(article.includes('As an Amazon Associate I earn from qualifying purchases.'));
   assert.ok(article.includes('tag=soapspice1-20'));
-  assert.match(article, /class="scp-ingredient-amazon" href="https:\/\/link\.amazon\/B05XVs4dh"/);
-  assert.match(article, /class="scp-ingredient-amazon" href="https:\/\/link\.amazon\/B0ftBOaqY"/);
+  assert.match(article, /class="amazon-price-button scp-ingredient-amazon" href="https:\/\/link\.amazon\/B05XVs4dh"/);
+  assert.match(article, /class="amazon-price-button scp-ingredient-amazon" href="https:\/\/link\.amazon\/B0ftBOaqY"/);
   assert.ok(article.includes('sponsored nofollow noopener'));
 
   const images = [
@@ -1678,7 +1678,7 @@ test('every published recipe or article links each listed ingredient once', asyn
     assert.equal(formulaLinks.length, expectedFormulaLinks, `${post.slug}: formula rows should each have one link`);
     assert.equal(shoppingIngredientLinks.length, expectedShoppingIngredientLinks, `${post.slug}: listed article ingredients should each have one link`);
     assert.equal(
-      (article.match(/class="scp-ingredient-amazon"/g) ?? []).length,
+      (article.match(/class="amazon-price-button scp-ingredient-amazon"/g) ?? []).length,
       expectedFormulaLinks + expectedShoppingIngredientLinks,
       `${post.slug}: avoid duplicate ingredient links`,
     );

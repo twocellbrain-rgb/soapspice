@@ -55,7 +55,7 @@ function ShoppingGroup({
                     return (
                       <span className="scp-ingredient-amazon-wrap print-hide">
                         <a
-                          className="scp-ingredient-amazon"
+                          className="amazon-price-button scp-ingredient-amazon"
                           href={ingredientLink.href}
                           target="_blank"
                           rel={ingredientLink.isAffiliate ? 'sponsored nofollow noopener' : 'nofollow noopener'}
@@ -63,7 +63,7 @@ function ShoppingGroup({
                           aria-label={`Search Amazon for ${item.name}${ingredientLink.isAffiliate ? ', affiliate link' : ''} (opens in a new tab)`}
                           data-testid={`link-amazon-article-ingredient-${postSlug}-${item.id}`}
                         >
-                          Amazon <ArrowUpRight size={12} aria-hidden="true" />
+                          Find on Amazon
                         </a>
                         {ingredientLink.isAffiliate && <small className="scp-ingredient-affiliate">Affiliate link</small>}
                       </span>
@@ -158,7 +158,7 @@ export default function PublishedSoapmakingPostPage() {
                                   return (
                                     <span className="scp-ingredient-amazon-wrap print-hide">
                                       <a
-                                        className="scp-ingredient-amazon"
+                                        className="amazon-price-button scp-ingredient-amazon"
                                         href={ingredientLink.href}
                                         target="_blank"
                                         rel={ingredientLink.isAffiliate ? 'sponsored nofollow noopener' : 'nofollow noopener'}
