@@ -18,7 +18,7 @@ export function Scene03Formula() {
         camera="push"
         delay={0}
       />
-      <div style={{ position: 'absolute', inset: 0, zIndex: 2, background: 'linear-gradient(180deg,rgba(20,60,59,.94),rgba(20,60,59,.72) 54%,rgba(20,60,59,.94))' }} />
+      <div style={{ position: 'absolute', inset: 0, zIndex: 2, background: 'linear-gradient(180deg,rgba(14,12,11,.42),rgba(14,12,11,.12) 54%,rgba(14,12,11,.48))' }} />
       <motion.div style={{ position: 'absolute', top: '5%', left: '7%', right: '7%', zIndex: 10 }} initial={{ y: 18, opacity: 0 }} animate={{ y: 0, opacity: 1 }}>
         <Eyebrow style={{ color: '#ffc83d' }}>Exact four-oil batch</Eyebrow>
         <div style={{ display: 'flex', alignItems: 'baseline', gap: '2vmin', marginTop: '1vmin' }}>
@@ -26,7 +26,7 @@ export function Scene03Formula() {
           <span className="mono" style={{ fontSize: '4.2vmin', fontWeight: 700 }}>g TOTAL OILS</span>
         </div>
       </motion.div>
-      <div style={{ position: 'absolute', top: '24%', left: '8%', right: '8%', zIndex: 10, background: 'rgba(20,60,59,.74)', borderTop: '.35vmin solid #ffc83d', borderBottom: '.35vmin solid rgba(255,248,233,.3)', padding: '1vmin 3vmin' }}>
+      <div style={{ position: 'absolute', top: '24%', left: '8%', right: '8%', zIndex: 10, background: 'rgba(14,12,11,.68)', borderTop: '.35vmin solid #ffc83d', borderBottom: '.35vmin solid rgba(255,248,233,.3)', padding: '1vmin 3vmin' }}>
         {OILS.map(([amount, name], index) => (
           <motion.div
             key={name}
@@ -41,7 +41,7 @@ export function Scene03Formula() {
         ))}
       </div>
       <motion.div style={{ position: 'absolute', left: '7%', right: '7%', top: '53%', display: 'flex', gap: '2vmin', zIndex: 10 }} initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 2.25, duration: 0.45 }}>
-        <div style={{ flex: 1, background: 'rgba(20,60,59,.9)', color: '#fff8e9', padding: '2vmin', border: '.2vmin solid rgba(255,248,233,.35)', borderRadius: '1.5vmin' }}>
+        <div style={{ flex: 1, background: 'rgba(14,12,11,.82)', color: '#fff8e9', padding: '2vmin', border: '.2vmin solid rgba(255,248,233,.35)', borderRadius: '1.5vmin' }}>
           <div className="mono" style={{ color: '#ffc83d', fontSize: '2.7vmin' }}>SUPERFAT</div>
           <div className="display" style={{ fontSize: '7vmin', lineHeight: 1 }}>5%</div>
         </div>
@@ -54,7 +54,7 @@ export function Scene03Formula() {
         <span className="mono" style={{ fontSize: '2.8vmin', color: '#ffc83d' }}>DISTILLED WATER*</span>
         <span className="display" style={{ fontSize: '5.5vmin' }}>160.63 g</span>
       </motion.div>
-      <motion.div style={{ position: 'absolute', left: '8%', right: '8%', bottom: '6%', font: '600 2.65vmin/1.35 var(--font-body)', color: '#fff8e9', zIndex: 10, background: 'rgba(20,60,59,.84)', padding: '1.8vmin 2vmin', borderLeft: '.7vmin solid #ffc83d' }} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 3.4 }}>
+      <motion.div style={{ position: 'absolute', left: '8%', right: '8%', bottom: '6%', font: '600 2.65vmin/1.35 var(--font-body)', color: '#fff8e9', zIndex: 10, background: 'rgba(14,12,11,.78)', padding: '1.8vmin 2vmin', borderLeft: '.7vmin solid #ffc83d' }} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 3.4 }}>
         *Exact blend only. Confirm in calculator. NaOH assumes 100% purity. Do not substitute oils.
       </motion.div>
     </SceneShell>

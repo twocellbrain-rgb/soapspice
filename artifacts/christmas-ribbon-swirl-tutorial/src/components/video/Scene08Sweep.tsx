@@ -8,11 +8,11 @@ export function Scene08Sweep() {
         src="christmas-ribbon-step-slow-sweep.jpeg"
         alt="One broad spatula sweep through red, green, and ivory soap batter"
         fullBleed
-        camera="pan-left"
+        camera="push"
         position="center"
         delay={0}
       />
-      <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg,rgba(20,60,59,.55),transparent 34%,transparent 65%,rgba(20,60,59,.68))', zIndex: 2 }} />
+      <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg,rgba(17,13,12,.48),transparent 34%,transparent 65%,rgba(17,13,12,.48))', zIndex: 2 }} />
       <motion.div style={{ position: 'absolute', top: '8%', left: '7%', zIndex: 7 }} initial={{ x: -22, opacity: 0 }} animate={{ x: 0, opacity: 1 }}>
         <div className="micro-label" style={{ color: '#ffc83d', marginBottom: '1.4vmin' }}>The signature move</div>
         <h1 className="display" style={{ fontSize: '8.5vmin', lineHeight: 0.9, color: '#fff8e9', margin: 0 }}>ONE BROAD<br /><span style={{ color: '#ffc83d' }}>SWEEP.</span></h1>

@@ -12,11 +12,11 @@ export function Scene07Return() {
         src="christmas-ribbon-step-return-colors.jpeg"
         alt="Red and green soap batter poured into opposite sides of an ivory base"
         fullBleed
-        camera="pan-right"
+        camera="push"
         position="center"
         delay={0}
       />
-      <div style={{ position: 'absolute', inset: 0, zIndex: 2, background: 'linear-gradient(180deg,rgba(20,60,59,.92),rgba(20,60,59,.14) 42%,rgba(20,60,59,.18) 63%,rgba(20,60,59,.92) 100%)' }} />
+      <div style={{ position: 'absolute', inset: 0, zIndex: 2, background: 'linear-gradient(180deg,rgba(17,13,12,.54),rgba(17,13,12,.05) 42%,rgba(17,13,12,.08) 63%,rgba(17,13,12,.58) 100%)' }} />
       <motion.div style={{ position: 'absolute', left: '7%', top: '33%', zIndex: 13 }} initial={{ x: -30, opacity: 0 }} animate={{ x: 0, opacity: 1 }} transition={{ delay: 0.9 }}>
         <Tag background="#a82537" color="#fff8e9">RED · ONE SIDE</Tag>
       </motion.div>

@@ -8,10 +8,10 @@ export function Scene01Hook() {
         src="christmas-ribbon-swirl-cover.jpeg"
         alt="Finished cranberry, evergreen and ivory Christmas ribbon swirl soap bars"
         fullBleed
-        camera="pan-left"
+        camera="push"
         delay={0}
       />
-      <div style={{ position: 'absolute', inset: 0, zIndex: 2, background: 'linear-gradient(180deg,rgba(20,60,59,.86) 0%,rgba(20,60,59,.42) 34%,transparent 57%,rgba(20,60,59,.64) 100%)' }} />
+      <div style={{ position: 'absolute', inset: 0, zIndex: 2, background: 'linear-gradient(180deg,rgba(17,13,12,.56) 0%,rgba(17,13,12,.22) 34%,transparent 57%,rgba(17,13,12,.38) 100%)' }} />
       <motion.div
         className="safe-copy"
         style={{ top: '7%', zIndex: 12, color: '#fff8e9' }}

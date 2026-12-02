@@ -48,13 +48,11 @@ export function Photo({
   delay?: number;
   className?: string;
   fullBleed?: boolean;
-  camera?: 'push' | 'pan-left' | 'pan-right' | 'pull';
+  camera?: 'push' | 'pull';
 }) {
   const cameraMotion = {
-    push: { initial: { scale: 1.03, x: '0%' }, animate: { scale: 1.1, x: '0%' } },
-    pull: { initial: { scale: 1.1, x: '0%' }, animate: { scale: 1.03, x: '0%' } },
-    'pan-left': { initial: { scale: 1.08, x: '2%' }, animate: { scale: 1.08, x: '-2%' } },
-    'pan-right': { initial: { scale: 1.08, x: '-2%' }, animate: { scale: 1.08, x: '2%' } },
+    push: { initial: { scale: 1.02, x: '0%' }, animate: { scale: 1.08, x: '0%' } },
+    pull: { initial: { scale: 1.08, x: '0%' }, animate: { scale: 1.02, x: '0%' } },
   }[camera];
 
   return (
@@ -69,6 +67,7 @@ export function Photo({
       <motion.img
         src={imagePath(src)}
         alt={alt}
+        style={fullBleed ? { objectPosition: '50% 50%', transformOrigin: '50% 50%' } : undefined}
         initial={fullBleed ? cameraMotion.initial : undefined}
         animate={fullBleed ? cameraMotion.animate : undefined}
         transition={fullBleed ? { duration: 5.7, delay: delay + 0.2, ease: 'linear' } : undefined}

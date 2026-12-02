@@ -8,10 +8,10 @@ export function Scene02Palette() {
         src="christmas-ribbon-step-divide-color.jpeg"
         alt="Separate red, green, and ivory soap batter portions in pouring pitchers"
         fullBleed
-        camera="pan-right"
+        camera="pull"
         delay={0}
       />
-      <div style={{ position: 'absolute', inset: 0, zIndex: 2, background: 'linear-gradient(180deg,rgba(20,60,59,.92) 0%,rgba(20,60,59,.42) 31%,rgba(20,60,59,.14) 66%,rgba(20,60,59,.88) 100%)' }} />
+      <div style={{ position: 'absolute', inset: 0, zIndex: 2, background: 'linear-gradient(180deg,rgba(17,13,12,.56) 0%,rgba(17,13,12,.2) 31%,rgba(17,13,12,.06) 66%,rgba(17,13,12,.48) 100%)' }} />
       <motion.div className="safe-copy" style={{ top: '8%' }} initial={{ y: 25, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.5 }}>
         <Eyebrow style={{ color: '#ffc83d', marginBottom: '2vmin' }}>The palette is the trick</Eyebrow>
         <h1 className="display" style={{ fontSize: '8.5vmin', lineHeight: 0.91, margin: 0 }}>THREE COLORS.<br /><span style={{ color: '#ffc83d' }}>ONE BASE.</span></h1>

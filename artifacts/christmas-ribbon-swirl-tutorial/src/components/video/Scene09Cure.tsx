@@ -12,7 +12,7 @@ export function Scene09Cure() {
         src="christmas-ribbon-step-unmold-cut.jpeg"
         alt="A firm Christmas swirl soap loaf being cut into bars"
         fullBleed
-        camera="pan-right"
+        camera="push"
         position="center"
         delay={0}
       />
@@ -25,7 +25,7 @@ export function Scene09Cure() {
         delay={2.2}
         className="rack-photo"
       />
-      <div style={{ position: 'absolute', inset: 0, zIndex: 2, background: 'linear-gradient(180deg,rgba(20,60,59,.9),rgba(20,60,59,.15) 38%,rgba(20,60,59,.12) 62%,rgba(20,60,59,.9) 100%)' }} />
+      <div style={{ position: 'absolute', inset: 0, zIndex: 2, background: 'linear-gradient(180deg,rgba(17,13,12,.5),rgba(17,13,12,.06) 38%,rgba(17,13,12,.08) 62%,rgba(17,13,12,.54) 100%)' }} />
       <motion.div
         className="pill"
         style={{ position: 'absolute', top: '29%', left: '9%', zIndex: 12, color: '#143c3b', background: '#fff8e9', border: '.25vmin solid #087d7d' }}
@@ -45,7 +45,7 @@ export function Scene09Cure() {
         CUT INTO BARS
       </motion.div>
       <motion.div style={{ position: 'absolute', top: '29%', left: '6%', height: '46%', width: '.65vmin', background: '#ffc83d', zIndex: 7, transformOrigin: 'top' }} initial={{ scaleY: 0, opacity: 0 }} animate={{ scaleY: 1, opacity: [0, 1, 1, 0] }} transition={{ delay: 1.7, duration: 0.48, times: [0, 0.2, 0.62, 1] }} />
-      <motion.div style={{ position: 'absolute', top: '80%', left: '7%', right: '7%', display: 'flex', alignItems: 'center', justifyContent: 'space-between', zIndex: 11, color: '#fff8e9', background: 'rgba(20,60,59,.82)', padding: '1.5vmin 2.4vmin' }} initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 2.55 }}>
+      <motion.div style={{ position: 'absolute', top: '80%', left: '7%', right: '7%', display: 'flex', alignItems: 'center', justifyContent: 'space-between', zIndex: 11, color: '#fff8e9', background: 'rgba(17,13,12,.76)', padding: '1.5vmin 2.4vmin' }} initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 2.55 }}>
         <span className="display" style={{ fontSize: '8vmin', color: '#ffc83d', lineHeight: 1 }}>4–6</span>
         <span className="mono" style={{ fontSize: '3.4vmin', fontWeight: 700 }}>WEEKS<br />WITH AIRFLOW</span>
       </motion.div>

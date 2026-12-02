@@ -15,12 +15,12 @@ export function Scene10Finale() {
         src="christmas-ribbon-swirl-cover.jpeg"
         alt="Close view of the red and green ribbon swirl on the finished soap bars"
         fullBleed
-        camera="pan-right"
+        camera="push"
         position="center"
         style={{ zIndex: 1 }}
         delay={1.35}
       />
-      <div style={{ position: 'absolute', inset: 0, zIndex: 3, background: 'linear-gradient(180deg,rgba(20,60,59,.25),rgba(20,60,59,.03) 40%,rgba(20,60,59,.84) 60%,rgba(20,60,59,.97) 100%)' }} />
+      <div style={{ position: 'absolute', inset: 0, zIndex: 3, background: 'linear-gradient(180deg,rgba(17,13,12,.18),rgba(17,13,12,0) 40%,rgba(17,13,12,.58) 60%,rgba(17,13,12,.68) 100%)' }} />
       <motion.div style={{ position: 'absolute', top: '52%', left: '7%', right: '7%', zIndex: 10, textAlign: 'center', color: '#fff8e9' }} initial={{ y: 18, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 1.75, duration: 0.45 }}>
         <div className="micro-label" style={{ color: '#ffc83d', marginBottom: '1vmin' }}>A different swirl in every cut</div>
         <h1 className="display" style={{ fontSize: '7.8vmin', lineHeight: 0.94, margin: 0, color: '#fff8e9' }}>CHRISTMAS<br /><span style={{ color: '#ffc83d' }}>RIBBON SWIRL.</span></h1>

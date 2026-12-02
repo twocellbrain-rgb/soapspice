@@ -8,11 +8,11 @@ export function Scene04Safety() {
         src="christmas-ribbon-step-mix-lye-solution.jpeg"
         alt="Illustration of gloved hands adding sodium hydroxide to water in a stable pitcher"
         fullBleed
-        camera="pan-left"
+        camera="push"
         position="center"
         delay={0}
       />
-      <div style={{ position: 'absolute', inset: 0, zIndex: 2, background: 'linear-gradient(180deg,rgba(20,60,59,.93),rgba(20,60,59,.3) 42%,rgba(20,60,59,.2) 55%,rgba(20,60,59,.94) 100%)' }} />
+      <div style={{ position: 'absolute', inset: 0, zIndex: 2, background: 'linear-gradient(180deg,rgba(17,13,12,.5),rgba(17,13,12,.12) 42%,rgba(17,13,12,.08) 55%,rgba(17,13,12,.36) 100%)' }} />
       <motion.div style={{ position: 'absolute', top: '6%', left: '7%', right: '7%', zIndex: 8 }} initial={{ y: -20, opacity: 0 }} animate={{ y: 0, opacity: 1 }}>
         <Eyebrow style={{ color: '#ffc83d', marginBottom: '1.5vmin' }}>Before you pour</Eyebrow>
         <h1 className="display" style={{ fontSize: '9vmin', lineHeight: 0.9, margin: 0 }}>LYE:<br /><span style={{ color: '#ffc83d' }}>SAFETY FIRST.</span></h1>

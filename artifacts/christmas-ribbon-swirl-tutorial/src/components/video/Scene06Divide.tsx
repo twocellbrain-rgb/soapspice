@@ -14,14 +14,14 @@ export function Scene06Divide() {
         src="christmas-ribbon-step-divide-color.jpeg"
         alt="One ivory and two colored soap batter pitchers divided into portions"
         fullBleed
-        camera="pan-left"
+        camera="pull"
         position="center"
         delay={0}
       />
-      <div style={{ position: 'absolute', inset: 0, zIndex: 2, background: 'linear-gradient(180deg,rgba(255,248,233,.94),rgba(255,248,233,.2) 37%,rgba(20,60,59,.08) 63%,rgba(20,60,59,.94) 100%)' }} />
-      <motion.div style={{ position: 'absolute', top: '6%', left: '7%', right: '7%', zIndex: 10 }} initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }}>
-        <Eyebrow style={{ color: '#087d7d', marginBottom: '1.2vmin' }}>Keep half natural</Eyebrow>
-        <h1 className="display" style={{ fontSize: '9vmin', lineHeight: 0.92, margin: 0, color: '#143c3b' }}>DIVIDE,<br />THEN COLOR.</h1>
+      <div style={{ position: 'absolute', inset: 0, zIndex: 2, background: 'linear-gradient(180deg,rgba(17,13,12,.6),rgba(17,13,12,.04) 37%,rgba(17,13,12,.08) 63%,rgba(17,13,12,.64) 100%)' }} />
+      <motion.div style={{ position: 'absolute', top: '6%', left: '7%', right: '7%', zIndex: 10, color: '#fff8e9', background: 'rgba(17,13,12,.42)', padding: '1.5vmin 2vmin' }} initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }}>
+        <Eyebrow style={{ color: '#ffc83d', marginBottom: '1.2vmin' }}>Keep half natural</Eyebrow>
+        <h1 className="display" style={{ fontSize: '9vmin', lineHeight: 0.92, margin: 0, color: '#fff8e9' }}>DIVIDE,<br />THEN COLOR.</h1>
       </motion.div>
       {portions.map((portion) => (
         <motion.div
@@ -35,7 +35,7 @@ export function Scene06Divide() {
           {portion.label}
         </motion.div>
       ))}
-      <motion.div style={{ position: 'absolute', left: '7%', right: '7%', bottom: '7%', display: 'grid', gap: '1.5vmin', zIndex: 12, color: '#fff8e9', background: 'rgba(20,60,59,.88)', padding: '2vmin 2.8vmin', borderLeft: '.7vmin solid #ffc83d' }} initial={{ y: 12, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 2.45 }}>
+      <motion.div style={{ position: 'absolute', left: '7%', right: '7%', bottom: '7%', display: 'grid', gap: '1.5vmin', zIndex: 12, color: '#fff8e9', background: 'rgba(17,13,12,.78)', padding: '2vmin 2.8vmin', borderLeft: '.7vmin solid #ffc83d' }} initial={{ y: 12, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 2.45 }}>
         <span className="mono" style={{ fontSize: '4vmin', fontWeight: 700, color: '#ffc83d' }}>½ PLAIN + ¼ RED + ¼ GREEN</span>
         <span className="body-copy" style={{ fontSize: '2.8vmin', lineHeight: 1.2 }}>Disperse mica smoothly in reserved olive oil.</span>
       </motion.div>
