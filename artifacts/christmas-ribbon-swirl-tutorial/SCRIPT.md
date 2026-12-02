@@ -30,7 +30,7 @@
 **Exact content:** At 0.00 “HOLIDAY SOAP, BUT MAKE IT A RIBBON.”; at 0.55 “WAIT FOR THE CUT…”; at 2.65 a small tag “RED · EVERGREEN · IVORY”. No narration.
 **Composition:** Cover photo fills the entire 9:16 frame edge-to-edge. Headline is anchored in the upper safe area; “WAIT FOR THE CUT…” and the color key sit over a darkened lower edge. The whole image remains visible behind the text.
 **Artistic idea:** The real photographed swirl is the signature. A restrained centered push draws attention into the soap without shifting the subject off-frame.
-**Choreography:** 0.0 the centered full-frame photo push begins; the headline enters first; 0.55 “WAIT FOR THE CUT…” arrives; 1.9 the color key appears; the centered move continues through the end of the shot.
+**Choreography:** 0.0 the centered full-frame photo push begins; a crisp top-down clip reveals the headline by 0.08; 0.55 “WAIT FOR THE CUT…” pops into its lower-left chip; 1.9 the color key slides into the lower-right safe zone; the centered move continues through the handoff.
 **Transition contract:** The soap photograph's color detail carries into the full-frame palette photo in Shot 02.
 **Assets/technique:** Existing cover photo `public/images/christmas-ribbon-swirl-cover.jpeg`; centered animated photo plane, restrained neutral charcoal edge shading, no fabricated motion.
 **Sound intent:** Silent playback; visual rhythm is carried by the cuts and annotation motion.
@@ -40,7 +40,7 @@
 **Exact content:** “THREE COLORS. ONE BASE.”; labels “CRANBERRY MICA”, “EVERGREEN MICA”, “NATURAL IVORY”; footer “Soap-safe colorants only”.
 **Composition:** Prepared-color photo fills the frame and remains centered on the three cups. Neutral charcoal edge shading supports the heading and footer without tinting the batter. Each color label sits in a clear corner and connects to its pictured cup with an annotation leader.
 **Artistic idea:** The real cups are the color key: cranberry mica, evergreen mica, and natural ivory. A gentle centered pull keeps all three portions in view as their labels appear.
-**Choreography:** 0.0 the centered full-frame photo pull begins; 0.5 cranberry label and leader appear; 2.35 evergreen label and leader appear; 3.5 soap-safe colorant note arrives; 4.15 natural-ivory label appears; the centered framing holds through the shot.
+**Choreography:** 0.0 the centered full-frame photo pull begins; the title wipes in from the left; 0.4 the numbered marker pops; 0.55 cranberry label and leader appear; 2.35 evergreen label and leader appear; 3.5 soap-safe colorant note clips on; 4.15 natural-ivory label appears; the callouts stay sequenced and the centered framing holds through the shot.
 **Transition contract:** The three vertical color lanes carry position and color into the next shot's formula ruler; image exits through a fast cream split with the numeric ruler already appearing.
 **Assets/technique:** Existing `christmas-ribbon-step-divide-color.jpeg`; SVG annotation leaders over the natural-color full-frame photo.
 **Sound intent:** Silent playback; the color labels and split provide the rhythm.
@@ -50,7 +50,7 @@
 **Exact content:** “500 g TOTAL OILS”; “225 g olive”; “150 g palm”; “100 g coconut”; “25 g castor”; “5% superfat”; “69.52 g NaOH*”; “160.63 g distilled water*”; footnote “Exact blend only · confirm in calculator · NaOH assumes 100% purity”.
 **Composition:** Finished-soap cover photo fills the frame beneath a light neutral charcoal shade. A large “500 g TOTAL OILS” anchors the top; four measured oil rows sit beneath; superfat and NaOH form paired callouts; distilled water and the exact-blend warning occupy the lower safe area.
 **Artistic idea:** An editorial recipe card is laid over real finished soap, making the recipe and product visible together without obscuring the exact values.
-**Choreography:** 0.0 centered full-frame product photo begins a slow push; 0.35 “500 g” locks in; the four oil amounts enter one by one; 2.25 the superfat and NaOH callouts arrive; 2.8 distilled water appears; 3.4 the calculator/purity/substitution note holds through the handoff.
+**Choreography:** 0.0 centered full-frame product photo begins a slow push; the 500 g numeral punches in by 0.18; the four oil rows reveal one by one from 0.55–1.57; 2.28 the 5% card pops, followed by the 69.52 g NaOH card at 2.5; 2.8 distilled water clips on; 3.4 the calculator/purity/no-substitution note reveals and holds through the handoff.
 **Transition contract:** The background image gives way to the full-frame lye preparation photo while the recipe remains readable until the cut.
 **Assets/technique:** Existing cover photo and recipe typography; neutral charcoal shading and localized dark recipe panels; no invented ingredients or amounts.
 **Sound intent:** Silent playback; no added effects.
@@ -60,7 +60,7 @@
 **Exact content:** “LYE: SAFETY FIRST.”; “GOGGLES · CHEMICAL-RESISTANT GLOVES · LONG SLEEVES”; a directional stamp “ADD NaOH TO WATER — NEVER WATER TO NaOH”; “Ventilate. Keep children & pets away.”
 **Composition:** Lye preparation photo fills the full 9:16 frame. The heading sits at the top, a directional arrow points into the pictured pitcher, and a high-contrast lower instruction panel contains the NaOH direction and all PPE/ventilation cautions.
 **Artistic idea:** A safety diagram overlays the actual illustrated act, with the arrow direction matching the shown pour and a red “TO” running downstream.
-**Choreography:** 0.0 centered full-frame photo begins a measured push; 0.55 the caution marker arrives; 1.15 the directional arrow draws to the pitcher; 1.8 “ADD NaOH TO WATER” enters; the reverse-direction warning and PPE/ventilation copy settle together and remain readable.
+**Choreography:** 0.0 centered full-frame photo begins a measured push and the heading clips into view; 0.55 the caution marker pops; 1.15 the directional arrow draws to the pitcher; 1.8 the cream instruction panel reveals; 2.1 its cranberry “ADD NaOH TO WATER” chip presses into place; the reverse-direction warning and PPE/ventilation copy settle beneath it and remain readable.
 **Transition contract:** Pitcher rim enlarges into round mixing bowl rim; photo fades only after incoming bowl crop is present, and headline shears upward on the same beat.
 **Assets/technique:** Existing `christmas-ribbon-step-mix-lye-solution.jpeg`; only show the illustration as a visual reference, safety copy remains dominant.
 **Sound intent:** Silent playback; safety copy remains the dominant cue.
@@ -70,7 +70,7 @@
 **Exact content:** “BLEND TO EMULSION”; “THEN STOP AT LIGHT TRACE”; “Fluid batter = cleaner ribbons”; microcaption “No oily streaks. Still pourable.”
 **Composition:** The blender photograph fills the frame edge-to-edge. A darkened top gradient supports the large “LIGHT TRACE” heading; a lower high-contrast panel clearly sequences emulsion first, then stopping at light trace while the batter remains pourable.
 **Artistic idea:** Let the real photo show the batter condition. Camera motion is restrained and no free-floating trace line is drawn over it.
-**Choreography:** 0.0 centered full-frame photo begins a restrained pull; the heading arrives at the top; 1.5 the lower two-step instruction enters; copy holds long enough to read through the color-portion handoff.
+**Choreography:** 0.0 centered full-frame photo begins a restrained pull and the heading clip-reveals at the top; 1.45 the lower step panel clips upward; 1.56 the cream “01 · BLEND TO EMULSION” chip pops, then 2.02 the gold “02 · STOP AT LIGHT TRACE” chip follows; “Keep batter pourable. No oily streaks.” remains below both steps through the handoff.
 **Transition contract:** The centered photo crop carries from the light-trace image into the next full-frame three-pitcher photograph.
 **Assets/technique:** Existing `christmas-ribbon-step-light-trace.jpeg`; centered photo motion and neutral contrast shading, no simulated liquid or decorative line.
 **Sound intent:** Silent playback; the “STOP” reveal is emphasized visually.
@@ -80,7 +80,7 @@
 **Exact content:** “½ PLAIN”; “¼ RED”; “¼ GREEN”; title “DIVIDE, THEN COLOR”; “Disperse mica in reserved olive oil.”
 **Composition:** Three-portion photograph fills the frame. The header stays in the top safe area; large fraction labels pin near the corresponding pitchers; the bottom instruction panel states the full split and mica-dispersion step.
 **Artistic idea:** Clear fraction labels name the actual portions while the centered photograph keeps all three pitchers visible.
-**Choreography:** 0.0 centered full-frame photo begins a restrained pull; 0.35 header enters; the three portion labels appear one by one; 2.45 the explicit “½ PLAIN + ¼ RED + ¼ GREEN” instruction and reserved-olive-oil note enter and hold.
+**Choreography:** 0.0 centered full-frame photo begins a restrained pull and the header clips down; portion chips pop one by one at 0.7, 1.3, and 1.9; 2.45 the explicit “½ PLAIN + ¼ RED + ¼ GREEN” instruction and reserved-olive-oil note wipe up and hold.
 **Transition contract:** The color placement instruction carries directly into the full-frame photograph of the two pours.
 **Assets/technique:** Existing `christmas-ribbon-step-divide-color.jpeg`; centered full-frame photo and concise labels, no extra photo.
 **Sound intent:** Silent playback; each color reveal lands as a distinct visual beat.
@@ -90,7 +90,7 @@
 **Exact content:** “RED TO ONE SIDE”; “GREEN TO THE OTHER”; “Keep the colors distinct”; center stamp “NO SPLASHING”.
 **Composition:** Pouring photo fills the frame edge-to-edge, centered on both batter streams and the ivory center. Subtle neutral edge shading supports text without a teal cast; red and green labels sit over their respective streams.
 **Artistic idea:** Red and green labels stay anchored to the actual pours while the central ivory zone remains visible.
-**Choreography:** 0.0 centered full-frame photo begins a slow push; 0.9 red-to-one-side label arrives; 1.5 green-to-the-other label arrives; 2.15 “Keep the colors distinct” and “NO SPLASH” lock in; the photograph carries the viewer into the bowl close-up.
+**Choreography:** 0.0 centered full-frame photo begins a slow push and the title clips down; 0.9 red-to-one-side chip presses in; 1.5 green-to-the-other chip presses in; 2.15 “Keep the colors distinct” and “NO SPLASH” clip into the lower safe region; the photograph carries the viewer into the bowl close-up.
 **Transition contract:** A tight crop on the pictured bowl carries into Shot 08; no free-floating path is added.
 **Assets/technique:** Existing `christmas-ribbon-step-return-colors.jpeg`; labels aligned to pour streams; compound split + perspective push.
 **Sound intent:** Silent playback; no generated SFX.
@@ -100,7 +100,7 @@
 **Exact content:** “ONE BROAD SWEEP”; “Then stop.”; “Repeated stirring can muddy the colors.”; small handwritten-style “red / ivory / evergreen”.
 **Composition:** Close bowl photo fills the portrait frame, centered on the mixing action. Subtle neutral edge shading keeps the heading and instruction legible while preserving the batter's natural colors. No decorative line overlays the photograph.
 **Artistic idea:** The photo itself carries the technique: one broad sweep, then stop.
-**Choreography:** 0.0 centered full-frame bowl photo begins a slow push; 0.45 the headline appears; 1.9 “Then stop. Keep the ribbons.” enters with the three colors; 3.1 the no-overmix marker appears; the repeated-stirring warning holds with the copy.
+**Choreography:** 0.0 centered full-frame bowl photo begins a slow push and a crisp left-to-right title reveal; 1.9 “Then stop. Keep the ribbons.” clips up with the three colors; 3.1 the “NO OVERMIX” seal pops with a short press; the repeated-stirring warning holds with the copy.
 **Transition contract:** The bowl photo carries into the loaf-mold photo with a crop push.
 **Assets/technique:** Existing `christmas-ribbon-step-slow-sweep.jpeg`; animated photograph and typography only.
 **Sound intent:** Silent playback; the single sweep is the scene’s only rhythmic accent.
@@ -110,17 +110,17 @@
 **Exact content:** “UNMOLD WHEN FIRM”; “CUT INTO BARS”; “CURE 4–6 WEEKS”; “Airflow. Space between bars.”; “Soft? Wait another day.”
 **Composition:** The cutting photo fills the frame centered on the loaf and cutter, then the full-frame cure-rack photo replaces it centered on the bars. Labels stay in safe areas; the “4–6 WEEKS WITH AIRFLOW” panel and wait/spacing reminder remain high contrast over neutral shading.
 **Artistic idea:** The actual cutting wire becomes a graphic split; the cut reveals individual bars already arranged on a ventilated rack, compressing a long cure into a clear passage of time.
-**Choreography:** 0.0 centered cutting photo fills frame; 0.35 “UNMOLD WHEN FIRM”; 0.9 “CUT INTO BARS”; 1.7 the straight cutting line draws; 2.2 the full-frame rack photo replaces the cutter; 2.55 “4–6 WEEKS WITH AIRFLOW” arrives; 3.2 the soft-bar wait and spacing note appears while the centered photo push continues.
+**Choreography:** 0.0 centered cutting photo fills frame and the heading clips down; 0.35 “UNMOLD WHEN FIRM” pops; 0.9 “CUT INTO BARS” follows; 1.7 the straight cutting line draws; 2.2 the full-frame rack photo replaces the cutter; 2.55 the “4–6 WEEKS WITH AIRFLOW” panel clips up and its numeral presses forward; 3.2 the soft-bar wait and spacing note reveals while the centered photo push continues.
 **Transition contract:** Rack's front-most bar becomes central bar in the full-frame product close; the real soap motif carries forward.
 **Assets/technique:** Existing `christmas-ribbon-step-unmold-cut.jpeg` and `christmas-ribbon-step-cure-rack.jpeg`; hard graphic cut + scale match.
 **Sound intent:** Silent playback; the hard cut separates the two textures.
 
 ### Shot 10 / 54.00–60.00s / 6s — “A DIFFERENT SWIRL IN EVERY CUT.”
 **Purpose:** Pay off the finished product at multiple viewing distances and end on a clean brand/recipe identity.
-**Exact content:** “A DIFFERENT SWIRL IN EVERY CUT.”; “Christmas Ribbon Swirl Soap”; “Unscented · 500 g oils · 4–6 week cure”; site/brand: “SoapSpice”; no CTA button or invented claim.
-**Composition:** Two new portrait-friendly product photos fill the 9:16 frame edge-to-edge. The first shows three complete bars; the second shows two complete bars centered in the upper portion, leaving calm stone background beneath for the title, recipe, transparent logo, and disclosure. Bars remain fully in frame and the logo sits directly over the photo without a backing panel.
+**Exact content:** “A DIFFERENT SWIRL IN EVERY CUT.”; “Christmas Ribbon Swirl Soap”; “Unscented · 500 g oils · 4–6 week cure”; existing SoapSpice logo; visual CTA prompts “LIKE” and “SUBSCRIBE” (video graphics, not interactive); “Illustrative design · actual pattern varies.”
+**Composition:** Two portrait-friendly product photos fill the 9:16 frame edge-to-edge. The first shows three complete bars; the second shows two complete bars centered in the upper portion. The title sits at 45%, recipe at 56.8%, CTA chips at 63%, transparent logo at 70%, and disclosure at the bottom safe edge. Bars remain fully in frame; each text zone is distinct and the logo sits directly over the photo without a backing panel.
 **Artistic idea:** Three complete bars → two complete hero bars gives the ending a clearer product read without cropping the soap or adding graphic flourishes.
-**Choreography:** 0.0 the centered three-bar portrait photo begins a gentle pull; 1.35 the centered two-bar portrait photo replaces it with a measured push; 1.75 title arrives; 2.6 “UNSCENTED · 500 G OILS · 4–6 WEEK CURE” appears; 3.25 the existing transparent SoapSpice logo scales directly over the open photo area; all copy and the “actual pattern varies” disclosure remain readable.
+**Choreography:** 0.0 the centered three-bar portrait photo begins a gentle pull; 1.35 the centered two-bar portrait photo replaces it with a measured push; 1.75 the title clip-reveals; 2.5 “LIKE” pops in; 2.6 the unchanged recipe line wipes on; 2.95 “SUBSCRIBE” presses in after LIKE; 3.25 the existing transparent SoapSpice logo scales directly into its clear lower zone; 3.8 the unchanged “actual pattern varies” disclosure fades in. Both CTA chips hold through 6.0s without covering product, logo, or disclosure.
 **Transition contract:** The final macro crop meets the opening frame's photographed red soap vein for a clean loop handoff. Logo and recipe title fade into the cream aperture while product continues to carry the cut.
 **Assets/technique:** Generated portrait product photos `public/images/christmas-ribbon-finale-bars-portrait.png` and `public/images/christmas-ribbon-finale-hero-portrait.png`; existing transparent `public/images/soapspice-logo-transparent.png`; no logo redraw or backing panel.
 **Sound intent:** Silent playback; the product-crop match provides a visual loop handoff.
