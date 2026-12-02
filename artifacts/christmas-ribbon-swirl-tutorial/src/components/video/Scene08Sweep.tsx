@@ -7,8 +7,9 @@ export function Scene08Sweep() {
       <Photo
         src="christmas-ribbon-step-slow-sweep.jpeg"
         alt="One broad spatula sweep through red, green, and ivory soap batter"
+        fullBleed
+        camera="pan-left"
         position="center"
-        style={{ inset: 0, border: 'none', borderRadius: 0, boxShadow: 'none' }}
         delay={0}
       />
       <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg,rgba(20,60,59,.55),transparent 34%,transparent 65%,rgba(20,60,59,.68))', zIndex: 2 }} />
@@ -17,7 +18,7 @@ export function Scene08Sweep() {
         <h1 className="display" style={{ fontSize: '8.5vmin', lineHeight: 0.9, color: '#fff8e9', margin: 0 }}>ONE BROAD<br /><span style={{ color: '#ffc83d' }}>SWEEP.</span></h1>
       </motion.div>
       <motion.div style={{ position: 'absolute', left: '7%', right: '7%', bottom: '9%', zIndex: 8, color: '#fff8e9', display: 'flex', justifyContent: 'space-between', alignItems: 'end' }} initial={{ y: 18, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 1.9 }}>
-        <span className="body-copy" style={{ fontSize: '4vmin', lineHeight: 1.05 }}>Then stop.<br /><span style={{ color: '#ffc83d' }}>Keep the ribbons.</span></span>
+        <span className="body-copy" style={{ fontSize: '4vmin', lineHeight: 1.05 }}>Then stop.<br /><span style={{ color: '#ffc83d' }}>Keep the ribbons.</span><br /><small style={{ display: 'inline-block', marginTop: '1.5vmin', fontSize: '2.6vmin' }}>Repeated stirring can muddy colors.</small></span>
         <span className="mono" style={{ fontSize: '2.3vmin', textAlign: 'right' }}>RED<br />IVORY<br />EVERGREEN</span>
       </motion.div>
       <motion.div style={{ position: 'absolute', right: '7%', top: '50%', zIndex: 9, background: '#a82537', color: '#fff8e9', borderRadius: '50%', width: '15vmin', height: '15vmin', display: 'grid', placeItems: 'center', font: '700 2.1vmin/1.1 var(--font-mono)', textAlign: 'center', transform: 'rotate(9deg)' }} initial={{ scale: 0, rotate: -30 }} animate={{ scale: 1, rotate: 9 }} transition={{ delay: 3.1, type: 'spring', stiffness: 240 }}>NO<br />OVERMIX</motion.div>
