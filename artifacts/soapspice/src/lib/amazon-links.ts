@@ -39,6 +39,9 @@ export function getAmazonLink(id: string, search: string) {
     /\b(?:soap|loaf)\s+molds?\b/i.test(search) ||
     /\bsoap\s+(?:wire\s+)?cutters?\b/i.test(search) ||
     /\b(?:straight\s+(?:blade|knife)|wire\s+cutter)\b.*\bsoap\b/i.test(search);
+  const hasMicaMatch =
+    (/\bmica\b/i.test(id) || /\bmica\b/i.test(search)) &&
+    !/\b(?:brush|container|mixer|spatula|spoon|storage|tool|tools)\b/i.test(search);
   const hasLyeChemicalName = /\b(?:sodium hydroxide|naoh)\b/i.test(search);
   const hasLyeProductTerms = /\b(?:beads|crystals|flakes|granules|pellets)\b/i.test(search) ||
     /\blye for soap making\b/i.test(search);
@@ -65,6 +68,8 @@ export function getAmazonLink(id: string, search: string) {
                   ? 'sodium-hydroxide'
                   : hasSoapMoldOrCuttingMatch
                     ? 'soap-mold-cutting'
+                      : hasMicaMatch
+                        ? 'mica'
                     : undefined;
   const approved = categoryLinkId ? links[categoryLinkId] ?? links[id] : links[id];
   const searchUrl = new URL('https://www.amazon.com/s');

@@ -879,6 +879,21 @@ test('the owner soap-mold and cutting Special Link covers molds and soap-cutting
   assert.equal(new URL(unrelatedKnife.href).hostname, 'www.amazon.com');
 });
 
+test('the owner mica Special Link covers mica ingredients but not tools', () => {
+  const micaUrl = 'https://link.amazon/B0f28gtQY';
+  for (const [id, search] of [
+    ['sapphire-blue-mica', 'sapphire blue mica cold process soap colorant'],
+    ['soapspice-post-article-formula-8', 'sapphire-blue cosmetic mica for soap making'],
+    ['lilac-mica', 'lilac mica for soapmaking'],
+  ]) {
+    assert.deepEqual(getAmazonLink(id, search), { href: micaUrl, isAffiliate: true });
+  }
+
+  const micaTool = getAmazonLink('mica-mixing-spoon', 'mica mixing spoon for soap making');
+  assert.notEqual(micaTool.href, micaUrl);
+  assert.equal(new URL(micaTool.href).hostname, 'www.amazon.com');
+});
+
 test('Amazon shopping pages disclose paid links and do not mislabel them as untracked', async () => {
   for (const route of ['/first-batch-shopping-list', '/how-to-start-soapmaking']) {
     const html = (await htmlFor(route)).replaceAll('<!-- -->', '');
@@ -1748,6 +1763,7 @@ test('Icicle Cascade recipe includes its exact formula, all PDF images, and Amaz
     'https://link.amazon/B0dSC1T4M',
     'https://link.amazon/B0ftBOaqY',
     'https://link.amazon/B0auKg6My',
+    'https://link.amazon/B0f28gtQY',
   ]) assert.ok(article.includes(`href="${url}"`), `Expected the owner's product link ${url}`);
 
   const images = [
