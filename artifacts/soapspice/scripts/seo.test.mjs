@@ -1703,3 +1703,64 @@ test('public pages omit the supplier name from visible text', async () => {
     assert.doesNotMatch(html, /bramble\s*berry|brambleberry/i, route);
   }
 });
+
+test('Icicle Cascade recipe includes its exact formula, all PDF images, and Amazon links', async () => {
+  const post = publishedSoapmakingPosts.find(entry => entry.slug === 'icicle-cascade-dark-blue-soap-recipe');
+  assert.ok(post, 'the uploaded Icicle Cascade recipe should be published');
+  const route = `/recipes/${post.slug}`;
+  assert.ok(indexablePaths.includes(route));
+  assert.ok(staticPaths.includes(route));
+  assert.ok((await readFile(new URL('sitemap.xml', output), 'utf8')).includes(pageSeo(route).canonical));
+
+  const article = await htmlFor(route);
+  const seo = pageSeo(route);
+  assert.equal(seo.title, 'Icicle Cascade Soap Recipe (500 g) | SoapSpice');
+  assert.ok(seo.description.length >= 130 && seo.description.length <= 160);
+  assert.equal(seo.canonical, `https://soapspice.com${route}/`);
+  assert.equal(seo.image, 'https://soapspice.com/images/icicle-cascade-soap-cover.jpeg');
+  for (const phrase of [
+    '500 g',
+    '225 g',
+    '125 g',
+    '100 g',
+    '25 g',
+    '69.18 g',
+    '160.54 g',
+    '5% superfat',
+    '0 g · unscented',
+    '0.25 g',
+    '60%',
+    '40%',
+    'Never pour water onto dry NaOH',
+    '4–6 weeks',
+    'Ivory stays on top',
+  ]) assert.ok(article.includes(phrase), `Icicle Cascade recipe guidance missing: ${phrase}`);
+
+  assert.equal((article.match(/data-testid="link-amazon-article-shopping"/g) ?? []).length, 1);
+  assert.equal((article.match(/data-testid="link-amazon-formula-icicle-cascade-dark-blue-soap-recipe-/g) ?? []).length, post.recipeDetails.formula.length);
+  assert.equal((article.match(/class="scp-ingredient-affiliate"/g) ?? []).length, post.recipeDetails.formula.length);
+  assert.ok(article.includes('Find what you need at Amazon'));
+  assert.ok(article.includes('Find on Amazon'));
+  assert.ok(article.includes('As an Amazon Associate I earn from qualifying purchases.'));
+  assert.ok(article.includes('tag=soapspice1-20'));
+  for (const url of [
+    'https://link.amazon/B05XVs4dh',
+    'https://link.amazon/B0dSC1T4M',
+    'https://link.amazon/B0ftBOaqY',
+    'https://link.amazon/B0auKg6My',
+  ]) assert.ok(article.includes(`href="${url}"`), `Expected the owner's product link ${url}`);
+
+  const images = [
+    post.image,
+    ...post.body.flatMap(section => [
+      ...(section.images ?? []),
+      ...(section.steps ?? []).flatMap(step => typeof step === 'string' ? [] : step.images ?? []),
+    ]),
+  ];
+  assert.equal(images.length, 5, 'the cover and all four process/design illustrations should be included');
+  assert.equal(new Set(images.map(image => image.src)).size, 5, 'all five supplied PDF images should be used once');
+  for (const image of images) {
+    assert.ok(article.includes(`src="${image.src}"`), `Image should appear in the rendered recipe: ${image.src}`);
+    await readFile(new URL(`.${image.src}`, output));
+  }
+});

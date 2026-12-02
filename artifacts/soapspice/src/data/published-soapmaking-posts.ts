@@ -3762,4 +3762,216 @@ export const publishedSoapmakingPosts: PublishedSoapmakingPost[] = [
       { id: 'curing-rack', name: 'Nonreactive curing rack', searchTerm: 'nonreactive wire curing rack handmade soap' },
     ],
   },
+  {
+    slug: 'icicle-cascade-dark-blue-soap-recipe',
+    title: 'Icicle Cascade Dark-Blue Cold-Process Soap Recipe',
+    seoTitle: 'Icicle Cascade Soap Recipe (500 g) | SoapSpice',
+    seoDescription: 'Make unscented Icicle Cascade cold-process soap with a 500 g five-oil formula, sapphire mica, exact NaOH and water weights, safety notes, and illustrated pours.',
+    kind: 'recipe',
+    excerpt: 'Create deep sapphire-blue bars with tapered ivory icicle ribbons using a 500 g unscented cold-process formula, measured mica, and a gentle pouring technique.',
+    publishedAt: '2026-12-02',
+    author: 'SoapSpice',
+    image: {
+      src: '/images/icicle-cascade-soap-cover.jpeg',
+      alt: 'Deep sapphire-blue soap bars with flowing ivory icicle ribbons arranged beside a winter window',
+      width: 1024,
+      height: 1536,
+      caption: 'Illustration of the intended blue-and-ivory design; real colors and ribbon patterns will vary.',
+    },
+    recipeDetails: {
+      yield: 'About 6–8 bars, depending on cut size',
+      oilWeight: '500 g',
+      superfat: '5%',
+      cure: '4–6 weeks',
+      scent: 'Unscented',
+      validationNote: 'A calculated development recipe based on the SoapSpice calculator record checked November 29, 2026. Verify supplier SAP values and NaOH purity, revalidate before weighing, and assess a fully cured trial before scaling.',
+      showIngredientAmazonLinks: true,
+      formula: [
+        { name: 'Olive oil (regular)', amount: '225 g', oilShare: '45%', note: 'Reserve 5 g from this amount for the blue mica dispersion; use 220 g in the main oil pot.', amazonSearchTerm: 'regular olive oil for cold process soap making' },
+        { name: 'Palm oil (regular)', amount: '125 g', oilShare: '25%', note: 'Fully melt and mix the supply before measuring; palm kernel oil is not a substitute.', amazonSearchTerm: 'regular palm oil for cold process soap making' },
+        { name: 'Coconut oil (76°F)', amount: '100 g', oilShare: '20%', amazonSearchTerm: '76 degree coconut oil for soap making' },
+        { name: 'Shea butter', amount: '25 g', oilShare: '5%', amazonSearchTerm: 'shea butter for cold process soap making' },
+        { name: 'Castor oil', amount: '25 g', oilShare: '5%', amazonSearchTerm: 'castor oil for cold process soap making' },
+        { name: 'Sodium hydroxide (NaOH)', amount: '69.18 g', note: 'Calculated at 5% superfat; assumes 100% NaOH purity.', amazonSearchTerm: 'sodium hydroxide beads for soap making' },
+        { name: 'Distilled water', amount: '160.54 g', note: 'Starting liquid estimate for this calculator setup; revalidate if the formula changes.', amazonSearchTerm: 'distilled water for soap making' },
+        { name: 'Sapphire-blue cosmetic mica', amount: 'Planned: 0.25 g', note: 'Use only if the exact colorant is suitable for cold-process soap and the supplier permits this rate.', amazonSearchTerm: 'sapphire blue mica cold process soap colorant' },
+      ],
+      notes: [
+        'Reserve 5 g of the measured 225 g olive oil for the mica dispersion. Only 220 g goes into the main oil pot; the reserved oil returns with the blue batter and is not extra oil.',
+        'The planned 0.25 g mica is a color starting point, not a supplier approval. Check current colorant guidance and do not increase the amount by eye.',
+        'This formula is unscented and uses 0 g fragrance. Recalculate and check exact product documentation before adding any fragrance.',
+        'The 160.54 g water estimate is about 22% of the complete pre-saponification batch, not 22% of the oil weight; it is a disclosed baseline, not an optimized amount for every process.',
+        'The oil, NaOH, and water total about 729.72 g before mica. Batter volume differs from weight; use a supported mold with headspace.',
+      ],
+    },
+    body: [
+      {
+        heading: 'An unscented winter soap with icicle ribbons',
+        paragraphs: [
+          'Icicle Cascade pairs a deep sapphire-blue base with narrow, warm-ivory streams that taper down through the loaf. The design uses a five-oil, 500 g cold-process base and a small, measured amount of blue mica. The ivory portion stays uncolored.',
+          'The supplied cover and process illustrations show the intended appearance and pour sequence. They are a visual guide rather than photographs of a batch made from this exact formula; actual colors, ribbons, and cut faces will vary.',
+        ],
+        bullets: [
+          '500 g of oils with a 5% superfat',
+          'Unscented: the formula contains 0 g fragrance',
+          'Plan about 60–90 minutes to make, 24–48 hours or longer before unmolding, and 4–6 weeks to cure',
+        ],
+      },
+      {
+        heading: 'Formula and calculator record',
+        paragraphs: [
+          'The oil blend is 45% olive oil, 25% regular palm oil, 20% coconut oil, 5% shea butter, and 5% castor oil. For this exact blend, the supplied calculator record gives 69.18 g sodium hydroxide (NaOH) at 5% superfat and 160.54 g distilled water. The NaOH amount assumes 100% purity.',
+          'The displayed NaOH value corresponds to a weighted SAP total of 72.825 g before superfat: 225 g olive at 0.135, 125 g palm at 0.142, 100 g coconut at 0.183, 25 g shea at 0.128, and 25 g castor at 0.128. Apply the 5% superfat and round to 69.18 g. Check the exact oil types, supplier SAP references, NaOH purity, and weights you have, then revalidate in the SoapSpice calculator.',
+        ],
+        table: {
+          caption: 'Icicle Cascade cold-process soap formula',
+          headers: ['Ingredient or setting', 'Amount'],
+          rows: [
+            ['Olive oil (regular)', '225 g (45%)'],
+            ['Palm oil (regular)', '125 g (25%)'],
+            ['Coconut oil (76°F)', '100 g (20%)'],
+            ['Shea butter', '25 g (5%)'],
+            ['Castor oil', '25 g (5%)'],
+            ['Total oils', '500 g'],
+            ['Superfat', '5%'],
+            ['Sodium hydroxide (NaOH)', '69.18 g'],
+            ['Distilled water', '160.54 g'],
+            ['Fragrance', '0 g · unscented'],
+            ['Sapphire-blue cosmetic mica', 'Planned: 0.25 g, within supplier guidance'],
+            ['Ivory portion', 'Uncolored'],
+          ],
+        },
+        bullets: [
+          'The liquid estimate uses about 22% of the complete pre-saponification batch mass; it is not 22% of the oil weight.',
+          'Use regular palm oil and coconut oil labeled 76°F. Palm kernel oil and fractionated coconut oil are different ingredients.',
+          'The 0.25 g mica amount is a planned color starting point. Follow the exact colorant supplier’s current permitted usage rate.',
+        ],
+      },
+      {
+        heading: 'Choose the mold and prepare safely',
+        paragraphs: [
+          'Use a level, supported silicone loaf mold around 0.9–1 L. Internal dimensions near 20 × 7 × 6 cm have a geometric capacity of about 840 mL; check the usable mold capacity and leave headspace because batter weight is not the same as volume.',
+          'Gather a gram scale resolving 0.01 g for NaOH and mica, thermometer, stainless-steel pot, lye-rated heat-resistant polypropylene pitcher, three batter containers, silicone spatulas, stainless-steel spoon, immersion blender, soap cutter, and a nonreactive curing rack.',
+          'Wear splash goggles, chemical-resistant gloves, long sleeves, and closed shoes. Ventilate the area and keep children and pets away. Use dedicated soapmaking tools; avoid glass and aluminum for lye or raw batter. Keep running water available for exposure and follow the supplier’s emergency instructions.',
+        ],
+        bullets: [
+          'Measure all ingredients before mixing so the two colors can be poured while the batter is fluid.',
+          'Set the mold on a stable, level surface and keep the blue and ivory containers within easy reach.',
+          'Do not substitute fragrance, oils, or liquid without recalculating the formula and checking material-specific guidance.',
+        ],
+      },
+      {
+        heading: 'Prepare the five-oil soap base',
+        paragraphs: [
+          'Use grams for every formula amount. The process images below follow the supplied guide; keep your face back when making the lye solution and allow it to cool securely.',
+        ],
+        steps: [
+          {
+            text: 'Weigh 160.54 g distilled water into a lye-rated polypropylene pitcher and 69.18 g NaOH into a separate dry container. Wearing full protective equipment, slowly add the NaOH to the water while stirring. Never pour water onto dry NaOH. Let the solution cool in a secure, ventilated place.',
+            images: [{
+              src: '/images/icicle-cascade-prepare-lye.jpeg',
+              alt: 'Gloved soapmaker slowly pouring sodium hydroxide beads into water in a heat-resistant pitcher',
+              width: 941,
+              height: 1672,
+              caption: 'Illustration: slowly add NaOH to water while wearing splash protection.',
+            }],
+          },
+          {
+            text: 'Fully melt and mix the palm oil supply before weighing. Melt 125 g palm oil, 100 g coconut oil, and 25 g shea butter; combine with 25 g castor oil and 220 g olive oil. Keep the remaining 5 g olive oil for dispersing the mica. Aim for oils and cooled lye solution around 100–110°F (38–43°C), with hard fats fully liquid.',
+            images: [{
+              src: '/images/icicle-cascade-combine-oils.jpeg',
+              alt: 'Soapmaker stirring fully melted golden oils in a stainless-steel pot',
+              width: 941,
+              height: 1672,
+              caption: 'Illustration: melt and combine the measured oils before adding the lye solution.',
+            }],
+          },
+          {
+            text: 'Add the cooled lye solution to the oils. Keep the immersion-blender head submerged and alternate brief pulses with hand stirring. Stop at an even, stable light trace with no oily streaks. Disperse the planned 0.25 g mica in the reserved 5 g olive oil until smooth.',
+            images: [{
+              src: '/images/icicle-cascade-light-trace.jpeg',
+              alt: 'Immersion blender held below the surface of pale soap batter in a stainless-steel pot',
+              width: 941,
+              height: 1672,
+              caption: 'Illustration: blend only to a uniform, stable light trace.',
+            }],
+          },
+        ],
+      },
+      {
+        heading: 'Pour the blue base and ivory icicles',
+        paragraphs: [
+          'The visual sequence below shows the four key design moves: divide the batter, pour a fluid blue base, stream ivory into the blue, and reveal the tapered ribbons after cutting. Work promptly, but keep the streams controlled.',
+        ],
+        images: [{
+          src: '/images/icicle-cascade-technique-overview.jpeg',
+          alt: 'Four illustrated stages of Icicle Cascade soapmaking: divide blue and ivory batter, pour a blue base, stream ivory ribbons, and reveal the finished bars',
+          width: 1024,
+          height: 1536,
+          caption: 'Illustrated sequence from color division through the finished icicle-ribbon bars.',
+        }],
+        steps: [
+          {
+            text: 'At stable light trace, transfer about 60% of the batter to the blue pitcher and leave about 40% natural ivory. Hand-stir the smooth mica dispersion into the larger blue portion.',
+          },
+          {
+            text: 'Set the supported mold level and pour in the blue portion while it is still fluid enough to accept the ivory streams. Do not wait for the blue surface to support a spoonful; this is a flowing-pour design, not a separate layered technique.',
+          },
+          {
+            text: 'Pour a thin ivory stream along the length of the loaf from a modest height. Repeat along a few paths, sometimes closer to the surface for shallower ribbons. Avoid splashing or lifting the stream unnecessarily high.',
+          },
+          {
+            text: 'Let the stream create the pattern; do not drag a spatula through the full loaf. Use the remaining ivory for a few restrained top trails, then keep the top flat or softly textured.',
+          },
+        ],
+        bullets: [
+          'If the ivory stays on top, the blue base may have thickened too much or the stream may be too gentle; next time, work at fluid stable light trace.',
+          'If the colors turn uniform, the batter may have been overmixed or poured too forcefully; use thin streams and stop manipulating.',
+          'Mica strength varies. Test the exact colorant within supplier limits instead of increasing the amount by eye.',
+        ],
+      },
+      {
+        heading: 'Unmold, cure, and assess the bars',
+        paragraphs: [
+          'Protect the mold from dust and check it after 24–48 hours. Allow more time if the loaf dents, sticks, or releases poorly. When it is firm, wear gloves, unmold, and cut crosswise into bars about 2.5 cm (1 inch) thick with fingers clear of the blade.',
+          'Stand bars apart on a nonreactive rack in a dry, airy place away from direct sun for 4–6 weeks, turning periodically. Evaluate a fully cured trial bar for hardness, lather, color, and appearance before scaling or gifting. A cure cannot correct incorrect lye weights or a separated batch.',
+          'Record exact weights, oil and NaOH lots, supplier purity, temperatures, trace, pour height, and unmolding date. If oily weeping, unusual liquid pockets, or uncertain measurements appear, isolate the batch and seek recipe-specific assessment.',
+        ],
+        table: {
+          caption: 'Icicle Cascade design observations',
+          headers: ['What you notice', 'What to adjust next time'],
+          rows: [
+            ['Ivory stays on top', 'The blue base may have thickened too much or the stream may be too gentle; work at fluid stable light trace.'],
+            ['Both colors look uniform', 'Use thinner streams with less force and avoid deep stirring.'],
+            ['Blue is stronger than planned', 'Mica strength varies; test the exact colorant within its supplier limits rather than adding more by eye.'],
+          ],
+        },
+      },
+    ],
+    ingredients: [
+      { id: 'olive-oil', name: 'Olive oil (regular) · 225 g', searchTerm: 'regular olive oil for cold process soap making', note: 'Reserve 5 g from this measured amount for the mica dispersion.' },
+      { id: 'palm-oil', name: 'Palm oil (regular) · 125 g', searchTerm: 'regular palm oil for cold process soap making', note: 'Fully melt and mix the supply; palm kernel oil is not a substitute.' },
+      { id: 'coconut-oil-76', name: 'Coconut oil (76°F) · 100 g', searchTerm: '76 degree coconut oil for soap making' },
+      { id: 'shea-butter', name: 'Shea butter · 25 g', searchTerm: 'shea butter for cold process soap making' },
+      { id: 'castor-oil', name: 'Castor oil · 25 g', searchTerm: 'castor oil for cold process soap making' },
+      { id: 'sodium-hydroxide', name: 'Sodium hydroxide (NaOH) · 69.18 g', searchTerm: 'sodium hydroxide beads for soap making', note: 'Calculated assuming 100% NaOH purity.' },
+      { id: 'distilled-water', name: 'Distilled water · 160.54 g', searchTerm: 'distilled water for soap making' },
+      { id: 'sapphire-blue-mica', name: 'Sapphire-blue cosmetic mica · planned 0.25 g', searchTerm: 'sapphire blue mica cold process soap colorant', note: 'Use only if the exact colorant is suitable and within the supplier’s permitted rate.' },
+    ],
+    equipment: [
+      { id: 'precision-gram-scale', name: 'Gram scale · 0.01 g resolution', searchTerm: '0.01 g precision gram scale soap making' },
+      { id: 'thermometer', name: 'Thermometer', searchTerm: 'thermometer cold process soap making' },
+      { id: 'stainless-steel-pot', name: 'Stainless-steel pot', searchTerm: 'stainless steel pot soap making' },
+      { id: 'lye-pitcher', name: 'Lye-rated polypropylene pitcher', searchTerm: 'heat resistant polypropylene lye pitcher soap making' },
+      { id: 'batter-containers', name: 'Three batter containers', searchTerm: 'soap making batter pouring pitchers' },
+      { id: 'silicone-spatulas', name: 'Silicone spatulas and spoon', searchTerm: 'silicone spatula spoon soap making' },
+      { id: 'immersion-blender', name: 'Immersion blender', searchTerm: 'immersion blender cold process soap making' },
+      { id: 'supported-loaf-mold', name: 'Supported silicone loaf mold · about 0.9–1 L', searchTerm: '0.9 liter silicone soap loaf mold wooden support box' },
+      { id: 'splash-goggles', name: 'Chemical splash goggles', searchTerm: 'chemical splash goggles sodium hydroxide' },
+      { id: 'chemical-gloves', name: 'Chemical-resistant gloves', searchTerm: 'chemical resistant gloves sodium hydroxide' },
+      { id: 'protective-clothing', name: 'Long sleeves and closed shoes', searchTerm: 'protective clothing chemical resistant soap making' },
+      { id: 'soap-cutter', name: 'Soap cutter or straight blade', searchTerm: 'soap wire cutter loaf soap making' },
+      { id: 'curing-rack', name: 'Nonreactive curing rack', searchTerm: 'nonreactive wire curing rack handmade soap' },
+    ],
+  },
 ];
