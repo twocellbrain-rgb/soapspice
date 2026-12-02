@@ -47,7 +47,6 @@ export function Scene01Hook() {
       >
         RED · GREEN · IVORY
       </motion.div>
-      <motion.div className="ribbon-loop" style={{ right: '-18%', bottom: '7%', zIndex: 11 }} initial={{ rotate: -80, scale: 0.5, opacity: 0 }} animate={{ rotate: -26, scale: 1, opacity: 0.78 }} transition={{ delay: 0.2, duration: 0.8 }} />
       <motion.div
         style={{ position: 'absolute', zIndex: 20, top: '33%', left: '5%', height: '47%', width: '90%', border: '.4vmin solid #f26b24', borderRadius: '3vmin', opacity: 0 }}
         animate={{ scale: [0.97, 1.015, 1], opacity: [0, 0.9, 0] }}

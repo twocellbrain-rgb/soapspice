@@ -17,7 +17,6 @@ import { Scene07Return } from './Scene07Return';
 import { Scene08Sweep } from './Scene08Sweep';
 import { Scene09Cure } from './Scene09Cure';
 import { Scene10Finale } from './Scene10Finale';
-import { RibbonLayer } from './RibbonLayer';
 
 export const SCENE_DURATIONS = {
   hook: 6000,
@@ -67,7 +66,6 @@ export default function VideoTemplate() {
         <AnimatePresence mode="sync" initial={false}>
           {Scene && <Scene key={currentSceneKey} />}
         </AnimatePresence>
-        <RibbonLayer sceneIndex={currentScene} />
       </VideoPausedContext.Provider>
     </VideoCanvas>
   );

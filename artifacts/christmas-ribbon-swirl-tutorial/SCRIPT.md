@@ -6,7 +6,7 @@
 - **Hero:** The real illustrated recipe photos: first the finished bars, then the red/green/ivory batter moving through its one broad sweep, then the cut faces.
 - **Motion:** Hard scale-match cuts, moving annotation strokes, and split-color masks; no flat slide-card sequence.
 - **Arc:** Instant finished-soap hook → color recipe → safety and measured batch → controlled swirl → cut/cure → holiday gift reveal.
-- **Payoff:** The finished bar resolves into a real SoapSpice logo lockup, then the red ribbon curls back into the opening.
+- **Payoff:** The finished bar resolves into a real SoapSpice logo lockup; the closing product crop loops back to the opening without an added decorative stroke.
 - **Format:** 9:16 vertical YouTube Short. Runtime: exactly 60 seconds.
 
 ## Timeline overview
@@ -18,10 +18,10 @@
 | 04 | 18–24s | lye safety | Photo of careful lye-to-water prep, explicit protective gear and direction | Pitcher rim grows to the batter bowl |
 | 05 | 24–30s | fluid light trace | Blender image, trace marker and “STOP WHILE FLUID” | Pale batter fills screen, splitting into colors |
 | 06 | 30–36s | divide and color | Three photo pitchers, animated thirds and color callouts | Red/green circles sweep to opposite sides |
-| 07 | 36–42s | return the colors | Two batter streams meet in ivory; annotated pours | Streams connect into one curved sweep |
-| 08 | 42–48s | one broad sweep | Macro bowl image; a single drawn path traces through the ribbons | The curve carries into loaf mold |
+| 07 | 36–42s | return the colors | Two batter streams meet in ivory; labels remain tied to the pictured pours | Bowl image crop carries into the single-sweep close-up |
+| 08 | 42–48s | one broad sweep | Macro bowl image; title and stop warning clarify the single movement | Photo crop carries into loaf mold |
 | 09 | 48–54s | cut & cure | Cutter photo snaps into bars, then rack; “4–6 weeks” clearly held | Individual bars recompose into finished hero |
-| 10 | 54–60s | product payoff / close | Different finished-soap views: rack to cover detail; logo and recipe teaser | Red ribbon curls to match opener |
+| 10 | 54–60s | product payoff / close | Different finished-soap views: rack to cover detail; logo and recipe teaser | Product crop returns to the opening's soap detail |
 
 ## Shot-by-shot script
 
@@ -29,9 +29,9 @@
 **Purpose:** Stop the scroll with the finished result, promise the reveal, establish the exact visual signature.
 **Exact content:** At 0.00 “HOLIDAY SOAP, BUT MAKE IT A RIBBON.”; at 0.55 “WAIT FOR THE CUT…”; at 2.65 a small tag “RED · EVERGREEN · IVORY”. No narration.
 **Composition:** Full-bleed warm cream field with red corner sliver. Cover photo initially cropped very close on the central bar, then reveals three bars across almost the entire short edge. Headline lives top 12%; image owns center 60%; small annotation bottom 12%. Bright directional softbox, no fake 3D.
-**Artistic idea:** The finished bar's curved red vein becomes an oversized red orbital line; frame begins at macro scale and rapidly pulls out to reveal a trio.
+**Artistic idea:** The photographed red vein itself is the signature; frame begins at macro scale and rapidly pulls out to reveal a trio without adding an orbital graphic.
 **Choreography:** 0.0 red vein crop already visible, headline snaps in at 0.1; 0.5 first 1.08x beat; 0.95 second image crop punches to edge swirl; 1.4 photo pulls back into three-bar composition; 2.0 tiny labels tick on; 3.2 glint line passes over the central face; 4.8 camera pushes into one ivory/red boundary, then carries it to edge. New visual event every 0.5s in first second, then at least once each second.
-**Transition contract:** One red curved vein stays on-screen and transforms into the red mica pool in Shot 02; paired with an ivory circular iris.
+**Transition contract:** The red vein in the product photograph carries into the red mica pool in Shot 02, paired with the existing ivory circular iris.
 **Assets/technique:** Existing cover photo `public/images/christmas-ribbon-swirl-cover.jpeg`; photo plane, masked crop, SVG annotation stroke. Fraunces + DM Sans + Space Mono.
 **Sound intent:** Silent playback; visual rhythm is carried by the cuts and annotation motion.
 
@@ -40,7 +40,7 @@
 **Exact content:** “THREE COLORS. ONE BASE.”; labels “CRANBERRY MICA”, “EVERGREEN MICA”, “NATURAL IVORY”; footer “Soap-safe colorants only”.
 **Composition:** Dark teal background, photo of prepared colors as vertically framed still from 0.4–4.8s, positioned center lower 56%; headline top. Three labels own distinct corners, appear sequentially, each with a line anchored to a colored cup.
 **Artistic idea:** Three pictured batter portions align into a vertical triptych, then the divider lines converge into a single cream base.
-**Choreography:** 0.0 red orbital line becomes red circle at upper left; 0.2 cream aperture opens to photo; 0.7 red annotation traces to left cup; 1.7 green label traces to right cup; 2.8 ivory label marks front cup; 3.8 photo gently reframes tighter; 4.6 footer writes on; 5.2 panel splits into three measured lanes toward next shot.
+**Choreography:** 0.0 red mica pool is revealed with the photo transition; 0.2 cream aperture opens to photo; 0.7 red annotation traces to left cup; 1.7 green label traces to right cup; 2.8 ivory label marks front cup; 3.8 photo gently reframes tighter; 4.6 footer writes on; 5.2 panel splits into three measured lanes toward next shot.
 **Transition contract:** The three vertical color lanes carry position and color into the next shot's formula ruler; image exits through a fast cream split with the numeric ruler already appearing.
 **Assets/technique:** Existing `christmas-ribbon-step-divide-color.jpeg`; SVG annotation lines; solid teal field.
 **Sound intent:** Silent playback; the color labels and split provide the rhythm.
@@ -89,20 +89,20 @@
 **Purpose:** Show the red and green portions poured into opposite sides of the ivory base.
 **Exact content:** “RED TO ONE SIDE”; “GREEN TO THE OTHER”; “Keep the colors distinct”; center stamp “NO SPLASHING”.
 **Composition:** Pouring photo dominates 70% of short edge, cropped to show both actual streams and the ivory center; title is at bottom in dark teal on cream tab, labels above each stream but in clear negative space.
-**Artistic idea:** Two annotated pouring paths converge into the actual still's pot rim; colors remain separated as three vertical zones.
-**Choreography:** 0.0 two bracket ends match pouring streams; 0.3 photo emerges through two-part split; 1.0 red label with precise leader; 1.8 green label; 2.8 central ivory line is emphasized; 3.6 “keep distinct” locks; 4.5 photo crop pushes slightly toward the bowl; 5.3 thin path emerges from spatula direction and takes over as next shot's sweep.
-**Transition contract:** Spatula path travels around a circular aperture; the aperture reveals the single sweep image, not a generic wipe.
+**Artistic idea:** Red and green labels stay anchored to the actual pours while the central ivory zone remains visible.
+**Choreography:** 0.0 photo crop picks up the two pouring streams; 0.3 photo emerges through two-part split; 1.0 red label with precise leader; 1.8 green label; 2.8 central ivory line is emphasized; 3.6 “keep distinct” locks; 4.5 photo crop pushes slightly toward the bowl; 5.3 the bowl crop carries directly into the single-sweep image.
+**Transition contract:** A tight crop on the pictured bowl carries into Shot 08; no free-floating path is added.
 **Assets/technique:** Existing `christmas-ribbon-step-return-colors.jpeg`; labels aligned to pour streams; compound split + perspective push.
 **Sound intent:** Silent playback; no generated SFX.
 
 ### Shot 08 / 42.00–48.00s / 6s — “ONE SWEEP. THAT’S IT.”
 **Purpose:** Deliver the signature technique and warning against overmixing.
 **Exact content:** “ONE BROAD SWEEP”; “Then stop.”; “Repeated stirring can muddy the colors.”; small handwritten-style “red / ivory / evergreen”.
-**Composition:** Close bowl photo as full-screen portrait crop, bowl swirl centered; copy occupies top-left 20% on dark teal ribbon, lower caption on cream patch. SVG line directly follows the swirled path in photo.
-**Artistic idea:** The drawn annotation does not invent a new design—it traces the actual visible path from the spatula through red, ivory, and green.
-**Choreography:** 0.0 circular aperture reveals bowl; 0.45 curve traces once along existing swirled contour; 1.3 label “ONE BROAD SWEEP” reveals with each word following curve; 2.3 “Then stop.” punches in; 3.0 a second ghost path starts then visibly breaks/crosses out to illustrate overmixing risk; 4.0 actual image tightens to most vivid ribbon detail; 5.1 traced line exits upward and transforms into a flowing pour silhouette.
-**Transition contract:** The traced curve sweeps up to reveal the loaf-mold pour photo below it; two simultaneous mechanics: arc wipe + crop push.
-**Assets/technique:** Existing `christmas-ribbon-step-slow-sweep.jpeg`; SVG trace is a visual annotation, not animated footage.
+**Composition:** Close bowl photo as full-screen portrait crop, bowl swirl centered; copy occupies top-left 20% on dark teal ribbon, lower caption on cream patch.
+**Artistic idea:** The photographed contour carries the signature movement; concise type identifies it without adding a drawn flourish.
+**Choreography:** 0.0 circular aperture reveals bowl; 0.45 the photographed sweep is unobstructed; 1.3 “ONE BROAD SWEEP” appears beside the visible swirl; 2.3 “Then stop.” punches in; 3.0 the overmixing warning lands as type; 4.0 actual image tightens to most vivid ribbon detail; 5.1 the product crop carries into the loaf-mold pour.
+**Transition contract:** The bowl photo crop carries into the loaf-mold pour photo below; image-mask reveal + crop push.
+**Assets/technique:** Existing `christmas-ribbon-step-slow-sweep.jpeg`; photo and typography only.
 **Sound intent:** Silent playback; the single sweep is the scene’s only rhythmic accent.
 
 ### Shot 09 / 48.00–54.00s / 6s — “CUT. THEN CURE.”
@@ -119,11 +119,11 @@
 **Purpose:** Pay off the finished product at multiple viewing distances and end on a clean brand/recipe identity.
 **Exact content:** “A DIFFERENT SWIRL IN EVERY CUT.”; “Christmas Ribbon Swirl Soap”; “Unscented · 500 g oils · 4–6 week cure”; site/brand: “SoapSpice”; no CTA button or invented claim.
 **Composition:** Start on cure rack wide view for 0.8s, then wipe to cover photo's dramatic close bar filling frame, then a three-bar crop creates distinct product views. Finish with warm cream safe field; official SoapSpice logo centered within middle 70%; label and details sit beneath. Logo never recolored.
-**Artistic idea:** Wide rack → single cut face → three different swirl faces becomes a visual sampling sequence, then reverses into the exact curve from the opening. Brand logo is the visual resolution, unlike any previous shot.
-**Choreography:** 0.0 rack bar carries in; 0.45 three quick crop changes at 0.25s intervals; 1.6 cover photo macro fills 76% short edge, light sweep crosses real soap; 2.7 title reveals in Fraunces; 3.6 recipe data types in Space Mono; 4.3 existing SoapSpice logo scales in from 0.88 and settles; 5.0 all copy remains readable, then red ribbon stroke curls around edge and returns to opening's initial crop on final 0.5s.
-**Transition contract:** Final red line and macro crop meet opening frame's red soap vein, giving a clean loop handoff. Logo and recipe title fade into the cream aperture while product continues to carry the cut.
+**Artistic idea:** Wide rack → single cut face → three different swirl faces becomes a visual sampling sequence, then returns to the opening's photographed soap detail. Brand logo is the visual resolution, unlike any previous shot.
+**Choreography:** 0.0 rack bar carries in; 0.45 three quick crop changes at 0.25s intervals; 1.6 cover photo macro fills 76% short edge, light sweep crosses real soap; 2.7 title reveals in Fraunces; 3.6 recipe data types in Space Mono; 4.3 existing SoapSpice logo scales in from 0.88 and settles; 5.0 all copy remains readable as the closing product crop returns to the opening's initial detail on the final 0.5s.
+**Transition contract:** The final macro crop meets the opening frame's photographed red soap vein for a clean loop handoff. Logo and recipe title fade into the cream aperture while product continues to carry the cut.
 **Assets/technique:** Existing `christmas-ribbon-step-cure-rack.jpeg`, existing cover photo; official brand logo imported as module from `@assets/soapspice-logo.webp`; no logo redraw.
-**Sound intent:** Silent playback; the red-line match provides a visual loop handoff.
+**Sound intent:** Silent playback; the product-crop match provides a visual loop handoff.
 
 ## Variety review
 This sequence alternates real product imagery, a high-contrast palette photo, editorial numeric composition, safety photo, trace macro, portion diagram, pouring action, macro technique, cut/cure split, and a distinct branded close. Adjacent shots change at least two of medium, scale, dominant mechanic, and composition. Every shot has post-entrance action; the last fifth of each uses a handoff motion. The actual product photograph is the first visual and returns in the ending, while the ingredient recipe and safety information remain precise.

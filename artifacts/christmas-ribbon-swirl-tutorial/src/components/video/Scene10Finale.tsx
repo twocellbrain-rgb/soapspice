@@ -29,13 +29,6 @@ export function Scene10Finale() {
         <img src={imagePath('soapspice-logo-transparent.png')} alt="SoapSpice" style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
       </motion.div>
       <motion.div style={{ position: 'absolute', bottom: '5%', left: '7%', right: '7%', textAlign: 'center', zIndex: 12, font: '600 2.3vmin var(--font-body)', color: '#143c3b' }} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 3.8 }}>Illustrative design · actual pattern varies.</motion.div>
-      <motion.div
-        aria-hidden="true"
-        style={{ position: 'absolute', zIndex: 13, right: '-18%', bottom: '4%', width: '58vmin', height: '25vmin', border: '.9vmin solid #a82537', borderTopColor: 'transparent', borderRightColor: 'transparent', borderRadius: '50%', transform: 'rotate(19deg)', pointerEvents: 'none' }}
-        initial={{ x: 110, rotate: 70, opacity: 0 }}
-        animate={{ x: 0, rotate: 19, opacity: 0.9 }}
-        transition={{ delay: 4.45, duration: 0.95 }}
-      />
       <motion.div style={{ position: 'absolute', inset: 0, zIndex: 20, pointerEvents: 'none', backgroundImage: `url(${imagePath('christmas-ribbon-swirl-cover.jpeg')})`, backgroundSize: 'cover', backgroundPosition: 'center', clipPath: 'circle(0% at 50% 45%)' }} animate={{ clipPath: ['circle(0% at 50% 45%)', 'circle(7% at 50% 45%)'] }} transition={{ duration: 0.45, delay: 5.52 }} />
     </SceneShell>
   );

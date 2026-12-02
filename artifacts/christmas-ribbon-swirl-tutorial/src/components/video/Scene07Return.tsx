@@ -25,9 +25,6 @@ export function Scene07Return() {
         <span className="body-copy" style={{ fontSize: '3.5vmin' }}>Keep colors distinct.</span>
         <span className="mono" style={{ color: '#ffc83d', fontSize: '2.2vmin', border: '.2vmin solid #ffc83d', borderRadius: '50%', width: '12vmin', height: '12vmin', display: 'grid', placeItems: 'center', textAlign: 'center', transform: 'rotate(9deg)' }}>NO<br />SPLASH</span>
       </motion.div>
-      <motion.svg viewBox="0 0 720 300" style={{ position: 'absolute', inset: '31% 0 auto', width: '100%', height: '40%', zIndex: 9, pointerEvents: 'none' }}>
-        <motion.path d="M70 240 C180 210 222 95 350 170 S540 240 650 75" fill="none" stroke="#ffc83d" strokeWidth="5" strokeDasharray="850" initial={{ strokeDashoffset: 850, opacity: 0 }} animate={{ strokeDashoffset: 0, opacity: 0.88 }} transition={{ delay: 2.8, duration: 1 }} />
-      </motion.svg>
     </SceneShell>
   );
 }
