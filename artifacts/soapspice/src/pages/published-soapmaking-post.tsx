@@ -1,8 +1,8 @@
-import { ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, Check, ExternalLink, ShieldCheck } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, Check, ExternalLink } from 'lucide-react';
 import { Link, useParams } from 'wouter';
 import AmazonDisclosure from '@/components/AmazonDisclosure';
 import { getAmazonLink } from '@/lib/amazon-links';
-import { publishedSoapmakingPosts } from '@/data/published-soapmaking-posts';
+import { publishedSoapmakingPosts, type PublishedSoapmakingPost } from '@/data/published-soapmaking-posts';
 
 const latestArticleSlugs = new Set(
   [...publishedSoapmakingPosts]
@@ -80,6 +80,116 @@ function ShoppingGroup({
   );
 }
 
+type ArticleAffiliateGroup = {
+  id: string;
+  title: string;
+  items: PublishedSoapmakingPost['ingredients'];
+};
+
+function getArticleAffiliateGroups(post: PublishedSoapmakingPost): ArticleAffiliateGroup[] {
+  if (post.sidebarProducts?.length) {
+    return [{ id: 'packaging', title: 'Packaging', items: post.sidebarProducts }];
+  }
+
+  const formulaIngredients = post.recipeDetails?.formula.map((item, index) => ({
+    id: /\b(?:sodium hydroxide|naoh|lye)\b/i.test(item.name)
+      ? 'sodium-hydroxide'
+      : `soapspice-post-${post.slug}-formula-${index}`,
+    name: item.name,
+    searchTerm: item.amazonSearchTerm ?? `${item.name} for soap making`,
+    note: item.amount,
+  })) ?? [];
+  const ingredients = post.ingredients.length ? post.ingredients : formulaIngredients;
+
+  return [
+    ingredients.length ? { id: 'ingredients', title: 'Ingredients', items: ingredients } : null,
+    post.equipment.length ? { id: 'equipment', title: 'Tools & safety', items: post.equipment } : null,
+  ].filter((group): group is ArticleAffiliateGroup => group !== null);
+}
+
+function ArticleBodySection({
+  post,
+  section,
+  index,
+  className,
+}: {
+  post: PublishedSoapmakingPost;
+  section: PublishedSoapmakingPost['body'][number];
+  index: number;
+  className?: string;
+}) {
+  return (
+    <section
+      id={`article-${post.slug}-section-${index + 1}`}
+      className={`scp-body-section${className ? ` ${className}` : ''}`}
+      aria-labelledby={`article-${post.slug}-section-${index + 1}-heading`}
+      data-testid={`article-section-${index + 1}`}
+    >
+      <p className="scp-body-number">{String(index + 1).padStart(2, '0')} <span>/</span></p>
+      <div>
+        <h2 id={`article-${post.slug}-section-${index + 1}-heading`}>{section.heading}</h2>
+        {section.paragraphs.map((paragraph, paragraphIndex) => <p key={`${post.slug}-paragraph-${index}-${paragraphIndex}`}>{paragraph}</p>)}
+        {section.table && (
+          <div className="scp-formula-table-wrap">
+            <table className="scp-formula-table scp-content-table">
+              <caption>{section.table.caption}</caption>
+              <thead>
+                <tr>{section.table.headers.map((header) => <th scope="col" key={header}>{header}</th>)}</tr>
+              </thead>
+              <tbody>
+                {section.table.rows.map((row, rowIndex) => (
+                  <tr key={`${post.slug}-table-row-${index}-${rowIndex}`}>
+                    {row.map((cell, cellIndex) => cellIndex === 0
+                      ? <th scope="row" key={`${rowIndex}-${cellIndex}`}>{cell}</th>
+                      : <td key={`${rowIndex}-${cellIndex}`}>{cell}</td>)}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+        {section.bullets && section.bullets.length > 0 && <ul>{section.bullets.map((bullet, bulletIndex) => <li key={`${post.slug}-bullet-${index}-${bulletIndex}`}>{bullet}</li>)}</ul>}
+        {section.images && section.images.length > 0 && (
+          <div className={`scp-step-images${section.images.length > 1 ? ' is-multi' : ''}`} role="group" aria-label={`Illustrations for ${section.heading}`}>
+            {section.images.map((image, imageIndex) => (
+              <figure className="scp-step-image" key={`${post.slug}-section-image-${index}-${imageIndex}`} data-testid="article-section-image">
+                <img src={image.src} alt={image.alt} width={image.width} height={image.height} loading="lazy" />
+                <figcaption>{image.caption}</figcaption>
+              </figure>
+            ))}
+          </div>
+        )}
+        {section.steps && section.steps.length > 0 && (
+          <ol className="scp-steps">
+            {section.steps.map((step, stepIndex) => {
+              const text = typeof step === 'string' ? step : step.text;
+              const images = typeof step === 'string' ? [] : step.images ?? [];
+              return (
+                <li key={`${post.slug}-step-${index}-${stepIndex}`}>
+                  <span>{String(stepIndex + 1).padStart(2, '0')}</span>
+                  <div className="scp-step-content">
+                    <p className="scp-step-copy">{text}</p>
+                    {images.length > 0 && (
+                      <div className={`scp-step-images${images.length > 1 ? ' is-multi' : ''}`}>
+                        {images.map((image, imageIndex) => (
+                          <figure className="scp-step-image" key={`${post.slug}-step-image-${stepIndex}-${imageIndex}`} data-testid="article-step-image">
+                            <img src={image.src} alt={image.alt} width={image.width} height={image.height} loading="lazy" />
+                            <figcaption>{image.caption}</figcaption>
+                          </figure>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
+        )}
+      </div>
+    </section>
+  );
+}
+
 export default function PublishedSoapmakingPostPage() {
   const params = useParams<{ slug: string }>();
   const post = publishedSoapmakingPosts.find((entry) => entry.slug === params.slug);
@@ -99,6 +209,15 @@ export default function PublishedSoapmakingPostPage() {
   }
 
   const shoppingLink = getAmazonLink(`soapspice-post-${post.slug}-shopping`, 'soap making supplies');
+  const affiliateGroups = getArticleAffiliateGroups(post);
+  const hasRecipeFormula = Boolean(post.recipeDetails);
+  const introSection = hasRecipeFormula ? undefined : post.body[0];
+  const remainingBody = hasRecipeFormula ? post.body : post.body.slice(introSection ? 1 : 0);
+  const sidebarTitle = post.sidebarProducts?.length
+    ? 'Package with care.'
+    : post.kind === 'recipe'
+      ? 'Shop this batch.'
+      : 'Helpful materials.';
 
   return (
     <div className="scp-page" data-testid={`page-published-post-${post.slug}`}>
@@ -124,10 +243,9 @@ export default function PublishedSoapmakingPostPage() {
             )}
           </header>
 
-          <div className={`scp-article-layout${post.sidebarProducts?.length ? ' has-sidebar-products' : ''}`}>
-            <div className="scp-article-body">
-              {post.recipeDetails && (
-                <section className="scp-recipe-formula" aria-labelledby="scp-recipe-formula-title" data-testid="recipe-formula">
+          <div className={`scp-article-layout has-sidebar-products${hasRecipeFormula ? ' has-recipe-formula' : ''}`}>
+            {post.recipeDetails && (
+              <section className="scp-recipe-formula" aria-labelledby="scp-recipe-formula-title" data-testid="recipe-formula">
                   <header className="scp-recipe-formula-header">
                     <p className="scp-section-label">The batch at a glance</p>
                     <h2 id="scp-recipe-formula-title">Cold-process soap formula</h2>
@@ -189,78 +307,65 @@ export default function PublishedSoapmakingPostPage() {
                   <Link href="/calculators/cold-process-soap" className="scp-recipe-calculator-link" data-testid="link-recipe-calculator">
                     Recalculate this batch in SoapSpice <ArrowRight size={16} aria-hidden="true" />
                   </Link>
-                </section>
-              )}
-              {post.body.map((section, index) => (
-                <section
-                  key={`${post.slug}-section-${index}`}
-                  id={`article-${post.slug}-section-${index + 1}`}
-                  className="scp-body-section"
-                  aria-labelledby={`article-${post.slug}-section-${index + 1}-heading`}
-                  data-testid={`article-section-${index + 1}`}
-                >
-                  <p className="scp-body-number">{String(index + 1).padStart(2, '0')} <span>/</span></p>
-                  <div>
-                    <h2 id={`article-${post.slug}-section-${index + 1}-heading`}>{section.heading}</h2>
-                    {section.paragraphs.map((paragraph, paragraphIndex) => <p key={`${post.slug}-paragraph-${index}-${paragraphIndex}`}>{paragraph}</p>)}
-                    {section.table && (
-                      <div className="scp-formula-table-wrap">
-                        <table className="scp-formula-table scp-content-table">
-                          <caption>{section.table.caption}</caption>
-                          <thead>
-                            <tr>{section.table.headers.map((header) => <th scope="col" key={header}>{header}</th>)}</tr>
-                          </thead>
-                          <tbody>
-                            {section.table.rows.map((row, rowIndex) => (
-                              <tr key={`${post.slug}-table-row-${index}-${rowIndex}`}>
-                                {row.map((cell, cellIndex) => cellIndex === 0
-                                  ? <th scope="row" key={`${rowIndex}-${cellIndex}`}>{cell}</th>
-                                  : <td key={`${rowIndex}-${cellIndex}`}>{cell}</td>)}
-                              </tr>
-                            ))}
-                          </tbody>
-                        </table>
-                      </div>
-                    )}
-                    {section.bullets && section.bullets.length > 0 && <ul>{section.bullets.map((bullet, bulletIndex) => <li key={`${post.slug}-bullet-${index}-${bulletIndex}`}>{bullet}</li>)}</ul>}
-                    {section.images && section.images.length > 0 && (
-                      <div className={`scp-step-images${section.images.length > 1 ? ' is-multi' : ''}`} role="group" aria-label={`Illustrations for ${section.heading}`}>
-                        {section.images.map((image, imageIndex) => (
-                          <figure className="scp-step-image" key={`${post.slug}-section-image-${index}-${imageIndex}`} data-testid="article-section-image">
-                            <img src={image.src} alt={image.alt} width={image.width} height={image.height} loading="lazy" />
-                            <figcaption>{image.caption}</figcaption>
-                          </figure>
-                        ))}
-                      </div>
-                    )}
-                    {section.steps && section.steps.length > 0 && (
-                      <ol className="scp-steps">
-                        {section.steps.map((step, stepIndex) => {
-                          const text = typeof step === 'string' ? step : step.text;
-                          const images = typeof step === 'string' ? [] : step.images ?? [];
-                          return (
-                            <li key={`${post.slug}-step-${index}-${stepIndex}`}>
-                              <span>{String(stepIndex + 1).padStart(2, '0')}</span>
-                              <div className="scp-step-content">
-                                <p className="scp-step-copy">{text}</p>
-                                {images.length > 0 && (
-                                  <div className={`scp-step-images${images.length > 1 ? ' is-multi' : ''}`}>
-                                    {images.map((image, imageIndex) => (
-                                      <figure className="scp-step-image" key={`${post.slug}-step-image-${stepIndex}-${imageIndex}`} data-testid="article-step-image">
-                                        <img src={image.src} alt={image.alt} width={image.width} height={image.height} loading="lazy" />
-                                        <figcaption>{image.caption}</figcaption>
-                                      </figure>
-                                    ))}
-                                  </div>
-                                )}
-                              </div>
-                            </li>
-                          );
-                        })}
-                      </ol>
-                    )}
-                  </div>
-                </section>
+              </section>
+            )}
+            {introSection && <ArticleBodySection post={post} section={introSection} index={0} className="scp-article-intro" />}
+            <aside
+              className="scp-article-aside scp-article-aside-shopping print-hide"
+              aria-labelledby={`scp-sidebar-shopping-title-${post.slug}`}
+              data-testid="article-sidebar-products"
+            >
+              <section className="scp-sidebar-shopping">
+                <p className="scp-section-label">Helpful materials</p>
+                <h2 id={`scp-sidebar-shopping-title-${post.slug}`}>{sidebarTitle}</h2>
+                <p className="scp-sidebar-intro">
+                  {post.sidebarProducts?.length
+                    ? 'For dry, fully cured bars. Check each product’s size and material before buying.'
+                    : 'Check product details and supplier information before choosing materials for your batch.'}
+                </p>
+                <p className="scp-sidebar-disclosure">
+                  <strong>As an Amazon Associate I earn from qualifying purchases.</strong> We may earn a commission through links marked “Affiliate link.” SoapSpice is independent and is not endorsed by Amazon.
+                </p>
+                {affiliateGroups.map((group) => (
+                  <section className="scp-sidebar-group" key={group.id} aria-labelledby={`scp-sidebar-group-title-${post.slug}-${group.id}`}>
+                    <h3 id={`scp-sidebar-group-title-${post.slug}-${group.id}`}>{group.title}</h3>
+                    <ul className="scp-sidebar-products">
+                      {group.items.map((item) => {
+                        const link = getAmazonLink(item.id, item.searchTerm);
+                        return (
+                          <li className="scp-sidebar-product" key={`${group.id}-${item.id}`}>
+                            <h4>{item.name}</h4>
+                            {item.note && <p>{item.note}</p>}
+                            <span className="scp-sidebar-amazon-wrap">
+                              <a
+                                className="amazon-price-button scp-sidebar-amazon"
+                                href={link.href}
+                                target="_blank"
+                                rel={link.isAffiliate ? 'sponsored nofollow noopener' : 'nofollow noopener'}
+                                referrerPolicy="strict-origin-when-cross-origin"
+                                aria-label={`Find ${item.name} on Amazon${link.isAffiliate ? ', affiliate link' : ''} (opens in a new tab)`}
+                                data-testid={`link-amazon-sidebar-${post.slug}-${group.id === 'packaging' ? '' : `${group.id}-`}${item.id}`}
+                              >
+                                Find on Amazon
+                              </a>
+                              {link.isAffiliate && <small className="scp-sidebar-affiliate">Affiliate link</small>}
+                            </span>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </section>
+                ))}
+              </section>
+            </aside>
+            <div className="scp-article-body">
+              {remainingBody.map((section, index) => (
+                <ArticleBodySection
+                  key={`${post.slug}-section-${index + (introSection ? 1 : 0)}`}
+                  post={post}
+                  section={section}
+                  index={index + (introSection ? 1 : 0)}
+                />
               ))}
               {post.citations && post.citations.length > 0 && !latestArticleSlugs.has(post.slug) && (
                 <aside className="scp-citations" aria-labelledby="scp-citations-title" data-testid="post-citations">
@@ -274,57 +379,6 @@ export default function PublishedSoapmakingPostPage() {
                 </aside>
               )}
             </div>
-            <aside
-              className={`scp-article-aside${post.sidebarProducts?.length ? ' scp-article-aside-shopping' : ''}`}
-              data-testid={post.sidebarProducts?.length ? 'article-sidebar-products' : undefined}
-            >
-              {post.sidebarProducts?.length ? (
-                <section className="scp-sidebar-shopping" aria-labelledby={`scp-sidebar-shopping-title-${post.slug}`}>
-                  <p className="scp-section-label">Helpful materials</p>
-                  <h2 id={`scp-sidebar-shopping-title-${post.slug}`}>Package with care.</h2>
-                  <p className="scp-sidebar-intro">For dry, fully cured bars. Check each product’s size and material before buying.</p>
-                  <p className="scp-sidebar-disclosure">
-                    <strong>As an Amazon Associate I earn from qualifying purchases.</strong> We may earn a commission through links marked “Affiliate link.” SoapSpice is independent and is not endorsed by Amazon.
-                  </p>
-                  <ul className="scp-sidebar-products">
-                    {post.sidebarProducts.map((item) => {
-                      const link = getAmazonLink(item.id, item.searchTerm);
-                      return (
-                        <li className="scp-sidebar-product" key={item.id}>
-                          <h3>{item.name}</h3>
-                          {item.note && <p>{item.note}</p>}
-                          <span className="scp-sidebar-amazon-wrap">
-                            <a
-                              className="amazon-price-button scp-sidebar-amazon"
-                              href={link.href}
-                              target="_blank"
-                              rel={link.isAffiliate ? 'sponsored nofollow noopener' : 'nofollow noopener'}
-                              referrerPolicy="strict-origin-when-cross-origin"
-                              aria-label={`Find ${item.name} on Amazon${link.isAffiliate ? ', affiliate link' : ''} (opens in a new tab)`}
-                              data-testid={`link-amazon-sidebar-${post.slug}-${item.id}`}
-                            >
-                              Find on Amazon
-                            </a>
-                            {link.isAffiliate && <small className="scp-sidebar-affiliate">Affiliate link</small>}
-                          </span>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                </section>
-              ) : (
-                <>
-                  <div className="scp-aside-card">
-                    <span className="scp-aside-icon"><ShieldCheck size={20} aria-hidden="true" /></span>
-                    <p className="scp-section-label">A careful reminder</p>
-                    <h2>Make with context.</h2>
-                    <p>Soapmaking guidance is educational. Check material specifications, verify quantities, and follow appropriate cold-process safety practices for your own setup.</p>
-                  </div>
-                  <div className="scp-aside-rule"><span /><span /><span /></div>
-                  <p className="scp-aside-small">Good notes help. They don’t replace checking your own materials and process.</p>
-                </>
-              )}
-            </aside>
           </div>
         </article>
 

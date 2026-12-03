@@ -303,6 +303,14 @@
 .scp-article-figure img { display:block; width:100%; height:auto; max-height:none; object-fit:contain; }
 .scp-article-figure figcaption { padding:10px 13px; background:#f7f6ec; color:#64766f; font-size:11px; line-height:1.6; }
 .scp-article-layout { display:grid; max-width:1000px; margin:58px auto 0; grid-template-columns:minmax(0,1fr) 220px; align-items:start; gap:65px; }
+.scp-article-layout.has-recipe-formula { row-gap:0; }
+.scp-article-layout.has-recipe-formula .scp-recipe-formula { grid-column:1; grid-row:1; }
+.scp-article-layout.has-recipe-formula .scp-article-aside { grid-column:2; grid-row:2; }
+.scp-article-layout.has-recipe-formula .scp-article-body { grid-column:1; grid-row:2; }
+.scp-article-layout:not(.has-recipe-formula) { row-gap:0; }
+.scp-article-layout:not(.has-recipe-formula) .scp-article-intro { grid-column:1; grid-row:1; margin-bottom:0; }
+.scp-article-layout:not(.has-recipe-formula) .scp-article-aside { grid-column:2; grid-row:2; }
+.scp-article-layout:not(.has-recipe-formula) .scp-article-body { grid-column:1; grid-row:2; }
 .scp-article-body { min-width:0; }
 .scp-recipe-formula { margin:0 0 40px; padding:23px; border:1px solid #dce4d6; background:#f8f8ef; }
 .scp-recipe-formula-header h2 { margin:7px 0 0; font-family:'Fraunces',Georgia,serif; font-size:29px; letter-spacing:-.04em; line-height:1.05; }
@@ -364,7 +372,9 @@
 .scp-sidebar-disclosure strong { color:#345d52; }
 .scp-sidebar-products { display:grid; margin:8px 0 0; padding:0; list-style:none; }
 .scp-sidebar-product { min-width:0; padding:12px 0; border-top:1px solid #d9e1d4; }
-.scp-sidebar-product h3 { margin:0; color:#234943; font-size:13px; font-weight:800; line-height:1.35; }
+.scp-sidebar-group + .scp-sidebar-group { margin-top:9px; padding-top:10px; border-top:1px solid #d9e1d4; }
+.scp-sidebar-group > h3 { margin:0; color:#567168; font-family:'Space Mono',monospace; font-size:9px; letter-spacing:.08em; text-transform:uppercase; }
+.scp-sidebar-product h4 { margin:0; color:#234943; font-size:12px; font-weight:800; line-height:1.35; }
 .scp-sidebar-product > p { margin:4px 0 0; color:#6b7b72; font-size:11px; line-height:1.5; }
 .scp-sidebar-amazon-wrap { display:flex; width:100%; margin-top:9px; flex-direction:column; align-items:center; gap:3px; }
 .scp-page a.amazon-price-button.scp-sidebar-amazon { width:100%; min-height:36px; padding:8px 10px; font-size:11px; }
@@ -449,13 +459,15 @@
  .scp-article-header h1 { font-size:clamp(43px,11vw,65px); }
  .scp-article-deck { font-size:16px; }
  .scp-article-figure { margin-top:25px; }
- .scp-article-layout { margin-top:39px; grid-template-columns:1fr; gap:30px; }
+  .scp-article-layout { margin-top:39px; grid-template-columns:1fr; gap:30px; }
+  .scp-article-layout > * { grid-column:1 !important; grid-row:auto !important; }
+  .scp-article-layout.has-recipe-formula { row-gap:24px; }
+  .scp-article-layout.has-recipe-formula .scp-recipe-formula { margin-bottom:0; }
   .scp-step-images.is-multi { width:min(100%,520px); grid-template-columns:minmax(0,1fr); }
- .scp-article-aside { position:static; display:grid; grid-template-columns:1fr 1fr; gap:13px; align-items:center; }
-  .scp-article-layout.has-sidebar-products .scp-article-aside-shopping { display:block; position:static; order:-1; width:100%; max-height:none; margin-bottom:0; overflow:visible; }
-  .scp-article-layout.has-sidebar-products .scp-sidebar-products { grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; }
-  .scp-article-layout.has-sidebar-products .scp-sidebar-product { padding:11px; border:1px solid #d9e1d4; background:#fffdf7; }
-  .scp-article-layout.has-sidebar-products .scp-sidebar-product:last-child { grid-column:1 / -1; }
+  .scp-article-aside-shopping { position:static; max-height:none; overflow:visible; }
+  .scp-sidebar-products { grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; }
+  .scp-sidebar-product { padding:11px; border:1px solid #d9e1d4; background:#fffdf7; }
+  .scp-sidebar-product:last-child { grid-column:1 / -1; }
  .scp-aside-rule { grid-column:2; grid-row:1; margin:0; }
  .scp-aside-small { grid-column:2; grid-row:1; align-self:end; margin-top:23px; }
  .scp-citations { margin-left:0; }

@@ -1849,5 +1849,53 @@ test('eight creative uses article includes every PDF image and a sticky Amazon p
   const css = await readFile(new URL('../src/bright-crafted.css', import.meta.url), 'utf8');
   assert.match(css, /\.scp-article-aside\s*\{\s*position:sticky/);
   assert.match(css, /\.scp-article-aside-shopping\s*\{[^}]*max-height:calc\(100vh - 128px\)[^}]*overflow-y:auto/s);
-  assert.match(css, /\.scp-article-layout\.has-sidebar-products \.scp-article-aside-shopping\s*\{[^}]*order:-1/s);
+  assert.match(css, /\.scp-article-layout\.has-recipe-formula \.scp-article-aside\s*\{[^}]*grid-column:2; grid-row:2/s);
+  assert.match(css, /\.scp-article-layout\.has-recipe-formula \.scp-recipe-formula\s*\{[^}]*grid-column:1; grid-row:1/s);
+  assert.match(css, /\.scp-article-layout:not\(\.has-recipe-formula\) \.scp-article-intro\s*\{[^}]*grid-column:1; grid-row:1/s);
+  assert.match(css, /@media\(max-width:700px\)[\s\S]*?\.scp-article-layout > \* \{ grid-column:1 !important; grid-row:auto !important; \}/);
+});
+
+test('every article has a relevant Amazon sidebar after its ingredients or opening section', async () => {
+  const css = await readFile(new URL('../src/bright-crafted.css', import.meta.url), 'utf8');
+  for (const post of publishedSoapmakingPosts) {
+    const article = await htmlFor(`/recipes/${post.slug}`);
+    const sidebar = article.indexOf('data-testid="article-sidebar-products"');
+    assert.notEqual(sidebar, -1, `Missing article affiliate sidebar: ${post.slug}`);
+    assert.equal((article.match(/data-testid="article-sidebar-products"/g) ?? []).length, 1);
+    assert.ok(article.includes('As an Amazon Associate I earn from qualifying purchases.'));
+    assert.ok(article.includes('Affiliate link'));
+
+    if (post.recipeDetails) {
+      assert.ok(sidebar > article.indexOf('data-testid="recipe-formula"'), `Sidebar should follow ingredients for ${post.slug}`);
+    } else if (post.body.length) {
+      assert.ok(sidebar > article.indexOf(`id="article-${post.slug}-section-1"`), `Sidebar should follow the article opening for ${post.slug}`);
+    }
+
+    const ingredientItems = post.ingredients.length
+      ? post.ingredients
+      : (post.recipeDetails?.formula ?? []).map((item, index) => ({
+        id: /\b(?:sodium hydroxide|naoh|lye)\b/i.test(item.name)
+          ? 'sodium-hydroxide'
+          : `soapspice-post-${post.slug}-formula-${index}`,
+        name: item.name,
+        searchTerm: item.amazonSearchTerm ?? `${item.name} for soap making`,
+      }));
+    const groups = post.sidebarProducts?.length
+      ? [{ id: 'packaging', items: post.sidebarProducts }]
+      : [
+        ...(ingredientItems.length ? [{ id: 'ingredients', items: ingredientItems }] : []),
+        ...(post.equipment.length ? [{ id: 'equipment', items: post.equipment }] : []),
+      ];
+    assert.ok(groups.length, `Every article should have relevant sidebar links: ${post.slug}`);
+    for (const group of groups) {
+      for (const item of group.items) {
+        const linkTestId = `data-testid="link-amazon-sidebar-${post.slug}-${group.id === 'packaging' ? '' : `${group.id}-`}${item.id}"`;
+        assert.ok(article.includes(linkTestId), `Missing sidebar link for ${post.slug}: ${item.id}`);
+      }
+    }
+  }
+
+  assert.match(css, /\.scp-article-layout\.has-recipe-formula \.scp-article-aside\s*\{[^}]*grid-row:2/s);
+  assert.match(css, /\.scp-article-layout\.has-recipe-formula \.scp-article-body\s*\{[^}]*grid-column:1; grid-row:2/s);
+  assert.match(css, /\.scp-article-layout:not\(\.has-recipe-formula\) \.scp-article-aside\s*\{[^}]*grid-column:2; grid-row:2/s);
 });
