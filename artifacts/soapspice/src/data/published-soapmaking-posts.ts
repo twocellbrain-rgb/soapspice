@@ -57,6 +57,7 @@ export type PublishedSoapmakingPost = {
   }>;
   ingredients: PublishedSoapmakingItem[];
   equipment: PublishedSoapmakingItem[];
+  sidebarProducts?: PublishedSoapmakingItem[];
   citationContext?: string;
   citations?: Array<{
     title: string;
@@ -3972,6 +3973,222 @@ export const publishedSoapmakingPosts: PublishedSoapmakingPost[] = [
       { id: 'protective-clothing', name: 'Long sleeves and closed shoes', searchTerm: 'protective clothing chemical resistant soap making' },
       { id: 'soap-cutter', name: 'Soap cutter or straight blade', searchTerm: 'soap wire cutter loaf soap making' },
       { id: 'curing-rack', name: 'Nonreactive curing rack', searchTerm: 'nonreactive wire curing rack handmade soap' },
+    ],
+  },
+  {
+    slug: 'creative-uses-for-handmade-soap-beyond-bathing',
+    title: '8 Creative Uses for Handmade Soap Beyond Bathing',
+    seoTitle: '8 Creative Uses for Handmade Soap | SoapSpice',
+    seoDescription: 'Discover eight ways to display and gift cured handmade soap—from seasonal décor and drawer sachets to party favors—with practical setup and care tips.',
+    kind: 'article',
+    excerpt: 'Give fully cured handmade soap a place in home décor, drawer displays, gifts, and party favors with eight simple ideas and practical care tips.',
+    publishedAt: '2026-12-03',
+    author: 'SoapSpice',
+    image: {
+      src: '/images/creative-uses-seasonal-soap-display.jpeg',
+      alt: 'Orange, coral, and cream handmade soap bars arranged as a decorative display',
+      width: 1536,
+      height: 1024,
+      caption: 'Eight ideas for styling finished handmade soap, from small displays to thoughtful gifts.',
+    },
+    body: [
+      {
+        heading: 'Create a small seasonal art display',
+        paragraphs: [
+          'Treat a favorite bar like a miniature piece of handmade art. Mango Coral marbling makes a bright focal point, while lavender swirls and sunset layers add contrast. A hallway console, bedroom shelf, or craft-room cabinet can become a small gallery of your making skills.',
+          'A restrained setting makes the design easier to see: pale stone for Mango Coral, soft linen for lavender swirls, or warm ivory for sunset layers. Rotate the display with the season and return the bars to dry storage when they are no longer on show.',
+          'Best pairing: unscented oatmeal or Castile for a visual display, or a fragranced lavender swirl bar if everyone using the room enjoys the scent. Do not expect one bar to scent an entire room.',
+        ],
+        images: [{
+          src: '/images/creative-uses-seasonal-soap-display.jpeg',
+          alt: 'Seasonal soap bars arranged on a tray with ribbon and greenery',
+          width: 1536,
+          height: 1024,
+          caption: 'A dry tray keeps the display separate from furniture and porous surfaces.',
+        }],
+        steps: [
+          'Start with a dry ceramic dish, glazed tray, or another nonreactive display surface. Keep raw soap off polished wood, porous stone, and painted furniture.',
+          'Stand one or two stable bars with their decorated cut faces forward. Add a smaller object behind them for height instead of balancing soap in an unstable tower.',
+          'Add ribbon, a small decorative object, or greenery around the tray. Keep decorations separate from the bars and avoid direct sun, heaters, and lit candles.',
+        ],
+      },
+      {
+        heading: 'Make a gentle drawer-fragrance sachet',
+        paragraphs: [
+          'A still-fragrant soap can offer a subtle scent in a small enclosed space. A fragranced lavender swirl bar may suit a dry accessories drawer if its scent is welcome. The effect depends on the actual fragrance and how much remains after cure; an unscented bar will not perfume a drawer.',
+          'Use this as a gentle fragrance accent in an already clean, dry drawer. It does not replace drying damp belongings or correcting the source of a musty smell. Keep fabric items separate if any color or fragrance transfer would matter.',
+          'Best pairing: a still-fragrant lavender bar in a dry accessories drawer. Choose another idea for fragrance-sensitive households.',
+        ],
+        images: [{
+          src: '/images/creative-uses-soap-drawer-sachet.jpeg',
+          alt: 'A lavender-and-ivory soap bar protected in a small breathable pouch',
+          width: 1536,
+          height: 1024,
+          caption: 'A removable pouch makes it easy to move the bar away from delicate fabrics.',
+        }],
+        steps: [
+          'Choose a fully cured bar that is completely dry and place it in a clean, breathable pouch. A pouch makes the bar easy to remove but is not a guaranteed barrier against fragrance or color transfer.',
+          'Put the pouch in a separate ceramic dish or lined compartment, away from direct contact with clothes, paper, and delicate fabrics. Leave room around it instead of pressing it into folded linens.',
+          'Check the drawer periodically. Remove the soap if the space feels damp, the scent is unwanted, or the bar develops a sticky surface. Replace or remove it when its fragrance fades.',
+        ],
+      },
+      {
+        heading: 'Add a handmade accent to place cards',
+        paragraphs: [
+          'A small soap presentation can make a spring gathering or special dinner feel personal. It gives each place setting a piece of your craft without turning the dinner plate into a product display. Keep the place card in its own holder so the soap stays intact.',
+          'Choose an unscented bar when it will sit near a meal. Keep soap and its packaging away from food, serving boards, and edible garnishes. If guests take a bar home, include its ingredients and scent information.',
+          'Best pairing: an unscented oatmeal or plain Castile bar, with the card holder beside the soap rather than supported by it.',
+        ],
+        images: [{
+          src: '/images/creative-uses-soap-place-card.jpeg',
+          alt: 'Handmade soap displayed beside a place card at a decorated table setting',
+          width: 1536,
+          height: 1024,
+          caption: 'Keep soap on a separate dish outside the plate and cutlery area.',
+        }],
+        steps: [
+          'Wrap a cured bar with a paper belly band that identifies it as soap. Leave enough of the decorated face visible for guests to appreciate the swirls or insert.',
+          'Set it on a small separate dish outside the plate and cutlery area. Place a freestanding name-card holder beside it; do not cut a slot in the soap or push a metal spike into it.',
+          'Match the band or ribbon to your napkins. An ivory band and pale linen ribbon complement oatmeal bars; a small seasonal flower beside the dish can echo the table colors.',
+        ],
+      },
+      {
+        heading: 'Turn a wrapped bar into a gift topper',
+        paragraphs: [
+          'A little soap can do the decorative work of a large bow or disposable embellishment. It adds color and a second handmade surprise to a present, especially when its design echoes the wrapping paper.',
+          'Mango Coral marbling looks bright against cream paper and coral ribbon. Lavender swirls suit pale kraft paper with a soft purple accent. Attach the packaging rather than gluing raw soap to the parcel, so the bar remains easy to remove and enjoy.',
+          'Best pairing: a smaller guest-size bar that the parcel can support comfortably. The topper is a presentation idea, not a reason to use soap before it has finished curing.',
+        ],
+        images: [{
+          src: '/images/creative-uses-soap-gift-topper.jpeg',
+          alt: 'A colorful handmade soap bar wrapped as a gift topper with ribbon and a tag',
+          width: 1536,
+          height: 1024,
+          caption: 'A visible soap face and a clear label make the gift easy to identify.',
+        }],
+        steps: [
+          'Choose a small, dry bar and protect it in suitable paper packaging or a fitted pouch with an inner paper band. Keep fragrance and color away from the gift wrap; a sheer pouch alone may not prevent transfer.',
+          'Tie the packaging securely into the parcel ribbon. Support the package underneath the bar rather than pulling a thin ribbon tightly across the soap edges.',
+          'Add a clear SOAP tag and ingredient information. Keep the marbling or layers visible through a window or open sleeve, then check that the parcel stays stable when carried.',
+        ],
+      },
+      {
+        heading: 'Give an adult Advent calendar a craft surprise',
+        paragraphs: [
+          'An Advent calendar does not have to be filled with sweets. A decorative soap can become one memorable reveal in a calendar made for an adult who enjoys handmade objects, fragrance, or soapmaking.',
+          'A single soap surprise among craft notes, ribbon, and other thoughtful items can feel more considered than repeating the same gift every day. Keep it clearly separate from food and identify it as soap, particularly in a shared family calendar.',
+          'Best pairing: one small colorful bar matched to the recipient’s scent preferences, or an unscented version for someone who prefers a visual craft gift.',
+        ],
+        images: [{
+          src: '/images/creative-uses-soap-advent-calendar.jpeg',
+          alt: 'A small wrapped handmade soap placed in an adult Advent calendar compartment',
+          width: 1536,
+          height: 1024,
+          caption: 'Check the compartment size before choosing a bar.',
+        }],
+        steps: [
+          'Measure a compartment before selecting a bar. Choose a small, properly made guest-size soap that fits without forcing the drawer closed. If a full-size bar is too large, place a note inside and keep the wrapped soap beside the calendar.',
+          'Wrap it in a labeled sleeve or box. Include the scent and ingredients, especially if the recipient has preferences. Use only completely cured, dry bars.',
+          'Pair that day’s reveal with a small card explaining the design, such as three flowing sunset layers or mango-yellow and coral ribbons through creamy soap.',
+        ],
+      },
+      {
+        heading: 'Display a mini bar as a hanging ornament',
+        paragraphs: [
+          'A miniature soap can become a temporary hanging decoration when it is held in supportive packaging. This works best with a small guest-size bar on a sturdy display branch or peg, rather than a heavy full-size loaf slice.',
+          'A clear or open-weave pouch lets the lavender and ivory swirls show through, while a cream ribbon loop keeps the miniature bar in focus. This is a short seasonal display, not a way to cure soap inside a pouch or guarantee that its fragrance will perfume a tree.',
+          'Best pairing: a lightweight miniature lavender swirl bar in a supportive pouch. Display large bars on a tray instead.',
+        ],
+        images: [{
+          src: '/images/creative-uses-soap-hanging-ornament.jpeg',
+          alt: 'A miniature handmade soap bar held in a pouch with a hanging ribbon',
+          width: 1536,
+          height: 1024,
+          caption: 'Attach the loop to the pouch or packaging, not through the soap.',
+        }],
+        steps: [
+          'Select a dry, fully cured miniature bar. Put it in a close-fitting pouch with a sound stitched base or small supportive hanging package, then add a clear SOAP tag.',
+          'Tie the loop to the pouch or packaging, not through a hole drilled in the bar. Check that the branch or hook is strong enough before letting go.',
+          'Hang it well clear of hot bulbs, heaters, and moisture. Keep it out of reach of young children and pets; take it down if the package loosens or the bar becomes damp.',
+        ],
+      },
+      {
+        heading: 'Make a small bathroom fragrance hamper',
+        paragraphs: [
+          'A small open basket of scented handmade soaps can bring color and a gentle fragrance accent to a bathroom. A shallow basket about 15–20 cm wide is enough for a few bars without crowding a shelf.',
+          'The fragrance effect depends on the exact soap, its age, room size, and airflow. It may be noticeable close to the basket, but it is not a guaranteed room freshener or odor-removal treatment. Keep normal bathroom ventilation and cleaning in place.',
+        ],
+        images: [{
+          src: '/images/creative-uses-soap-bathroom-hamper.jpeg',
+          alt: 'Several handmade soap bars arranged loosely in a small bathroom display basket',
+          width: 1536,
+          height: 1024,
+          caption: 'A small removable dish protects the basket and shelf from moisture.',
+        }],
+        steps: [
+          'Choose properly made, fully cured, completely dry scented bars. Unscented bars can contribute to the display but will not add perfume. Group compatible scents rather than combining several competing fragrances.',
+          'Set a removable ceramic insert or dish inside the basket, then arrange three or four bars loosely with their decorated faces visible. Keep a little space between them and place the basket on its own tray.',
+          'Position it on a dry, ventilated shelf away from the basin, shower spray, direct sun, and heat. Keep spare towels elsewhere. Inspect it regularly and remove any bar that becomes damp or sticky.',
+        ],
+      },
+      {
+        heading: 'Make a thoughtful party favor or thank-you keepsake',
+        paragraphs: [
+          'A handmade soap is a small way to acknowledge a holiday host, craft-workshop guest, or friend who helped with a project. The favor carries a personal message and a piece of your making story.',
+          'For a craft gathering, display Mango Coral, lavender swirls, sunset layers, and unscented oatmeal so adults can choose a favorite. Add a brief note about who poured, cut, or designed the soap. Complete your normal finished-soap assessment before giving bars away.',
+          'Best pairing: a consistent guest-size bar with clear labeling and a message written for the recipient.',
+        ],
+        images: [{
+          src: '/images/creative-uses-soap-party-favor.jpeg',
+          alt: 'A collection of colorful handmade soap bars packaged as small party favors',
+          width: 1536,
+          height: 1024,
+          caption: 'A consistent guest-size bar and clear labeling make a thoughtful keepsake.',
+        }],
+        steps: [
+          'Select consistent, properly made, fully cured bars. Inspect their appearance and packaging before gifting. Use a scent the recipient welcomes, or offer an unscented option.',
+          'Package each bar in a fitted sleeve or soap box. Let the decorated face show through a window and include an accurate ingredient list, scent information, and a batch identifier.',
+          'Add a short thank-you card and tie ribbon around the packaging, not tightly into the soap. Keep finished favors dry, cool, and separate from edible gifts until the event.',
+        ],
+      },
+      {
+        heading: 'Keep the beauty: care, scent, and presentation',
+        paragraphs: [
+          'Cold-process soap needs its normal curing period before any of these uses. Once a bar is properly cured and dry, protect it from damp conditions, strong heat, and direct sun. Bring displayed bars back to suitable dry storage when the display ends. Follow the care guidance for the actual soap; melt-and-pour bars may need different wrapping.',
+          'Will every soap scent a drawer? No. The bar must contain fragrance that is still noticeable, and the effect is local and variable. Can soap sit directly on fabric or furniture? Use a separate dish, protective paper, or suitable packaging; colorants, fragrance, and residual oils can transfer. Can a newly made loaf be packaged immediately? Complete its normal cure and evaluation first. These ideas do not shorten curing or establish that a batch is safe.',
+        ],
+        table: {
+          caption: 'Choose a SoapSpice design for the occasion',
+          headers: ['Design', 'Good visual roles'],
+          rows: [
+            ['Mango Coral / Sunset', 'Colorful displays, gift toppers, calendar surprises, and party favors.'],
+            ['Lavender Drop Swirl', 'Displays and hanging miniatures; scent accents only when the bar is still fragrant.'],
+            ['Oatmeal / Olive Castile', 'Neutral styling and table accents; unscented versions provide visual appeal without perfume.'],
+          ],
+        },
+      },
+    ],
+    ingredients: [],
+    equipment: [],
+    sidebarProducts: [
+      {
+        id: 'soap-package-boxes',
+        name: 'Soap Package Boxes',
+        searchTerm: 'soap package boxes handmade soap',
+        note: 'Check dimensions and labeling space for your cured bars.',
+      },
+      {
+        id: 'soap-package-mesh-exfoliating-bags',
+        name: 'Soap Package Mesh Exfoliating Bags',
+        searchTerm: 'mesh exfoliating bags for handmade soap',
+        note: 'Check material, size, and whether the open weave suits your display.',
+      },
+      {
+        id: 'soap-package-drawstring-bags',
+        name: 'Soap Package Drawstring Bags',
+        searchTerm: 'drawstring bags for handmade soap packaging',
+        note: 'Choose a size and closure that support the intended bar.',
+      },
     ],
   },
 ];

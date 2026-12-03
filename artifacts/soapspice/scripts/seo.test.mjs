@@ -1791,3 +1791,62 @@ test('recipe illustrations preserve their full image ratio and center single-ima
   const article = await htmlFor('/recipes/icicle-cascade-dark-blue-soap-recipe');
   assert.ok(article.includes('class="scp-step-images" role="group"'), 'a single technique image should use the centered one-column layout');
 });
+
+test('eight creative uses article includes every PDF image and a sticky Amazon product rail', async () => {
+  const post = publishedSoapmakingPosts.find(entry => entry.slug === 'creative-uses-for-handmade-soap-beyond-bathing');
+  assert.ok(post, 'the eight creative uses article should be published');
+  const route = `/recipes/${post.slug}`;
+  assert.ok(indexablePaths.includes(route));
+  assert.ok(staticPaths.includes(route));
+  assert.ok((await readFile(new URL('sitemap.xml', output), 'utf8')).includes(pageSeo(route).canonical));
+
+  const article = await htmlFor(route);
+  const seo = pageSeo(route);
+  assert.equal(seo.title, '8 Creative Uses for Handmade Soap | SoapSpice');
+  assert.ok(seo.description.length >= 140 && seo.description.length <= 160);
+  assert.equal(seo.canonical, `https://soapspice.com${route}/`);
+  assert.ok(article.includes('8 Creative Uses for Handmade Soap Beyond Bathing'));
+  for (const heading of [
+    'Create a small seasonal art display',
+    'Make a gentle drawer-fragrance sachet',
+    'Add a handmade accent to place cards',
+    'Turn a wrapped bar into a gift topper',
+    'Give an adult Advent calendar a craft surprise',
+    'Display a mini bar as a hanging ornament',
+    'Make a small bathroom fragrance hamper',
+    'Make a thoughtful party favor or thank-you keepsake',
+    'Keep the beauty: care, scent, and presentation',
+  ]) assert.ok(article.includes(heading), `Missing article section: ${heading}`);
+
+  assert.ok(article.includes('class="scp-article-layout has-sidebar-products"'));
+  assert.ok(article.includes('data-testid="article-sidebar-products"'));
+  assert.ok(article.includes('As an Amazon Associate I earn from qualifying purchases.'));
+  assert.ok(article.includes('Affiliate link'));
+  assert.ok(!article.includes('data-testid="link-amazon-article-shopping"'), 'the custom product rail should not add a generic shopping link');
+  for (const [id, url] of [
+    ['soap-package-boxes', 'https://link.amazon/B06o3pivg'],
+    ['soap-package-mesh-exfoliating-bags', 'https://link.amazon/B0bxvNjDg'],
+    ['soap-package-drawstring-bags', 'https://link.amazon/B02D9io4E'],
+  ]) {
+    assert.ok(article.includes(`data-testid="link-amazon-sidebar-${post.slug}-${id}"`), `Missing sidebar button for ${id}`);
+    assert.ok(article.includes(`href="${url}"`), `Missing direct owner link ${url}`);
+  }
+
+  const images = [
+    post.image,
+    ...post.body.flatMap(section => [
+      ...(section.images ?? []),
+      ...(section.steps ?? []).flatMap(step => typeof step === 'string' ? [] : step.images ?? []),
+    ]),
+  ];
+  assert.equal(images.length, 9, 'include the cover and each of the eight article images');
+  assert.equal(new Set(images.map(image => image.src)).size, 8, 'the PDF reuses the cover image for the first use');
+  for (const image of images) {
+    assert.ok(article.includes(`src="${image.src}"`), `Image should appear in the rendered article: ${image.src}`);
+    await readFile(new URL(`.${image.src}`, output));
+  }
+
+  const css = await readFile(new URL('../src/bright-crafted.css', import.meta.url), 'utf8');
+  assert.match(css, /\.scp-article-aside\s*\{\s*position:sticky/);
+  assert.match(css, /\.scp-article-layout\.has-sidebar-products \.scp-article-aside-shopping\s*\{[^}]*order:-1/s);
+});

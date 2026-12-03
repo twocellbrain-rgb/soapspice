@@ -355,6 +355,19 @@
 .scp-step-image img { display:block; width:100%; height:auto; aspect-ratio:auto; object-fit:contain; }
 .scp-step-image figcaption { padding:9px 11px; color:#64766f; font-size:11px; line-height:1.55; }
 .scp-article-aside { position:sticky; top:140px; }
+.scp-sidebar-shopping { padding:18px; border:1px solid #d9e4d6; background:#f3f5e9; }
+.scp-sidebar-shopping > .scp-section-label { font-size:8px; }
+.scp-sidebar-shopping h2 { margin:6px 0 0; font-family:'Fraunces',Georgia,serif; font-size:25px; letter-spacing:-.045em; line-height:1.04; }
+.scp-sidebar-intro { margin:9px 0 0; color:#5d7169; font-size:12px; line-height:1.6; }
+.scp-sidebar-disclosure { margin:12px 0 0; padding-top:10px; border-top:1px solid #d9e1d4; color:#65746d; font-size:10px; line-height:1.55; }
+.scp-sidebar-disclosure strong { color:#345d52; }
+.scp-sidebar-products { display:grid; margin:8px 0 0; padding:0; list-style:none; }
+.scp-sidebar-product { min-width:0; padding:12px 0; border-top:1px solid #d9e1d4; }
+.scp-sidebar-product h3 { margin:0; color:#234943; font-size:13px; font-weight:800; line-height:1.35; }
+.scp-sidebar-product > p { margin:4px 0 0; color:#6b7b72; font-size:11px; line-height:1.5; }
+.scp-sidebar-amazon-wrap { display:flex; width:100%; margin-top:9px; flex-direction:column; align-items:center; gap:3px; }
+.scp-page a.amazon-price-button.scp-sidebar-amazon { width:100%; min-height:36px; padding:8px 10px; font-size:11px; }
+.scp-sidebar-affiliate { color:#718079; font-size:9px; line-height:1.25; text-align:center; }
 .scp-aside-card { padding:19px; border:1px solid #cbded0; background:#f1f6eb; }
 .scp-aside-icon { display:grid; width:38px; height:38px; margin-bottom:18px; place-items:center; border-radius:50%; background:var(--scp-teal); color:#fffaf0; }
 .scp-aside-card .scp-section-label { font-size:8px; }
@@ -438,6 +451,10 @@
  .scp-article-layout { margin-top:39px; grid-template-columns:1fr; gap:30px; }
   .scp-step-images.is-multi { width:min(100%,520px); grid-template-columns:minmax(0,1fr); }
  .scp-article-aside { position:static; display:grid; grid-template-columns:1fr 1fr; gap:13px; align-items:center; }
+  .scp-article-layout.has-sidebar-products .scp-article-aside-shopping { display:block; order:-1; width:100%; margin-bottom:0; }
+  .scp-article-layout.has-sidebar-products .scp-sidebar-products { grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; }
+  .scp-article-layout.has-sidebar-products .scp-sidebar-product { padding:11px; border:1px solid #d9e1d4; background:#fffdf7; }
+  .scp-article-layout.has-sidebar-products .scp-sidebar-product:last-child { grid-column:1 / -1; }
  .scp-aside-rule { grid-column:2; grid-row:1; margin:0; }
  .scp-aside-small { grid-column:2; grid-row:1; align-self:end; margin-top:23px; }
  .scp-citations { margin-left:0; }

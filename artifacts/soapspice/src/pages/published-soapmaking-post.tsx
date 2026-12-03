@@ -124,7 +124,7 @@ export default function PublishedSoapmakingPostPage() {
             )}
           </header>
 
-          <div className="scp-article-layout">
+          <div className={`scp-article-layout${post.sidebarProducts?.length ? ' has-sidebar-products' : ''}`}>
             <div className="scp-article-body">
               {post.recipeDetails && (
                 <section className="scp-recipe-formula" aria-labelledby="scp-recipe-formula-title" data-testid="recipe-formula">
@@ -274,15 +274,56 @@ export default function PublishedSoapmakingPostPage() {
                 </aside>
               )}
             </div>
-            <aside className="scp-article-aside">
-              <div className="scp-aside-card">
-                <span className="scp-aside-icon"><ShieldCheck size={20} aria-hidden="true" /></span>
-                <p className="scp-section-label">A careful reminder</p>
-                <h2>Make with context.</h2>
-                <p>Soapmaking guidance is educational. Check material specifications, verify quantities, and follow appropriate cold-process safety practices for your own setup.</p>
-              </div>
-              <div className="scp-aside-rule"><span /><span /><span /></div>
-              <p className="scp-aside-small">Good notes help. They don’t replace checking your own materials and process.</p>
+            <aside
+              className={`scp-article-aside${post.sidebarProducts?.length ? ' scp-article-aside-shopping' : ''}`}
+              data-testid={post.sidebarProducts?.length ? 'article-sidebar-products' : undefined}
+            >
+              {post.sidebarProducts?.length ? (
+                <section className="scp-sidebar-shopping" aria-labelledby={`scp-sidebar-shopping-title-${post.slug}`}>
+                  <p className="scp-section-label">Helpful materials</p>
+                  <h2 id={`scp-sidebar-shopping-title-${post.slug}`}>Package with care.</h2>
+                  <p className="scp-sidebar-intro">For dry, fully cured bars. Check each product’s size and material before buying.</p>
+                  <p className="scp-sidebar-disclosure">
+                    <strong>As an Amazon Associate I earn from qualifying purchases.</strong> We may earn a commission through links marked “Affiliate link.” SoapSpice is independent and is not endorsed by Amazon.
+                  </p>
+                  <ul className="scp-sidebar-products">
+                    {post.sidebarProducts.map((item) => {
+                      const link = getAmazonLink(item.id, item.searchTerm);
+                      return (
+                        <li className="scp-sidebar-product" key={item.id}>
+                          <h3>{item.name}</h3>
+                          {item.note && <p>{item.note}</p>}
+                          <span className="scp-sidebar-amazon-wrap">
+                            <a
+                              className="amazon-price-button scp-sidebar-amazon"
+                              href={link.href}
+                              target="_blank"
+                              rel={link.isAffiliate ? 'sponsored nofollow noopener' : 'nofollow noopener'}
+                              referrerPolicy="strict-origin-when-cross-origin"
+                              aria-label={`Find ${item.name} on Amazon${link.isAffiliate ? ', affiliate link' : ''} (opens in a new tab)`}
+                              data-testid={`link-amazon-sidebar-${post.slug}-${item.id}`}
+                            >
+                              Find on Amazon
+                            </a>
+                            {link.isAffiliate && <small className="scp-sidebar-affiliate">Affiliate link</small>}
+                          </span>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </section>
+              ) : (
+                <>
+                  <div className="scp-aside-card">
+                    <span className="scp-aside-icon"><ShieldCheck size={20} aria-hidden="true" /></span>
+                    <p className="scp-section-label">A careful reminder</p>
+                    <h2>Make with context.</h2>
+                    <p>Soapmaking guidance is educational. Check material specifications, verify quantities, and follow appropriate cold-process safety practices for your own setup.</p>
+                  </div>
+                  <div className="scp-aside-rule"><span /><span /><span /></div>
+                  <p className="scp-aside-small">Good notes help. They don’t replace checking your own materials and process.</p>
+                </>
+              )}
             </aside>
           </div>
         </article>
