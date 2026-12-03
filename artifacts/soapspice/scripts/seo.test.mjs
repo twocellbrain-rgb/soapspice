@@ -749,6 +749,9 @@ test('the first-batch shopping list uses calculator weights and links each item'
   const coconutOilItem = list.materials.find((item) => item.id === 'coconut-oil-76');
   assert.equal(coconutOilItem?.href, 'https://link.amazon/B0ftBOaqY');
   assert.equal(coconutOilItem?.isAffiliate, true);
+  const glovesItem = list.safety.find((item) => item.id === 'first-batch-gloves');
+  assert.equal(glovesItem?.href, 'https://link.amazon/B03TSUJhI');
+  assert.equal(glovesItem?.isAffiliate, true);
   const amounts = new Map(list.materials.map((item) => [item.id, item.amount]));
   assert.equal(amounts.get('olive-oil'), '350.00 g');
   assert.equal(amounts.get('coconut-oil-76'), '100.00 g');
@@ -762,13 +765,14 @@ test('the first-batch shopping list uses calculator weights and links each item'
     assert.equal(url.protocol, 'https:');
     assert.ok(['www.amazon.com', 'amazon.com', 'amzn.to', 'link.amazon'].includes(url.hostname), item.id);
     assert.equal(item.isAffiliate, true, item.id);
-    if (['olive-oil', 'coconut-oil-76', 'sodium-hydroxide', 'first-batch-lye-pitcher', 'first-batch-mold'].includes(item.id)) {
+    if (['olive-oil', 'coconut-oil-76', 'sodium-hydroxide', 'first-batch-lye-pitcher', 'first-batch-mold', 'first-batch-gloves'].includes(item.id)) {
       const expectedUrl = {
         'olive-oil': 'https://link.amazon/B05XVs4dh',
         'coconut-oil-76': 'https://link.amazon/B0ftBOaqY',
         'sodium-hydroxide': 'https://link.amazon/B0auKg6My',
         'first-batch-lye-pitcher': 'https://link.amazon/B0cE7Qk6r',
         'first-batch-mold': 'https://link.amazon/B0a6mpTMx',
+        'first-batch-gloves': 'https://link.amazon/B03TSUJhI',
       }[item.id];
       assert.equal(url.href, expectedUrl);
       assert.equal(url.searchParams.get('tag'), null);
@@ -846,6 +850,30 @@ test('the owner sodium-hydroxide Special Link covers lye products but not lye eq
     assert.notEqual(equipmentOrSafetyLink.href, sodiumHydroxideUrl);
     assert.equal(new URL(equipmentOrSafetyLink.href).hostname, 'www.amazon.com');
   }
+});
+
+test('the owner glove Special Link covers glove links without replacing goggles or aprons', async () => {
+  const gloveUrl = 'https://link.amazon/B03TSUJhI';
+  for (const [id, search] of [
+    ['chemical-gloves', 'chemical resistant gloves sodium hydroxide'],
+    ['first-batch-gloves', 'chemical resistant gloves sodium hydroxide lye soap making'],
+    ['tool-alkali-resistant-gloves', 'alkali resistant gloves for cold process soap making'],
+  ]) {
+    assert.deepEqual(getAmazonLink(id, search), { href: gloveUrl, isAffiliate: true });
+  }
+
+  for (const [id, search] of [
+    ['splash-goggles', 'chemical splash safety goggles sodium hydroxide lye'],
+    ['protective-apron', 'chemical resistant apron soap making lye'],
+  ]) {
+    const otherSafetyLink = getAmazonLink(id, search);
+    assert.notEqual(otherSafetyLink.href, gloveUrl);
+    assert.equal(new URL(otherSafetyLink.href).hostname, 'www.amazon.com');
+    assert.equal(new URL(otherSafetyLink.href).searchParams.get('tag'), 'soapspice1-20');
+  }
+
+  const recipe = await htmlFor('/recipes/spring-bloom-layered-soap-recipe');
+  assert.ok(recipe.includes('href="https://link.amazon/B03TSUJhI"'));
 });
 
 test('the owner lye-vessel Special Link covers lye pitchers and vessels but not batter pitchers', () => {

@@ -34,6 +34,7 @@ export function getAmazonLink(id: string, search: string) {
     /^lye-safe-containers(?:-|$)/i.test(id) ||
     (/\blye\b.*\b(?:pitchers?|vessels?|containers?|cups?)\b/.test(normalizedSearch) ||
       /\b(?:pitchers?|vessels?|containers?|cups?)\b.*\blye\b/.test(normalizedSearch));
+  const hasGlovesMatch = /\bgloves?\b/i.test(id) || /\bgloves?\b/i.test(search);
   const hasSoapMoldOrCuttingMatch =
     /^(?:(?:first-batch-)?(?:soap|loaf|supported-loaf)-mold|first-batch-mold|soap-cutter|cutting-board-knife)(?:-|$)/i.test(id) ||
     /\b(?:soap|loaf)\s+molds?\b/i.test(search) ||
@@ -64,6 +65,8 @@ export function getAmazonLink(id: string, search: string) {
             ? 'palm-oil'
               : hasLyeVesselMatch
                 ? 'lye-vessel'
+                : hasGlovesMatch
+                  ? 'gloves'
                 : hasLyeProductMatch
                   ? 'sodium-hydroxide'
                   : hasSoapMoldOrCuttingMatch
