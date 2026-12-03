@@ -1848,5 +1848,6 @@ test('eight creative uses article includes every PDF image and a sticky Amazon p
 
   const css = await readFile(new URL('../src/bright-crafted.css', import.meta.url), 'utf8');
   assert.match(css, /\.scp-article-aside\s*\{\s*position:sticky/);
+  assert.match(css, /\.scp-article-aside-shopping\s*\{[^}]*max-height:calc\(100vh - 128px\)[^}]*overflow-y:auto/s);
   assert.match(css, /\.scp-article-layout\.has-sidebar-products \.scp-article-aside-shopping\s*\{[^}]*order:-1/s);
 });
