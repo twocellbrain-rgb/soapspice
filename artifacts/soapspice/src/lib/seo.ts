@@ -10,7 +10,7 @@ export const WEBSITE_ID = `${SITE_ORIGIN}/#website`;
 export const PUBLIC_CONTACT_EMAIL = 'contactus@soapspice.com';
 // This reflects the latest meaningful public-page metadata/content update.
 // Update it when indexable page content changes; don't stamp build time here.
-const SITEMAP_LAST_MODIFIED = '2026-11-28';
+const SITEMAP_LAST_MODIFIED = '2026-12-03';
 
 const pages: Record<string, { title: string; description: string }> = {
   '/': {
@@ -51,7 +51,7 @@ const pages: Record<string, { title: string; description: string }> = {
   },
   '/recipes': {
     title: 'Soapmaking Recipes & Articles | SoapSpice',
-    description: 'Browse SoapSpice soapmaking articles and recipes, with clear ingredient and equipment notes, cited sources, and relevant Amazon affiliate searches.',
+    description: 'Browse SoapSpice recipes and articles, including its 2027 cold-process collection, illustrated methods, ingredient details, and relevant Amazon affiliate links.',
   },
 };
 
@@ -206,7 +206,7 @@ export function pageSeo(rawPath: string) {
           } : {}),
           ...(post ? {
             headline: post.title,
-            articleSection: post.kind,
+            articleSection: post.collection ?? post.kind,
             datePublished: post.publishedAt,
             author: {
               '@type': post.author && post.author !== 'SoapSpice' ? 'Person' : 'Organization',

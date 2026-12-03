@@ -144,7 +144,7 @@ test('generated sitemap includes every indexable canonical page and excludes ses
   assert.equal(new Set(urls).size, urls.length);
   assert.equal(lastmods.length, urls.length);
   assert.ok(lastmods.every(date => /^\d{4}-\d{2}-\d{2}$/.test(date)));
-  assert.deepEqual([...new Set(lastmods)], ['2026-11-28'], 'keep sitemap dates aligned with the latest meaningful public content update');
+  assert.deepEqual([...new Set(lastmods)], ['2026-12-03'], 'keep sitemap dates aligned with the latest meaningful public content update');
   for (const route of staticPaths.filter(route => !indexablePaths.includes(route))) {
     assert.ok(!urls.includes(pageSeo(route).canonical), route);
   }
@@ -410,7 +410,7 @@ test('Caribbean sunset layered recipe is indexable and uses one Amazon article l
   assert.ok(article.indexOf('id="post-shopping"') > article.indexOf('</article>'));
   const schema = JSON.parse(article.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
   assert.ok(schema['@graph'].some(entity => entity['@type'] === 'Article' && entity.headline === post.title && entity.image === seo.image));
-  assert.ok(sitemapXml().includes('<lastmod>2026-11-28</lastmod>'));
+  assert.ok(sitemapXml().includes('<lastmod>2026-12-03</lastmod>'));
 
   const heroImage = await readFile(new URL('images/caribbean-sunset-layered-soap.jpg', output));
   assert.deepEqual([...heroImage.subarray(0, 3)], [0xff, 0xd8, 0xff]);
@@ -1926,4 +1926,78 @@ test('every article has a relevant Amazon sidebar after its ingredients or openi
   assert.match(css, /\.scp-article-layout\.has-recipe-formula \.scp-article-aside\s*\{[^}]*grid-row:2/s);
   assert.match(css, /\.scp-article-layout\.has-recipe-formula \.scp-article-body\s*\{[^}]*grid-column:1; grid-row:2/s);
   assert.match(css, /\.scp-article-layout:not\(\.has-recipe-formula\) \.scp-article-aside\s*\{[^}]*grid-column:2; grid-row:2/s);
+});
+
+test('Fresh Start Sage Swirl is in the 2027 collection with all PDF images and matching affiliate links', async () => {
+  const post = publishedSoapmakingPosts.find(entry => entry.slug === 'fresh-start-sage-green-swirl-soap-recipe');
+  assert.ok(post, 'the Fresh Start recipe should be published');
+  assert.equal(post.collection, 'SoapSpice 2027 Recipes');
+  const route = `/recipes/${post.slug}`;
+  assert.ok(indexablePaths.includes(route));
+  assert.ok(staticPaths.includes(route));
+  const sitemap = await readFile(new URL('sitemap.xml', output), 'utf8');
+  assert.ok(sitemap.includes(pageSeo(route).canonical));
+
+  const index = await htmlFor('/recipes');
+  const collection2027Start = index.indexOf('data-testid="post-collection-soapspice-2027-recipes"');
+  const journalCollectionStart = index.indexOf('data-testid="post-collection-soapspice-journal"');
+  assert.notEqual(collection2027Start, -1);
+  assert.notEqual(journalCollectionStart, -1);
+  assert.ok(collection2027Start < journalCollectionStart);
+  assert.ok(index.includes('SoapSpice 2027 Recipes'));
+  assert.ok(index.includes(`href="${route}"`));
+
+  const article = await htmlFor(route);
+  const seo = pageSeo(route);
+  assert.equal(seo.title, 'Sage Green Swirl Soap Recipe (500 g) | SoapSpice');
+  assert.ok(seo.description.length >= 130 && seo.description.length <= 160);
+  assert.equal(seo.canonical, `https://soapspice.com${route}/`);
+  assert.equal(seo.image, 'https://soapspice.com/images/fresh-start-sage-swirl-cover.jpg');
+  for (const phrase of [
+    '500 g',
+    '225 g',
+    '125 g',
+    '25 g',
+    '68.83 g',
+    '160.44 g',
+    '68.6 g NaOH',
+    '139.3 g water',
+    '33% lye concentration',
+    '22%-of-complete-batch',
+    '0.5 g',
+    'a broad, relaxed sweep',
+    'never pour water onto dry NaOH',
+    'do not try to neutralize skin with vinegar',
+    '4–6 weeks',
+  ]) assert.ok(article.includes(phrase), `Fresh Start recipe guidance missing: ${phrase}`);
+  assert.ok(article.includes('SoapSpice 2027 Recipes'));
+  assert.equal((article.match(/data-testid="link-amazon-article-shopping"/g) ?? []).length, 1);
+  assert.ok(article.includes('As an Amazon Associate I earn from qualifying purchases.'));
+  assert.ok(article.includes('Find what you need at Amazon'));
+  assert.ok(article.includes('tag=soapspice1-20'));
+  for (const specialLink of [
+    'https://link.amazon/B05XVs4dh',
+    'https://link.amazon/B0ftBOaqY',
+    'https://link.amazon/B0auKg6My',
+    'https://link.amazon/B0f28gtQY',
+    'https://link.amazon/B03TSUJhI',
+    'https://link.amazon/B0cE7Qk6r',
+    'https://link.amazon/B0a6mpTMx',
+  ]) assert.ok(article.includes(`href="${specialLink}"`), `Missing supplied Amazon Special Link: ${specialLink}`);
+  const schema = JSON.parse(article.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+  assert.ok(schema['@graph'].some(entity => entity['@type'] === 'Article' && entity.articleSection === 'SoapSpice 2027 Recipes'));
+
+  const images = [
+    post.image,
+    ...post.body.flatMap(section => [
+      ...(section.images ?? []),
+      ...(section.steps ?? []).flatMap(step => typeof step === 'string' ? [] : step.images ?? []),
+    ]),
+  ];
+  assert.equal(images.length, 8, 'the cover and all seven process illustrations should be included');
+  assert.equal(new Set(images.map(image => image.src)).size, 8, 'all eight extracted PDF images should be used once');
+  for (const image of images) {
+    assert.ok(article.includes(`src="${image.src}"`), `Image should appear in the rendered recipe: ${image.src}`);
+    await readFile(new URL(`.${image.src}`, output));
+  }
 });

@@ -11,6 +11,22 @@ function formatDate(date: string) {
 
 export default function PublishedRecipesIndexPage() {
   const posts = [...publishedSoapmakingPosts].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
+  const collections = [
+    {
+      id: 'soapspice-2027-recipes',
+      eyebrow: 'The new-year collection',
+      title: 'SoapSpice 2027 Recipes',
+      description: 'Fresh cold-process ideas for the year ahead, with clear formulas, illustrated methods, and relevant shopping links.',
+      posts: posts.filter((post) => post.collection === 'SoapSpice 2027 Recipes'),
+    },
+    {
+      id: 'soapspice-journal',
+      eyebrow: 'The reading shelf',
+      title: 'Recipes & articles',
+      description: 'Browse the rest of the SoapSpice journal: practical recipes, ingredient explainers, and soapmaking notes.',
+      posts: posts.filter((post) => post.collection !== 'SoapSpice 2027 Recipes'),
+    },
+  ].filter((collection) => collection.posts.length > 0);
 
   return (
     <div className="scp-page" data-testid="page-published-recipes">
@@ -40,14 +56,6 @@ export default function PublishedRecipesIndexPage() {
       </header>
 
       <div className="scp-index-main">
-        <div className="scp-index-heading">
-          <div>
-            <p className="scp-section-label">The reading shelf</p>
-            <h2>Recipes &amp; articles</h2>
-          </div>
-          <p className="scp-heading-aside">Owner-written guidance, with citations where a source deserves the credit.</p>
-        </div>
-
         {posts.length === 0 ? (
           <section className="scp-empty-state" aria-labelledby="scp-empty-title" data-testid="empty-published-posts">
             <div className="scp-empty-visual" aria-hidden="true">
@@ -70,26 +78,44 @@ export default function PublishedRecipesIndexPage() {
             </div>
           </section>
         ) : (
-          <div className="scp-post-grid" data-testid="published-post-list">
-            {posts.map((post, index) => (
-              <article className="scp-post-card" key={post.slug} style={{ animationDelay: `${Math.min(index * 55, 275)}ms` }} data-testid={`card-published-post-${post.slug}`}>
-                <Link href={`/recipes/${post.slug}`} className="scp-post-card-link" data-testid={`link-published-post-${post.slug}`}>
-                  <div className="scp-post-card-image">
-                    {post.image ? (
-                      <img src={post.image.src} alt={post.image.alt} width={post.image.width} height={post.image.height} loading="lazy" />
-                    ) : (
-                      <div className="scp-card-art" aria-hidden="true"><span>{post.kind === 'recipe' ? 'A batch to make' : 'A note to keep'}</span><i /></div>
-                    )}
-                    <span className={`scp-kind-badge scp-kind-${post.kind}`}>{post.kind}</span>
+          <div data-testid="published-post-list">
+            {collections.map((collection) => (
+              <section
+                className="scp-post-collection"
+                key={collection.id}
+                data-testid={`post-collection-${collection.id}`}
+                aria-labelledby={`${collection.id}-heading`}
+              >
+                <div className="scp-index-heading">
+                  <div>
+                    <p className="scp-section-label">{collection.eyebrow}</p>
+                    <h2 id={`${collection.id}-heading`}>{collection.title}</h2>
                   </div>
-                  <div className="scp-post-card-copy">
-                    <p className="scp-post-date"><time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time>{post.author && <><span aria-hidden="true">/</span><span>{post.author}</span></>}</p>
-                    <h3>{post.title}</h3>
-                    <p className="scp-post-excerpt">{post.excerpt}</p>
-                    <span className="scp-read-link">Read {post.kind} <ArrowRight size={16} aria-hidden="true" /></span>
-                  </div>
-                </Link>
-              </article>
+                  <p className="scp-heading-aside">{collection.description}</p>
+                </div>
+                <div className="scp-post-grid">
+                  {collection.posts.map((post, index) => (
+                    <article className="scp-post-card" key={post.slug} style={{ animationDelay: `${Math.min(index * 55, 275)}ms` }} data-testid={`card-published-post-${post.slug}`}>
+                      <Link href={`/recipes/${post.slug}`} className="scp-post-card-link" data-testid={`link-published-post-${post.slug}`}>
+                        <div className="scp-post-card-image">
+                          {post.image ? (
+                            <img src={post.image.src} alt={post.image.alt} width={post.image.width} height={post.image.height} loading="lazy" />
+                          ) : (
+                            <div className="scp-card-art" aria-hidden="true"><span>{post.kind === 'recipe' ? 'A batch to make' : 'A note to keep'}</span><i /></div>
+                          )}
+                          <span className={`scp-kind-badge scp-kind-${post.kind}`}>{post.kind}</span>
+                        </div>
+                        <div className="scp-post-card-copy">
+                          <p className="scp-post-date"><time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time>{post.author && <><span aria-hidden="true">/</span><span>{post.author}</span></>}</p>
+                          <h3>{post.title}</h3>
+                          <p className="scp-post-excerpt">{post.excerpt}</p>
+                          <span className="scp-read-link">Read {post.kind} <ArrowRight size={16} aria-hidden="true" /></span>
+                        </div>
+                      </Link>
+                    </article>
+                  ))}
+                </div>
+              </section>
             ))}
           </div>
         )}

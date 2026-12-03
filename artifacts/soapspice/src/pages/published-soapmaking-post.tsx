@@ -224,11 +224,11 @@ export default function PublishedSoapmakingPostPage() {
       <div className="scp-article-wrap">
         <nav className="scp-breadcrumb" aria-label="Breadcrumb">
           <Link href="/recipes" data-testid="link-post-back"><ArrowLeft size={15} aria-hidden="true" /> Recipes &amp; articles</Link>
-          <span aria-hidden="true">/</span><span>{post.kind}</span>
+          <span aria-hidden="true">/</span><span>{post.collection ?? post.kind}</span>
         </nav>
         <article className="scp-article">
           <header className="scp-article-header">
-            <p className="scp-kicker"><span aria-hidden="true" /> SoapSpice field notes <i aria-hidden="true" /> {post.kind}</p>
+            <p className="scp-kicker"><span aria-hidden="true" /> SoapSpice field notes <i aria-hidden="true" /> {post.collection ?? post.kind}</p>
             <h1>{post.title}</h1>
             <p className="scp-article-deck">{post.excerpt}</p>
             <div className="scp-article-byline">

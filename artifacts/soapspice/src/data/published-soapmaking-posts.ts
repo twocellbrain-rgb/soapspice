@@ -19,6 +19,7 @@ export type PublishedSoapmakingPost = {
   seoTitle?: string;
   seoDescription?: string;
   kind: 'article' | 'recipe';
+  collection?: 'SoapSpice 2027 Recipes';
   excerpt: string;
   publishedAt: string;
   author?: string;
@@ -64,6 +65,65 @@ export type PublishedSoapmakingPost = {
     url: string;
   }>;
 };
+
+const freshStartSageImages = {
+  cover: {
+    src: '/images/fresh-start-sage-swirl-cover.jpg',
+    alt: 'Cream and sage-green soap bars with soft swirls arranged on an ivory tray',
+    width: 1536,
+    height: 1024,
+    caption: 'A visual reference for the cream-and-sage in-the-pot swirl; real bars and patterns vary.',
+  },
+  prepare: {
+    src: '/images/fresh-start-sage-swirl-prepare-mold.jpg',
+    alt: 'Measured soapmaking oils, shea butter, scale, and loaf mold arranged on a worktop',
+    width: 1536,
+    height: 1024,
+    caption: 'Set out the measured ingredients and supported mold before mixing.',
+  },
+  lye: {
+    src: '/images/fresh-start-sage-swirl-lye-solution.jpg',
+    alt: 'Protective gloves used while slowly adding sodium hydroxide to water in a safe pitcher',
+    width: 1536,
+    height: 1024,
+    caption: 'Always add sodium hydroxide to water, never water to dry sodium hydroxide.',
+  },
+  emulsify: {
+    src: '/images/fresh-start-sage-swirl-emulsify.jpg',
+    alt: 'Immersion blender mixing pale soap batter in a stainless-steel pot',
+    width: 1536,
+    height: 1024,
+    caption: 'Use brief submerged pulses and hand stirring to keep the batter fluid.',
+  },
+  divide: {
+    src: '/images/fresh-start-sage-swirl-divide-color.jpg',
+    alt: 'Cream soap batter divided between a large pitcher and a smaller pitcher with sage color',
+    width: 1536,
+    height: 1024,
+    caption: 'Keep most of the batter ivory and color about one quarter sage.',
+  },
+  swirl: {
+    src: '/images/fresh-start-sage-swirl-in-pot-swirl.jpg',
+    alt: 'A spatula making one broad sweep through sage and ivory soap batter in a pitcher',
+    width: 1536,
+    height: 1024,
+    caption: 'Make one relaxed sweep, stopping while the two colors remain distinct.',
+  },
+  pour: {
+    src: '/images/fresh-start-sage-swirl-pour-mold.jpg',
+    alt: 'Sage and ivory marbled soap batter poured into a supported loaf mold',
+    width: 1536,
+    height: 1024,
+    caption: 'Pour steadily along the loaf to carry the marbling through the mold.',
+  },
+  cut: {
+    src: '/images/fresh-start-sage-swirl-cut-bars.jpg',
+    alt: 'Gloved hands cutting a firm sage-and-ivory soap loaf into even bars',
+    width: 1536,
+    height: 1024,
+    caption: 'Wait until the loaf is firm enough to release cleanly and cut without smearing.',
+  },
+} satisfies Record<string, PublishedSoapmakingImage>;
 
 // Add owner-written, reviewed content here. Rebuild and redeploy to publish.
 // Keep external-source posts to SoapSpice-written summaries and citations.
@@ -4189,6 +4249,191 @@ export const publishedSoapmakingPosts: PublishedSoapmakingPost[] = [
         searchTerm: 'drawstring bags for handmade soap packaging',
         note: 'Choose a size and closure that support the intended bar.',
       },
+    ],
+  },
+  {
+    slug: 'fresh-start-sage-green-swirl-soap-recipe',
+    title: 'Fresh Start Sage Green Swirl Cold Process Soap Recipe',
+    seoTitle: 'Sage Green Swirl Soap Recipe (500 g) | SoapSpice',
+    seoDescription: 'Make a sage green and ivory cold-process soap swirl with a 500 g oil formula, illustrated in-the-pot technique, clear lye safety, and calculator-based amounts.',
+    kind: 'recipe',
+    collection: 'SoapSpice 2027 Recipes',
+    excerpt: 'Welcome a fresh start with creamy ivory bars and soft sage ribbons. This unscented 500 g cold-process recipe walks through a simple in-the-pot swirl, from weighing oils to curing.',
+    publishedAt: '2026-12-03',
+    author: 'SoapSpice',
+    image: freshStartSageImages.cover,
+    recipeDetails: {
+      yield: 'About 7–8 bars, depending on mold size and cut thickness',
+      oilWeight: '500 g',
+      superfat: '5%',
+      cure: '4–6 weeks or longer as needed',
+      scent: 'Unscented · 0 g fragrance',
+      validationNote: 'The supplied PDF lists 68.6 g NaOH and 139.3 g water for a 33% lye concentration. The amounts below instead use SoapSpice’s current catalog SAP values at 5% superfat and its separate 22%-of-complete-batch water estimate. Verify the oil identity, supplier SAP, and NaOH purity, then recalculate before making; these are planning figures, not a certification or physical batch test.',
+      formula: [
+        { name: 'Olive oil', amount: '225 g', oilShare: '45%' },
+        { name: 'Coconut oil (76°)', amount: '125 g', oilShare: '25%' },
+        { name: 'Shea butter', amount: '125 g', oilShare: '25%' },
+        { name: 'Castor oil', amount: '25 g', oilShare: '5%' },
+        { name: 'Sodium hydroxide (NaOH)', amount: '68.83 g', note: 'Current catalog-based estimate at 5% superfat; assumes 100% NaOH purity.' },
+        { name: 'Distilled water', amount: '160.44 g', note: 'SoapSpice 22% complete-batch estimate; not the PDF’s 33% lye-concentration amount.' },
+        { name: 'Sage-green mica', amount: '0.5 g', note: 'Use only a colorant rated by its supplier for cold-process rinse-off soap.' },
+        { name: 'Fragrance', amount: '0 g', note: 'Unscented reference batch. Optional fragrance requires exact supplier and IFRA Category 9 checks.' },
+      ],
+      notes: [
+        'Reserve 5 g from the measured 225 g olive oil to disperse the mica; return it to the green portion so it is not extra oil.',
+        'Keep the batch unscented unless the exact fragrance is suitable for cold process, behaves appropriately, and is within its supplier’s IFRA Category 9 limit. Follow that supplier’s calculation basis; do not assume the limit is based on oil weight.',
+        'The PDF’s 33% lye-concentration water amount and SoapSpice’s 22% complete-batch estimate are different methods. Do not combine the water amount from one method with the NaOH amount from another.',
+      ],
+    },
+    body: [
+      {
+        heading: 'A quiet sage-and-ivory swirl',
+        paragraphs: [
+          'This January-inspired design keeps creamy ivory as the main color and adds soft sage ribbons with a simple in-the-pot swirl. The 500 g oil batch is unscented, so the color and pour pattern stay in focus.',
+          'The bars shown are a visual reference, not a promise of an identical result. Each cut face will reveal a different pattern, and mica color can shift during gel, cure, and photography.',
+        ],
+      },
+      {
+        heading: 'Check the formula and its water method',
+        paragraphs: [
+          'The uploaded PDF uses 68.6 g sodium hydroxide and 139.3 g water at a 33% lye concentration. SoapSpice’s current calculator uses its listed SAP references and a different, disclosed 22%-of-complete-batch liquid estimate, so the displayed table follows the site’s current calculation instead. Those water methods are not interchangeable.',
+          'Before weighing, confirm that the oils match the listed types, check their supplier SAP information, verify the sodium hydroxide purity, and enter the batch in the calculator. If any input differs, use the newly calculated NaOH and liquid amounts together. Never estimate NaOH or substitute a different oil without recalculating.',
+        ],
+        bullets: [
+          'The reference batch is 500 g total oils with 5% superfat and no fragrance.',
+          'The NaOH estimate assumes 100% sodium hydroxide purity; the amount changes if the actual purity differs.',
+          'Weigh all materials by mass. Do not replace grams with cups, teaspoons, or volume measures.',
+        ],
+      },
+      {
+        heading: 'Prepare the mold, color, and safety gear',
+        paragraphs: [
+          'Use a straight-sided silicone loaf mold in a rigid support with at least 800 mL usable capacity. Set out a digital scale, thermometer, lye-rated heat-resistant polypropylene or stainless-steel containers, a stainless mixing pot, immersion blender, two batter pitchers, silicone spatulas, soap cutter, and nonreactive curing surface. Keep soap tools separate from food tools; do not use aluminum.',
+          'Before handling sodium hydroxide or raw soap batter, put on splash goggles, alkali-resistant gloves, long sleeves, long trousers, and closed shoes. Work with ventilation, protect the worktop, and keep children and pets away.',
+        ],
+        images: [freshStartSageImages.prepare],
+        steps: [
+          'Weigh the four oils separately. Set aside 5 g of the measured olive oil for the mica dispersion; the remaining olive oil goes into the base oils.',
+          'Stir 0.5 g of sage-green mica into the reserved oil until smooth. Prepare the mold, a small pitcher for the green portion, and all other ingredients before mixing.',
+        ],
+      },
+      {
+        heading: 'Mix the sodium hydroxide solution safely',
+        paragraphs: [
+          'Use a stable, compatible container on a heat-resistant surface. Always add the measured sodium hydroxide slowly into the measured water while stirring gently—never pour water onto dry NaOH. Keep your face away from the container and avoid breathing vapors.',
+        ],
+        images: [freshStartSageImages.lye],
+        steps: [
+          'Weigh the calculator-confirmed distilled water into a lye-compatible container. Weigh NaOH separately in a dry, compatible container.',
+          'Slowly sprinkle the NaOH into the water while stirring gently. Continue until dissolved; the solution heats sharply.',
+          'Let it cool naturally in a secure, ventilated place away from people and pets. Do not seal a hot solution in an airtight container.',
+          'Aim to combine the lye solution and oils at about 38–43°C (100–109°F), with the oils fully liquid.',
+        ],
+        bullets: [
+          'If NaOH contacts skin, immediately rinse with plenty of running water and follow the supplier’s safety data sheet; do not try to neutralize skin with vinegar.',
+          'For eye exposure, begin immediate irrigation and seek urgent medical assistance.',
+        ],
+      },
+      {
+        heading: 'Melt, cool, and emulsify the oils',
+        paragraphs: [
+          'Fully melt the coconut oil and shea butter so no solid flecks remain. Remove the pot from heat, then stir in the remaining olive oil and castor oil. Let the oils cool to approximately 38–43°C while keeping the fats fully liquid.',
+        ],
+        images: [freshStartSageImages.emulsify],
+        steps: [
+          'Slowly pour the cooled NaOH solution into the oils with the blender switched off. Tilt the blender to release trapped air, then keep its bell submerged.',
+          'Alternate short stick-blender pulses with hand stirring. Stop once the batter is uniform, thin, and emulsified, with no oily streaks or separation.',
+          'If the mixture thickens while it cools, check for setting hard fats rather than assuming it has reached trace. Use fully melted oils and avoid over-blending.',
+        ],
+      },
+      {
+        heading: 'Divide the batter and color the sage portion',
+        paragraphs: [
+          'Keep roughly three quarters of the batter in the main pitcher as creamy ivory. Transfer about one quarter to a smaller pitcher for the sage color. Divide by batter weight, excluding the reserved mica-and-oil dispersion until it is added.',
+        ],
+        images: [freshStartSageImages.divide],
+        steps: [
+          'Scrape the full reserved mica-and-oil slurry into the smaller portion and hand-stir until the color is even. This returns the reserved olive oil to the recipe.',
+          'Leave the larger portion uncolored; no titanium dioxide is needed for the ivory base.',
+          'Check that both portions still pour in thin streams. If either begins to thicken, work promptly and skip elaborate top decoration.',
+        ],
+      },
+      {
+        heading: 'Make one loose in-the-pot sweep',
+        paragraphs: [
+          'Pour the sage portion into the ivory pitcher at about three separate points. Pour close to the surface for some color to remain near the top, while letting part of the stream enter more deeply. Avoid splashing.',
+        ],
+        images: [freshStartSageImages.swirl],
+        steps: [
+          'Draw a silicone spatula through the batter once in a broad, relaxed sweep. Do not whisk or circle repeatedly around the pitcher.',
+          'Stop while the sage and ivory are still distinct. The pour into the mold will stretch the colored areas into ribbons; extra stirring can muddy the contrast.',
+        ],
+      },
+      {
+        heading: 'Pour the loaf and let it set',
+        paragraphs: [
+          'Bring the pitcher close to the supported mold and pour in one controlled stream along its length. Keep the stream low, move steadily from end to end, and do not overfill.',
+        ],
+        images: [freshStartSageImages.pour],
+        steps: [
+          'Scrape the pitcher gently to transfer the remaining batter, keeping the last attractive ribbons for the top if practical.',
+          'Tap the supported mold gently on the protected worktop to release larger air pockets. Set it level in a secure, ventilated space away from children, pets, and direct sun.',
+          'Cover loosely with a rigid cover that does not touch the batter. For this beginner version, do not use an oven or heating pad. In a warm room, avoid heavy insulation and check for overheating, swelling, or cracks.',
+        ],
+      },
+      {
+        heading: 'Unmold, cut, cure, and assess',
+        paragraphs: [
+          'Begin checking the loaf after 24–48 hours. Timing varies with room conditions and gel. The loaf should feel firm, release cleanly, and hold its shape before you unmold it. Keep gloves on while handling fresh soap.',
+        ],
+        images: [freshStartSageImages.cut],
+        steps: [
+          'Gently peel back the silicone mold while supporting the loaf. If it sticks or dents, leave it longer and check again.',
+          'Mark even bars about 2–2.5 cm thick. Use a straight non-serrated blade or soap cutter and press down smoothly. If the loaf smears, wait; do not force a brittle or soft cut.',
+          'Place the bars on a clean, nonreactive curing surface with space between them. Cure in a cool, dry, airy place out of direct sun for about 4–6 weeks or longer as needed. In humid weather, choose a drier room with airflow.',
+          'Before gifting or use, review the batch record and appearance. If a batch has leaked, separated, or has uncertain weights, keep it away from skin, children, and pets and seek experienced help. Time alone does not correct excess lye, and pH strips alone cannot certify a batch is free from excess alkali.',
+        ],
+      },
+      {
+        heading: 'A few signs to watch for',
+        paragraphs: [
+          'The pattern and set time can change with room temperature, humidity, supplier ingredients, and how much the batter was blended. Use the complete batch record when deciding what to adjust next time.',
+        ],
+        table: {
+          caption: 'Troubleshooting this sage swirl',
+          headers: ['What you notice', 'What to review'],
+          rows: [
+            ['Batter thickens before pouring', 'Check for over-blending, cool hard fats, or an accelerating fragrance. The reference recipe is unscented.'],
+            ['Bars look mostly green', 'Use the three-quarter ivory / one-quarter sage split and only one spatula sweep.'],
+            ['Loaf is still soft after 48 hours', 'Wait before unmolding. If it remains unusually soft, review the calculation, temperatures, and humidity.'],
+            ['Pale powdery surface', 'It may be soda ash; distinguish it from crystals, leakage, or batch separation before deciding what to do.'],
+            ['Dark center with lighter edges', 'Partial gel can change appearance, but color alone does not establish a lye problem. Review the full batch record.'],
+          ],
+        },
+      },
+    ],
+    ingredients: [
+      { id: 'olive-oil', name: 'Olive oil · 225 g', searchTerm: 'regular olive oil for cold process soap making', note: 'Reserve 5 g from the measured total for the mica dispersion.' },
+      { id: 'coconut-oil-76', name: 'Coconut oil (76°) · 125 g', searchTerm: '76 degree coconut oil for cold process soap making', note: 'Use 76° coconut oil, not fractionated coconut oil.' },
+      { id: 'shea-butter', name: 'Shea butter · 125 g', searchTerm: 'shea butter for cold process soap making' },
+      { id: 'castor-oil', name: 'Castor oil · 25 g', searchTerm: 'castor oil for cold process soap making' },
+      { id: 'sodium-hydroxide', name: 'Sodium hydroxide (NaOH) · 68.83 g', searchTerm: 'sodium hydroxide beads for soap making', note: 'The planning amount assumes 100% purity; confirm the supplier specification and recalculate.' },
+      { id: 'distilled-water', name: 'Distilled water · 160.44 g', searchTerm: 'distilled water for cold process soap making', note: 'Uses SoapSpice’s 22% complete-batch estimate, not a 33% lye concentration.' },
+      { id: 'sage-green-mica', name: 'Sage-green mica · 0.5 g', searchTerm: 'sage green mica cold process soap colorant', note: 'Optional colorant; check supplier suitability and rinse-off usage limits.' },
+    ],
+    equipment: [
+      { id: 'digital-scale', name: 'Digital scale · 0.1 g readability', searchTerm: '0.1 g digital scale for soap making' },
+      { id: 'lye-pitcher', name: 'Lye-safe heat-resistant pitcher', searchTerm: 'heat resistant polypropylene lye pitcher soap making' },
+      { id: 'stainless-steel-pot', name: 'Stainless-steel mixing pot', searchTerm: 'stainless steel soap making pot' },
+      { id: 'immersion-blender', name: 'Immersion blender', searchTerm: 'immersion blender cold process soap making' },
+      { id: 'batter-pitchers', name: 'Two batter-pouring pitchers', searchTerm: 'soap batter pouring pitchers' },
+      { id: 'silicone-spatula', name: 'Silicone spatulas', searchTerm: 'silicone spatula soap making' },
+      { id: 'thermometer', name: 'Thermometer', searchTerm: 'thermometer for cold process soap making' },
+      { id: 'supported-loaf-mold', name: 'Supported silicone loaf mold · at least 800 mL', searchTerm: 'supported silicone soap loaf mold 800 ml' },
+      { id: 'soap-cutter', name: 'Soap cutter or straight non-serrated blade', searchTerm: 'soap loaf cutter soap making' },
+      { id: 'curing-rack', name: 'Nonreactive curing surface or rack', searchTerm: 'nonreactive soap curing rack' },
+      { id: 'splash-goggles', name: 'Chemical splash goggles', searchTerm: 'chemical splash goggles sodium hydroxide' },
+      { id: 'chemical-gloves', name: 'Alkali-resistant gloves', searchTerm: 'alkali resistant gloves sodium hydroxide' },
     ],
   },
 ];
