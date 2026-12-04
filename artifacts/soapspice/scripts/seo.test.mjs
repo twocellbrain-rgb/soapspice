@@ -908,7 +908,7 @@ test('the owner soap-mold and cutting Special Link covers molds and soap-cutting
 });
 
 test('the owner mica Special Link covers mica ingredients but not tools', () => {
-  const micaUrl = 'https://link.amazon/B0f28gtQY';
+  const micaUrl = 'https://link.amazon/B0evx9jDG';
   for (const [id, search] of [
     ['sapphire-blue-mica', 'sapphire blue mica cold process soap colorant'],
     ['soapspice-post-article-formula-8', 'sapphire-blue cosmetic mica for soap making'],
@@ -1791,7 +1791,7 @@ test('Icicle Cascade recipe includes its exact formula, all PDF images, and Amaz
     'https://link.amazon/B0dSC1T4M',
     'https://link.amazon/B0ftBOaqY',
     'https://link.amazon/B0auKg6My',
-    'https://link.amazon/B0f28gtQY',
+    'https://link.amazon/B0evx9jDG',
   ]) assert.ok(article.includes(`href="${url}"`), `Expected the owner's product link ${url}`);
 
   const images = [
@@ -1980,7 +1980,7 @@ test('Fresh Start Sage Swirl is in the 2027 collection with all PDF images and m
     'https://link.amazon/B05XVs4dh',
     'https://link.amazon/B0ftBOaqY',
     'https://link.amazon/B0auKg6My',
-    'https://link.amazon/B0f28gtQY',
+    'https://link.amazon/B0evx9jDG',
     'https://link.amazon/B03TSUJhI',
     'https://link.amazon/B0cE7Qk6r',
     'https://link.amazon/B0a6mpTMx',
