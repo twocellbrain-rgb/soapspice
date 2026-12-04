@@ -27,7 +27,7 @@ function ShoppingGroup({
   showIngredientLinks,
 }: {
   title: string;
-  items: Array<{ id: string; name: string; searchTerm: string; note?: string }>;
+  items: Array<{ id: string; name: string; searchTerm: string; note?: string; amazonLink?: string }>;
   group: 'ingredient' | 'equipment';
   postSlug: string;
   showIngredientLinks: boolean;
@@ -48,10 +48,12 @@ function ShoppingGroup({
                 <div className="scp-shopping-item-title">
                   <h4>{item.name}</h4>
                   {group === 'ingredient' && showIngredientLinks && (() => {
-                    const ingredientLink = getAmazonLink(
-                      `soapspice-post-${postSlug}-ingredient-${item.id}`,
-                      item.searchTerm,
-                    );
+                    const ingredientLink = item.amazonLink
+                      ? { href: item.amazonLink, isAffiliate: true }
+                      : getAmazonLink(
+                        `soapspice-post-${postSlug}-ingredient-${item.id}`,
+                        item.searchTerm,
+                      );
                     return (
                       <span className="scp-ingredient-amazon-wrap print-hide">
                         <a
@@ -98,6 +100,7 @@ function getArticleAffiliateGroups(post: PublishedSoapmakingPost): ArticleAffili
     name: item.name,
     searchTerm: item.amazonSearchTerm ?? `${item.name} for soap making`,
     note: item.amount,
+    amazonLink: item.amazonLink,
   })) ?? [];
   const ingredients = post.ingredients.length ? post.ingredients : formulaIngredients;
 
@@ -272,7 +275,9 @@ export default function PublishedSoapmakingPostPage() {
                                   const linkId = /\b(?:sodium hydroxide|naoh|lye)\b/i.test(item.name)
                                     ? 'sodium-hydroxide'
                                     : `soapspice-post-${post.slug}-formula-${formulaIndex}`;
-                                  const ingredientLink = getAmazonLink(linkId, searchTerm);
+                                  const ingredientLink = item.amazonLink
+                                    ? { href: item.amazonLink, isAffiliate: true }
+                                    : getAmazonLink(linkId, searchTerm);
                                   return (
                                     <span className="scp-ingredient-amazon-wrap print-hide">
                                       <a
@@ -331,7 +336,9 @@ export default function PublishedSoapmakingPostPage() {
                     <h3 id={`scp-sidebar-group-title-${post.slug}-${group.id}`}>{group.title}</h3>
                     <ul className="scp-sidebar-products">
                       {group.items.map((item) => {
-                        const link = getAmazonLink(item.id, item.searchTerm);
+                        const link = item.amazonLink
+                          ? { href: item.amazonLink, isAffiliate: true }
+                          : getAmazonLink(item.id, item.searchTerm);
                         return (
                           <li className="scp-sidebar-product" key={`${group.id}-${item.id}`}>
                             <h4>{item.name}</h4>

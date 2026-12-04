@@ -1972,6 +1972,7 @@ test('Fresh Start Sage Swirl is in the 2027 collection with all PDF images and m
   ]) assert.ok(article.includes(phrase), `Fresh Start recipe guidance missing: ${phrase}`);
   assert.ok(article.includes('SoapSpice 2027 Recipes'));
   assert.equal((article.match(/data-testid="link-amazon-article-shopping"/g) ?? []).length, 1);
+  assert.equal((article.match(/href="https:\/\/link\.amazon\/B02mN4Vg5"/g) ?? []).length, 2, 'the supplied fragrance link should appear in the formula and article shopping list');
   assert.ok(article.includes('As an Amazon Associate I earn from qualifying purchases.'));
   assert.ok(article.includes('Find what you need at Amazon'));
   assert.ok(article.includes('tag=soapspice1-20'));
@@ -1984,6 +1985,8 @@ test('Fresh Start Sage Swirl is in the 2027 collection with all PDF images and m
     'https://link.amazon/B0cE7Qk6r',
     'https://link.amazon/B0a6mpTMx',
   ]) assert.ok(article.includes(`href="${specialLink}"`), `Missing supplied Amazon Special Link: ${specialLink}`);
+  const otherRecipe = await htmlFor('/recipes/beginner-cold-process-soap-recipe');
+  assert.ok(!otherRecipe.includes('href="https://link.amazon/B02mN4Vg5"'), 'the article-specific fragrance link must not affect other recipes');
   const schema = JSON.parse(article.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
   assert.ok(schema['@graph'].some(entity => entity['@type'] === 'Article' && entity.articleSection === 'SoapSpice 2027 Recipes'));
 

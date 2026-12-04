@@ -3,6 +3,7 @@ export type PublishedSoapmakingItem = {
   name: string;
   searchTerm: string;
   note?: string;
+  amazonLink?: string;
 };
 
 export type PublishedSoapmakingImage = {
@@ -37,6 +38,7 @@ export type PublishedSoapmakingPost = {
       oilShare?: string;
       note?: string;
       amazonSearchTerm?: string;
+      amazonLink?: string;
     }>;
     notes: string[];
     showIngredientAmazonLinks?: boolean;
@@ -4277,7 +4279,7 @@ export const publishedSoapmakingPosts: PublishedSoapmakingPost[] = [
         { name: 'Sodium hydroxide (NaOH)', amount: '68.83 g', note: 'Current catalog-based estimate at 5% superfat; assumes 100% NaOH purity.' },
         { name: 'Distilled water', amount: '160.44 g', note: 'SoapSpice 22% complete-batch estimate; not the PDF’s 33% lye-concentration amount.' },
         { name: 'Sage-green mica', amount: '0.5 g', note: 'Use only a colorant rated by its supplier for cold-process rinse-off soap.' },
-        { name: 'Fragrance', amount: '0 g', note: 'Unscented reference batch. Optional fragrance requires exact supplier and IFRA Category 9 checks.' },
+        { name: 'Fragrance', amount: '0 g', note: 'Unscented reference batch. Optional fragrance requires exact supplier and IFRA Category 9 checks.', amazonLink: 'https://link.amazon/B02mN4Vg5' },
       ],
       notes: [
         'Reserve 5 g from the measured 225 g olive oil to disperse the mica; return it to the green portion so it is not extra oil.',
@@ -4420,6 +4422,7 @@ export const publishedSoapmakingPosts: PublishedSoapmakingPost[] = [
       { id: 'sodium-hydroxide', name: 'Sodium hydroxide (NaOH) · 68.83 g', searchTerm: 'sodium hydroxide beads for soap making', note: 'The planning amount assumes 100% purity; confirm the supplier specification and recalculate.' },
       { id: 'distilled-water', name: 'Distilled water · 160.44 g', searchTerm: 'distilled water for cold process soap making', note: 'Uses SoapSpice’s 22% complete-batch estimate, not a 33% lye concentration.' },
       { id: 'sage-green-mica', name: 'Sage-green mica · 0.5 g', searchTerm: 'sage green mica cold process soap colorant', note: 'Optional colorant; check supplier suitability and rinse-off usage limits.' },
+      { id: 'optional-fragrance', name: 'Optional fragrance · not included in the unscented batch', searchTerm: 'fragrance oil suitable for cold process soap', note: 'Use only after checking the exact product’s cold-process behavior, supplier rate, and IFRA Category 9 limit.', amazonLink: 'https://link.amazon/B02mN4Vg5' },
     ],
     equipment: [
       { id: 'digital-scale', name: 'Digital scale · 0.1 g readability', searchTerm: '0.1 g digital scale for soap making' },
