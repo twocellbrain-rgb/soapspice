@@ -127,6 +127,58 @@ const freshStartSageImages = {
   },
 } satisfies Record<string, PublishedSoapmakingImage>;
 
+const januarySkyImages = {
+  cover: {
+    src: '/images/january-sky-ombre-cover.jpg',
+    alt: 'Four layered soap bars shaded from deep blue through lavender to creamy ivory',
+    width: 1536,
+    height: 1024,
+    caption: 'The four-tone January Sky ombré shown in the supplied recipe; actual colors and layers vary.',
+  },
+  prepare: {
+    src: '/images/january-sky-prepare-oils.jpg',
+    alt: 'Measured olive oil, coconut oil, shea butter, castor oil, scale, and supported loaf mold arranged on a worktop',
+    width: 1536,
+    height: 1024,
+    caption: 'Measure the oils and set up a level, supported mold before mixing.',
+  },
+  lye: {
+    src: '/images/january-sky-prepare-lye.jpg',
+    alt: 'A gloved maker carefully adds sodium hydroxide to water in a heat-resistant pitcher',
+    width: 1536,
+    height: 1024,
+    caption: 'Add sodium hydroxide to water, never water to sodium hydroxide, while wearing full protective gear.',
+  },
+  colors: {
+    src: '/images/january-sky-divide-colors.jpg',
+    alt: 'Four soap batter portions prepared in dark blue, medium blue, lavender-blue, and ivory',
+    width: 1536,
+    height: 1024,
+    caption: 'Arrange the four layers from darkest blue to uncolored ivory.',
+  },
+  darkBase: {
+    src: '/images/january-sky-pour-dark-base.jpg',
+    alt: 'Dark blue soap batter poured gently into the bottom of a supported loaf mold',
+    width: 1536,
+    height: 1024,
+    caption: 'Start with the darkest blue layer and keep the mold level.',
+  },
+  gradient: {
+    src: '/images/january-sky-layer-gradient.jpg',
+    alt: 'A pale blue layer poured over a spatula onto darker blue batter in a loaf mold',
+    width: 1536,
+    height: 1024,
+    caption: 'Pour each new layer low and slowly over the back of a spatula.',
+  },
+  cut: {
+    src: '/images/january-sky-cut-bars.jpg',
+    alt: 'Gloved hands cutting a four-color blue, lavender, and ivory soap loaf into bars',
+    width: 1536,
+    height: 1024,
+    caption: 'Once firm, cut across the loaf to reveal the full gradient in each bar.',
+  },
+} satisfies Record<string, PublishedSoapmakingImage>;
+
 // Add owner-written, reviewed content here. Rebuild and redeploy to publish.
 // Keep external-source posts to SoapSpice-written summaries and citations.
 export const publishedSoapmakingPosts: PublishedSoapmakingPost[] = [
@@ -4433,6 +4485,187 @@ export const publishedSoapmakingPosts: PublishedSoapmakingPost[] = [
       { id: 'silicone-spatula', name: 'Silicone spatulas', searchTerm: 'silicone spatula soap making' },
       { id: 'thermometer', name: 'Thermometer', searchTerm: 'thermometer for cold process soap making' },
       { id: 'supported-loaf-mold', name: 'Supported silicone loaf mold · at least 800 mL', searchTerm: 'supported silicone soap loaf mold 800 ml' },
+      { id: 'soap-cutter', name: 'Soap cutter or straight non-serrated blade', searchTerm: 'soap loaf cutter soap making' },
+      { id: 'curing-rack', name: 'Nonreactive curing surface or rack', searchTerm: 'nonreactive soap curing rack' },
+      { id: 'splash-goggles', name: 'Chemical splash goggles', searchTerm: 'chemical splash goggles sodium hydroxide' },
+      { id: 'chemical-gloves', name: 'Alkali-resistant gloves', searchTerm: 'alkali resistant gloves sodium hydroxide' },
+    ],
+  },
+  {
+    slug: 'january-sky-blue-lavender-ombre-soap-recipe',
+    title: 'January Sky Blue & Lavender Ombre Cold Process Soap',
+    seoTitle: 'Blue & Lavender Ombre Soap Recipe (500 g) | SoapSpice',
+    seoDescription: 'Make a four-layer blue and lavender cold-process soap with a 500 g oil formula, mica-dispersion guide, safe lye steps, and gentle layering instructions.',
+    kind: 'recipe',
+    collection: 'SoapSpice 2027 Recipes',
+    excerpt: 'Build a winter-sky gradient from deep blue through pale lavender-blue to creamy ivory. This illustrated 500 g cold-process recipe explains batter control, gentle layering, and a four-color pour.',
+    publishedAt: '2026-12-04',
+    author: 'SoapSpice',
+    image: januarySkyImages.cover,
+    recipeDetails: {
+      yield: 'About 7–8 bars, depending on mold size and cut thickness',
+      oilWeight: '500 g',
+      superfat: '5%',
+      cure: '4–6 weeks or longer as needed',
+      scent: 'Unscented · 0 g fragrance; optional scent requires supplier checks',
+      validationNote: 'The supplied PDF lists 68.6 g NaOH and 139.3 g water at 33% lye concentration. The amounts below instead use SoapSpice’s current catalog SAP references at 5% superfat and its separate 22%-of-complete-batch water estimate. These methods are not interchangeable. Confirm oil identity, supplier SAP values, and NaOH purity, then recalculate before making; these are planning figures, not a certified formula or physical batch test.',
+      formula: [
+        { name: 'Olive oil', amount: '225 g', oilShare: '45%' },
+        { name: 'Coconut oil (76°)', amount: '125 g', oilShare: '25%' },
+        { name: 'Shea butter', amount: '125 g', oilShare: '25%' },
+        { name: 'Castor oil', amount: '25 g', oilShare: '5%' },
+        { name: 'Sodium hydroxide (NaOH)', amount: '68.83 g', note: 'Current catalog-based estimate at 5% superfat; assumes 100% NaOH purity.' },
+        { name: 'Distilled water', amount: '160.44 g', note: 'SoapSpice 22% complete-batch estimate; not the PDF’s 33% lye-concentration amount.' },
+        { name: 'Blue mica', amount: '0.8 g total', note: 'Split between the darkest and medium-blue portions; use a colorant approved for cold-process rinse-off soap.' },
+        { name: 'Violet mica', amount: '0.2 g total', note: 'Use a colorant approved for cold-process rinse-off soap.' },
+        { name: 'Fragrance', amount: '0 g in the unscented version', note: 'Optional fragrance is not included; check the exact product’s cold-process behavior and supplier/IFRA Category 9 limits.' },
+      ],
+      notes: [
+        'Reserve 12 g from the measured 225 g olive oil for three color dispersions; use 4 g in each slurry and return all of it to the batter.',
+        'The source PDF describes 0.5 g blue mica for the darkest portion, 0.3 g blue for the next, and 0.2 g violet for the pale lavender-blue portion. Mica strength varies, so these are recipe starting amounts.',
+        'The PDF mentions a 10 g fresh-linen fragrance target only when the exact fragrance is suitable and allowed by supplier guidance. This is not a universal safe rate; follow that fragrance’s stated calculation basis and omit scent if uncertain.',
+        'Do not combine the PDF’s 33% lye-concentration water amount with SoapSpice’s 22%-of-complete-batch estimate. Use one verified calculation method consistently.',
+      ],
+    },
+    body: [
+      {
+        heading: 'A winter-sky gradient in four layers',
+        paragraphs: [
+          'January Sky moves from a deep denim-blue base through a softer blue and pale lavender-blue to an ivory top. Four calm, horizontal layers give each cut bar a clear gradient without requiring a complicated swirl.',
+          'The supplied images show the intended palette and process. Real color can shift with the exact mica, batter, gel, cure, lighting, and camera; keep the waiting portions fluid and build each layer only when the one below can support it.',
+        ],
+      },
+      {
+        heading: 'Check the formula and water method',
+        paragraphs: [
+          'The PDF’s reference formula uses 68.6 g sodium hydroxide and 139.3 g distilled water at a 33% lye concentration. The recipe table instead follows SoapSpice’s current catalog SAP references for the same 500 g oil blend at 5% superfat, with the site’s separate 22%-of-complete-batch liquid estimate. The two water methods are different and must not be combined.',
+          'Before weighing, confirm that each oil matches the listed type, check the supplier SAP information, verify sodium hydroxide purity, and recalculate the complete batch. If any oil, weight, or setting changes, use the new NaOH and liquid amounts together.',
+        ],
+        bullets: [
+          'Oil blend: 225 g olive oil, 125 g 76° coconut oil, 125 g shea butter, and 25 g castor oil.',
+          'The NaOH estimate assumes 100% sodium hydroxide purity; confirm your actual product specification.',
+          'Weigh every ingredient by mass. Do not substitute cups, teaspoons, or volume measures.',
+        ],
+      },
+      {
+        heading: 'Prepare the mold, workspace, and safety gear',
+        paragraphs: [
+          'Use a straight-sided silicone loaf mold in a rigid cradle, with at least 800 mL of usable capacity and some headroom. An internal size near 18 × 7 × 7 cm is a reference. Level the supported mold before pouring; line a bare wooden mold appropriately.',
+          'Set out a 0.1 g digital scale, thermometer, lye-resistant heat-rated polypropylene or stainless-steel containers, stainless mixing pot, immersion blender, four small pouring pitchers, broad silicone spatula, soap cutter, and nonreactive curing surface. Keep soap tools separate from food tools. Do not use aluminum.',
+          'Wear splash goggles, alkali-resistant gloves, long sleeves, long trousers, and closed shoes. Work with ventilation, protect the surface, and keep children and pets away from the lye and fresh batter.',
+        ],
+        images: [januarySkyImages.prepare],
+        steps: [
+          'Weigh all four oils separately. The main pot receives 213 g olive oil, 125 g coconut oil, 125 g shea butter, and 25 g castor oil.',
+          'Set aside 12 g from the measured olive oil for the three mica slurries. This is part of the 225 g total, not extra oil.',
+          'Prepare the mold, color pitchers, protective gear, and all other materials before mixing the lye solution.',
+        ],
+      },
+      {
+        heading: 'Mix the lye solution and melt the hard oils',
+        paragraphs: [
+          'Weigh the calculator-confirmed distilled water into a stable, compatible container and the sodium hydroxide separately into a dry one. Slowly add the NaOH to the water while stirring gently—never pour water onto dry NaOH. Keep your face away from the container and avoid inhaling vapors.',
+          'The lye solution heats sharply. Let it cool safely in a ventilated area; do not seal a hot solution in an airtight container. Fully melt the coconut oil and shea butter, then remove the pot from heat and stir in the 213 g olive oil and castor oil. Keep every hard fat fully liquid to avoid false trace.',
+        ],
+        images: [januarySkyImages.lye],
+        steps: [
+          'Stir the lye solution until the sodium hydroxide is dissolved, then allow it to cool safely.',
+          'Aim for the oils and lye solution to be around 38–43°C (100–109°F) before combining; they need not match exactly.',
+          'If NaOH contacts skin, immediately rinse with plenty of running water and follow its safety data sheet. Do not neutralize skin with vinegar. For eye exposure, irrigate immediately and seek urgent medical care.',
+        ],
+      },
+      {
+        heading: 'Emulsify, divide, and prepare the four tones',
+        paragraphs: [
+          'Make three smooth dispersions before combining the oils and lye: 0.5 g blue mica in 4 g reserved olive oil for the darkest layer; 0.3 g blue mica in another 4 g for the middle layer; and 0.2 g violet mica in the final 4 g for the pale lavender-blue layer. Leave the fourth portion uncolored for ivory.',
+          'Slowly add the cooled lye solution to the oils. Keep the immersion blender bell submerged, pulse briefly, and alternate with hand stirring. Stop at a stable thin emulsion with no oil streaks or separation. If using a suitable fragrance, hand-stir it into the main batter before splitting.',
+        ],
+        images: [januarySkyImages.colors],
+        steps: [
+          'Divide the batter into four nearly equal portions by weight, then stir one prepared slurry into each of the first three portions. Keep the fourth ivory.',
+          'Check the palette: darkest blue, medium blue, pale lavender-blue, then ivory. If a portion starts to thicken, stir gently by hand and simplify the finish rather than forcing it back to thin trace.',
+          'Record any color transfer between portions. Mica strength differs by product, so small weighed adjustments may change the final shade.',
+        ],
+      },
+      {
+        heading: 'Pour the darkest blue base',
+        paragraphs: [
+          'Only the darkest blue portion goes into the mold first. Keep the other three portions in their own pitchers and stir them gently by hand from time to time so they remain pourable.',
+        ],
+        images: [januarySkyImages.darkBase],
+        steps: [
+          'If needed, use one very brief blender pulse on the darkest portion until it reaches light-to-medium trace: a drizzle leaves a soft trail briefly before leveling.',
+          'Pour the full dark-blue portion into the level, supported mold. Spread gently to the corners and tap lightly to release large air pockets.',
+          'Wait until the layer can support the next one. There is no universal wait time; use a tiny dab from a spatula close to the surface. It should rest near the top instead of sinking through.',
+        ],
+      },
+      {
+        heading: 'Build the blue-to-ivory gradient',
+        paragraphs: [
+          'Pour each successive layer low and gently so it fans out instead of striking one spot. Rest a broad silicone spatula just above the previous layer and let the stream hit the spatula’s back first.',
+        ],
+        images: [januarySkyImages.gradient],
+        steps: [
+          'Pour the medium blue layer slowly across the loaf. Move along the mold and avoid digging into the dark base.',
+          'Use the same small-dab support check, then pour the pale lavender-blue portion over the spatula. Check again before adding the ivory top.',
+          'Smooth the ivory lightly. Do not swirl, poke through the colors, or bang the mold hard. If a dab sinks, pause; if batter becomes too thick, spoon it gently rather than dropping heavy lumps.',
+        ],
+        bullets: [
+          'The lower layer should be supportive but still fresh; do not wait for a fully hardened crust.',
+          'Keep waiting portions fluid and avoid repeatedly stick-blending them.',
+        ],
+      },
+      {
+        heading: 'Set, unmold, and cut across the colors',
+        paragraphs: [
+          'Leave the mold level and secure, loosely covered without touching the surface. For this reference batch, do not use an oven or heating pad. Avoid heavy insulation in warm rooms and watch for overheating, swelling, or cracks.',
+        ],
+        images: [januarySkyImages.cut],
+        steps: [
+          'Begin checking firmness after 24–48 hours. Wait longer if the loaf is soft or sticky; wearing gloves, support the loaf and peel the silicone away.',
+          'Mark slices around 2–2.5 cm thick and cut with a smooth non-serrated blade or soap cutter. Press straight down and wipe between cuts. If the loaf smears, wait longer.',
+          'Separate the bars on a clean, nonreactive curing surface. An 18 cm loaf may yield about 7–8 bars depending on slice thickness and trimming.',
+        ],
+      },
+      {
+        heading: 'Cure and assess the January Sky bars',
+        paragraphs: [
+          'Cure with space between bars for approximately 4–6 weeks or longer as needed, in a dry, airy room away from direct sun. Rotate them periodically if the support limits airflow. In humid conditions, choose a drier room with good circulation. Do not seal uncured bars in gift packaging.',
+          'Before use or gifting, review the complete batch record, including oil identities, NaOH purity, calculator settings, fragrance, mica amounts, temperatures, layer timing, unmold date, and cure observations. Do not use a batch with leaking liquid, oily pockets, caustic crystals, or unexplained separation. Curing time alone does not correct excess lye, and pH strips alone cannot certify the absence of excess alkali.',
+        ],
+        table: {
+          caption: 'Layering checks for a cleaner gradient',
+          headers: ['What you notice', 'What to review next time'],
+          rows: [
+            ['Colors punch through', 'The lower layer may have been too fluid or the pour too forceful. Use the small-dab check and pour over a spatula.'],
+            ['Waiting batter thickens', 'Review over-blending and any accelerating fragrance. Start at thin stable emulsion and thicken only the portion being poured.'],
+            ['Layer depths vary', 'Check the portion weights, mold level, and spreading.'],
+            ['Layers peel apart', 'The wait may have been too long or the surface hardened. Build on supportive, still-fresh batter.'],
+            ['Center color differs', 'Partial gel can affect appearance; review the full batch record before attributing it to a lye issue.'],
+          ],
+        },
+      },
+    ],
+    ingredients: [
+      { id: 'olive-oil', name: 'Olive oil · 225 g', searchTerm: 'regular olive oil for cold process soap making', note: 'Reserve 12 g from this total for the three color dispersions.' },
+      { id: 'coconut-oil-76', name: 'Coconut oil (76°) · 125 g', searchTerm: '76 degree coconut oil for cold process soap making', note: 'Use 76° coconut oil, not fractionated coconut oil.' },
+      { id: 'shea-butter', name: 'Shea butter · 125 g', searchTerm: 'shea butter for cold process soap making' },
+      { id: 'castor-oil', name: 'Castor oil · 25 g', searchTerm: 'castor oil for cold process soap making' },
+      { id: 'sodium-hydroxide', name: 'Sodium hydroxide (NaOH) · 68.83 g', searchTerm: 'sodium hydroxide beads for soap making', note: 'Planning amount assumes 100% purity; confirm the supplier specification and recalculate.' },
+      { id: 'distilled-water', name: 'Distilled water · 160.44 g', searchTerm: 'distilled water for cold process soap making', note: 'Uses SoapSpice’s 22% complete-batch estimate, not a 33% lye concentration.' },
+      { id: 'blue-mica', name: 'Blue mica · 0.8 g total', searchTerm: 'blue mica cold process soap colorant', note: 'Split between the dark and medium-blue layers.' },
+      { id: 'violet-mica', name: 'Violet mica · 0.2 g total', searchTerm: 'violet mica cold process soap colorant', note: 'Use only a colorant approved for cold-process rinse-off soap.' },
+      { id: 'optional-fragrance', name: 'Optional fresh-linen fragrance · not included', searchTerm: 'fresh linen fragrance oil for cold process soap', note: 'Use only after checking the exact product’s cold-process behavior and supplier/IFRA Category 9 limit.' },
+    ],
+    equipment: [
+      { id: 'digital-scale', name: 'Digital scale · 0.1 g readability', searchTerm: '0.1 g digital scale for soap making' },
+      { id: 'lye-pitcher', name: 'Lye-safe heat-resistant pitcher', searchTerm: 'heat resistant polypropylene lye pitcher soap making' },
+      { id: 'stainless-steel-pot', name: 'Stainless-steel mixing pot', searchTerm: 'stainless steel soap making pot' },
+      { id: 'immersion-blender', name: 'Immersion blender', searchTerm: 'immersion blender cold process soap making' },
+      { id: 'color-pitchers', name: 'Four small color-pouring pitchers', searchTerm: 'small soap batter pouring pitchers set of four' },
+      { id: 'silicone-spatula', name: 'Broad silicone spatula', searchTerm: 'broad silicone spatula soap making' },
+      { id: 'thermometer', name: 'Thermometer', searchTerm: 'thermometer for cold process soap making' },
+      { id: 'supported-loaf-mold', name: 'Supported silicone loaf mold · about 800 mL or larger', searchTerm: 'supported silicone soap loaf mold 800 ml' },
       { id: 'soap-cutter', name: 'Soap cutter or straight non-serrated blade', searchTerm: 'soap loaf cutter soap making' },
       { id: 'curing-rack', name: 'Nonreactive curing surface or rack', searchTerm: 'nonreactive soap curing rack' },
       { id: 'splash-goggles', name: 'Chemical splash goggles', searchTerm: 'chemical splash goggles sodium hydroxide' },

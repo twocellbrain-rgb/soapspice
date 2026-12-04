@@ -2004,3 +2004,75 @@ test('Fresh Start Sage Swirl is in the 2027 collection with all PDF images and m
     await readFile(new URL(`.${image.src}`, output));
   }
 });
+
+test('January Sky ombre recipe joins the 2027 collection with every PDF image and relevant Amazon links', async () => {
+  const post = publishedSoapmakingPosts.find(entry => entry.slug === 'january-sky-blue-lavender-ombre-soap-recipe');
+  assert.ok(post, 'the January Sky recipe should be published');
+  assert.equal(post.collection, 'SoapSpice 2027 Recipes');
+  const route = `/recipes/${post.slug}`;
+  assert.ok(indexablePaths.includes(route));
+  assert.ok(staticPaths.includes(route));
+  const sitemap = await readFile(new URL('sitemap.xml', output), 'utf8');
+  assert.ok(sitemap.includes(pageSeo(route).canonical));
+
+  const index = await htmlFor('/recipes');
+  assert.ok(index.includes('SoapSpice 2027 Recipes'));
+  assert.ok(index.includes(`href="${route}"`));
+  const article = await htmlFor(route);
+  const seo = pageSeo(route);
+  assert.equal(seo.title, 'Blue & Lavender Ombre Soap Recipe (500 g) | SoapSpice');
+  assert.ok(seo.description.length >= 130 && seo.description.length <= 160);
+  assert.equal(seo.canonical, `https://soapspice.com${route}/`);
+  assert.equal(seo.image, 'https://soapspice.com/images/january-sky-ombre-cover.jpg');
+  for (const phrase of [
+    '500 g',
+    '225 g',
+    '125 g',
+    '68.83 g',
+    '160.44 g',
+    '68.6 g NaOH',
+    '139.3 g water',
+    '33% lye concentration',
+    '22%-of-complete-batch',
+    '0.8 g total',
+    '0.2 g total',
+    'four nearly equal portions',
+    'never pour water onto dry NaOH',
+    'Do not neutralize skin with vinegar',
+    '4–6 weeks',
+    'SoapSpice 2027 Recipes',
+  ]) assert.ok(article.includes(phrase), `January Sky recipe guidance missing: ${phrase}`);
+
+  assert.equal(post.recipeDetails.formula.length, 9);
+  assert.equal((article.match(/data-testid="link-amazon-article-shopping"/g) ?? []).length, 1);
+  assert.ok(article.includes('As an Amazon Associate I earn from qualifying purchases.'));
+  assert.ok(article.includes('Find what you need at Amazon'));
+  assert.ok(article.includes('tag=soapspice1-20'));
+  for (const specialLink of [
+    'https://link.amazon/B05XVs4dh',
+    'https://link.amazon/B0ftBOaqY',
+    'https://link.amazon/B0auKg6My',
+    'https://link.amazon/B0evx9jDG',
+    'https://link.amazon/B03TSUJhI',
+    'https://link.amazon/B0cE7Qk6r',
+    'https://link.amazon/B0a6mpTMx',
+  ]) assert.ok(article.includes(`href="${specialLink}"`), `Missing supplied Amazon Special Link: ${specialLink}`);
+  assert.equal((article.match(/href="https:\/\/link\.amazon\/B0evx9jDG"/g) ?? []).length, 4, 'both mica shades should use the owner link in the formula and ingredient list');
+  assert.ok(!article.includes('https://link.amazon/B02mN4Vg5'), 'the Fresh Start fragrance Special Link should not be reused for this different optional scent');
+
+  const schema = JSON.parse(article.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+  assert.ok(schema['@graph'].some(entity => entity['@type'] === 'Article' && entity.articleSection === 'SoapSpice 2027 Recipes'));
+  const images = [
+    post.image,
+    ...post.body.flatMap(section => [
+      ...(section.images ?? []),
+      ...(section.steps ?? []).flatMap(step => typeof step === 'string' ? [] : step.images ?? []),
+    ]),
+  ];
+  assert.equal(images.length, 7, 'the cover and all six process illustrations should be included');
+  assert.equal(new Set(images.map(image => image.src)).size, 7, 'all seven extracted PDF images should be used once');
+  for (const image of images) {
+    assert.ok(article.includes(`src="${image.src}"`), `Image should appear in the rendered recipe: ${image.src}`);
+    await readFile(new URL(`.${image.src}`, output));
+  }
+});
