@@ -458,14 +458,6 @@ export interface HealthStatus {
   status: string;
 }
 
-export interface CalculatorUsage {
-  /**
-     * Current count including the manual starting baseline of 1,017.
-     * @minimum 0
-     */
-  count: number;
-}
-
 export type IngredientCategory = typeof IngredientCategory[keyof typeof IngredientCategory];
 
 
