@@ -179,6 +179,65 @@ const januarySkyImages = {
   },
 } satisfies Record<string, PublishedSoapmakingImage>;
 
+const midnightResetImages = {
+  cover: {
+    src: '/images/midnight-reset-charcoal-lavender-cover.jpg',
+    alt: 'Finished ivory soap bars with sweeping charcoal and lavender ribbons arranged on a tray',
+    width: 1536,
+    height: 1024,
+    caption: 'Illustrative finished-bar reference; actual patterns, colors, and results vary.',
+  },
+  colors: {
+    src: '/images/midnight-reset-prepare-colors.jpg',
+    alt: 'Gloved hands mixing smooth charcoal and lavender color dispersions in reserved olive oil',
+    width: 1536,
+    height: 1024,
+    caption: 'Wet the charcoal and mica in measured portions of the recipe olive oil before adding them to batter.',
+  },
+  lye: {
+    src: '/images/midnight-reset-prepare-lye-and-oils.jpg',
+    alt: 'Maker wearing protective gloves slowly adds sodium hydroxide to water in a suitable pitcher',
+    width: 1536,
+    height: 1024,
+    caption: 'Add sodium hydroxide to water, never water to sodium hydroxide, while wearing protective equipment.',
+  },
+  emulsify: {
+    src: '/images/midnight-reset-emulsify-batter.jpg',
+    alt: 'Immersion blender mixing fluid soap batter beside charcoal and lavender color portions',
+    width: 1536,
+    height: 1024,
+    caption: 'Use short, submerged blender pulses and hand stirring to reach a stable thin emulsion.',
+  },
+  divide: {
+    src: '/images/midnight-reset-divide-colors.jpg',
+    alt: 'Soap batter divided into a large ivory portion, charcoal portion, and smaller lavender portion',
+    width: 1536,
+    height: 1024,
+    caption: 'Keep ivory dominant, with charcoal as the secondary ribbon and lavender as a restrained accent.',
+  },
+  pour: {
+    src: '/images/midnight-reset-pour-bands.jpg',
+    alt: 'Ivory, charcoal, and lavender soap batter poured in broad parallel bands into a loaf mold',
+    width: 1536,
+    height: 1024,
+    caption: 'Pour broad ivory bands with narrower charcoal and lavender accents while the batter remains fluid.',
+  },
+  hanger: {
+    src: '/images/midnight-reset-hanger-swirl.jpg',
+    alt: 'A fitted hanger tool makes one controlled sweep through charcoal, lavender, and ivory soap batter',
+    width: 1536,
+    height: 1024,
+    caption: 'One slow, fitted hanger-tool movement draws the bands into loose ribbons without repeated stirring.',
+  },
+  cut: {
+    src: '/images/midnight-reset-cut-bars.jpg',
+    alt: 'Gloved hands cut a firm loaf into ivory soap bars with charcoal and lavender swirls',
+    width: 1536,
+    height: 1024,
+    caption: 'Once firm, cut across the loaf to reveal the individual ribbon pattern in each bar.',
+  },
+} satisfies Record<string, PublishedSoapmakingImage>;
+
 // Add owner-written, reviewed content here. Rebuild and redeploy to publish.
 // Keep external-source posts to SoapSpice-written summaries and citations.
 export const publishedSoapmakingPosts: PublishedSoapmakingPost[] = [
@@ -4670,6 +4729,229 @@ export const publishedSoapmakingPosts: PublishedSoapmakingPost[] = [
       { id: 'curing-rack', name: 'Nonreactive curing surface or rack', searchTerm: 'nonreactive soap curing rack' },
       { id: 'splash-goggles', name: 'Chemical splash goggles', searchTerm: 'chemical splash goggles sodium hydroxide' },
       { id: 'chemical-gloves', name: 'Alkali-resistant gloves', searchTerm: 'alkali resistant gloves sodium hydroxide' },
+    ],
+  },
+  {
+    slug: 'midnight-reset-charcoal-lavender-soap-recipe',
+    title: 'Midnight Reset Charcoal & Lavender Swirl Soap',
+    seoTitle: 'Charcoal & Lavender Soap Recipe (500 g) | SoapSpice',
+    seoDescription: 'Make charcoal and lavender cold-process soap with a 500 g oil formula, safe lye steps, a controlled hanger-tool swirl, and clear curing guidance.',
+    kind: 'recipe',
+    collection: 'SoapSpice 2027 Recipes',
+    excerpt: 'Create dramatic charcoal ribbons with a soft lavender accent in an ivory cold-process soap loaf. This illustrated intermediate project covers color preparation, broad pours, one controlled hanger swirl, and the first cut.',
+    publishedAt: '2026-12-05',
+    author: 'SoapSpice',
+    image: midnightResetImages.cover,
+    recipeDetails: {
+      yield: 'About 7–8 bars, depending on loaf length and cut thickness',
+      oilWeight: '500 g',
+      superfat: '5%',
+      cure: '4–6 weeks or longer as needed',
+      scent: 'Unscented · 0 g fragrance; scent is optional',
+      validationNote: 'The supplied recipe lists 68.6 g NaOH and 139.3 g distilled water at 33% lye concentration, based on its stated SAP references and 5% superfat. These are source-recipe planning amounts, not a SoapSpice calculator export or a physically tested batch. Confirm the exact oil variants, supplier SAP values, and NaOH purity, then verify the full formula before making. If you change the NaOH amount, recalculate the water for the concentration you choose; do not mix water methods.',
+      formula: [
+        { name: 'Olive oil', amount: '225 g', oilShare: '45%', note: 'Reserve 10 g from this total: 8 g for charcoal and 2 g for mica.' },
+        { name: 'Coconut oil (76°)', amount: '125 g', oilShare: '25%', note: 'Use regular 76° coconut oil, not fractionated coconut oil.' },
+        { name: 'Shea butter', amount: '125 g', oilShare: '25%' },
+        { name: 'Castor oil', amount: '25 g', oilShare: '5%' },
+        { name: 'Sodium hydroxide (NaOH)', amount: '68.6 g', note: 'Source-recipe amount assumes 100% NaOH purity and 5% superfat; verify against your exact oils and calculator settings.' },
+        { name: 'Distilled water', amount: '139.3 g', note: 'Source-recipe amount for 33% lye concentration with 68.6 g NaOH.' },
+        { name: 'Activated charcoal · cosmetic grade', amount: '1.0 g', note: 'Disperse in 8 g reserved olive oil. Avoid creating airborne powder and follow the supplier handling guidance.' },
+        { name: 'Lavender mica', amount: '0.3 g', note: 'Disperse in the remaining 2 g reserved olive oil; use a colorant rated for cold-process rinse-off soap.' },
+        { name: 'Lavender fragrance (optional)', amount: '0 g in the unscented recipe', note: 'The PDF mentions 10 g only as a possible target if the exact product’s supplier instructions and IFRA Category 9 limit allow it. Omit if uncertain.' },
+      ],
+      notes: [
+        'The 10 g dispersion oil is reserved from the 225 g olive oil above; it is not additional oil. Use 8 g for the charcoal slurry and 2 g for the mica slurry.',
+        'The supplied PDF reports about 709 g fresh unscented batter, 60–90 minutes of active work, a 65% ivory / 25% charcoal / 10% lavender split, and a 4–6 week cure or longer as needed.',
+        'The illustrations are instructional visual references, not photographs of a physically tested batch. Charcoal may look gray at this amount, and every cut face will differ.',
+        'Charcoal is used only as a colorant here. No detoxifying, therapeutic, or skin-treatment claims are made.',
+        'The fragrance is optional and excluded from the unscented batch. A 10 g amount is not automatically an approved or safe rate; check the exact product’s cold-process behavior, supplier directions, calculation basis, and IFRA Category 9 documentation.',
+      ],
+    },
+    body: [
+      {
+        heading: 'A dark ribbon with a quiet lavender accent',
+        paragraphs: [
+          'Midnight Reset pairs a creamy ivory background with charcoal ribbons and a small lavender accent. The pattern comes from broad bands and one deliberate hanger-tool movement, not repeated stirring.',
+          'This is an intermediate cold-process project for makers already comfortable with sodium hydroxide and trace. The illustrations show a design direction; actual colors and cut patterns vary with materials, batter consistency, tool path, curing, and lighting.',
+        ],
+      },
+      {
+        heading: 'Check the oil formula and lye calculation',
+        paragraphs: [
+          'The 500 g oil blend is 225 g olive oil, 125 g 76° coconut oil, 125 g shea butter, and 25 g castor oil. The supplied PDF calculates 68.6 g NaOH at 5% superfat using its stated reference SAP values, then pairs it with 139.3 g water for 33% lye concentration.',
+          'SoapSpice’s calculator may show a different NaOH amount if its selected oil entries or SAP references differ. Enter the exact oil identities and weights, check the NaOH purity and superfat, and recalculate the complete batch before weighing. If you use a different NaOH amount, calculate the water from that amount and the chosen concentration; do not reuse the PDF water weight automatically.',
+        ],
+        bullets: [
+          'Weigh every ingredient by mass; do not substitute cups or volume measures.',
+          'The listed NaOH amount assumes 100% purity. Check the product specification and recalculate for the actual purity if needed.',
+          'Do not use the optional fragrance unless the exact product is suitable for cold-process soap and its supplier/IFRA Category 9 guidance supports the planned amount.',
+        ],
+      },
+      {
+        heading: 'Set up the mold, hanger, and safety gear',
+        paragraphs: [
+          'Use a straight-sided silicone loaf mold in a rigid cradle with at least 800 mL usable capacity and headroom. An inside size near 18 × 7 × 7 cm is a reference, not a required mold. Dry-fit a purpose-made, smooth, lye-safe hanger tool before mixing; its lower bar should run along the mold length without scraping the ends or walls.',
+          'Wear splash goggles, alkali-resistant gloves, long sleeves covering the wrists, long trousers, closed shoes, and an apron. Work with ventilation, keep children and pets away, and use soap-dedicated tools. Avoid aluminum and protect the work surface.',
+        ],
+        steps: [
+          'Set out a reliable 0.1 g scale, thermometer, stainless-steel mixing pot, compatible heat-rated lye vessel, three pouring pitchers, small dispersion cups, spatulas, mold, fitted hanger, and cutter.',
+          'Check the hanger fit while the mold is empty. Do not use rusty, sharp, galvanized, or unknown-coated household wire.',
+          'Reserve 10 g from the measured olive oil before dividing the main oils: 8 g for the charcoal and 2 g for the mica.',
+        ],
+      },
+      {
+        heading: 'Prepare both color dispersions',
+        paragraphs: [
+          'Wet the colorants before they enter soap batter. Work gently and keep dry charcoal close to the cup so powder does not become airborne.',
+        ],
+        images: [midnightResetImages.colors],
+        steps: [
+          'Put 8 g of reserved olive oil in a small cup. Add 1.0 g cosmetic-grade activated charcoal and stir slowly until no dry clumps remain.',
+          'In a second cup, mix 0.3 g lavender mica with the remaining 2 g reserved olive oil. Press out visible specks with a spatula.',
+          'Set each smooth dispersion beside its future pitcher. Scrape both cups completely later so all 10 g of reserved recipe oil returns to the batch.',
+        ],
+        bullets: [
+          'At this amount, charcoal may create a gray rather than jet-black tone and can darken lather or transfer color; test the result before changing the dose.',
+          'A lavender sprig in the finished-product styling is a prop, not a soap ingredient.',
+        ],
+      },
+      {
+        heading: 'Mix the lye solution and melt the oils',
+        paragraphs: [
+          'Use the confirmed formula amounts. Slowly sprinkle the weighed sodium hydroxide into the weighed distilled water while stirring gently—never pour water onto dry NaOH. The solution heats sharply; keep your face back, avoid breathing vapors, and let it cool safely without sealing it airtight while hot.',
+          'Fully melt the coconut oil and shea butter, then remove them from the heat. Stir in the remaining 215 g olive oil and all 25 g castor oil. Aim to combine the oils and lye solution around 38–43°C (100–109°F), keeping hard fats fully liquid so they do not create false trace.',
+        ],
+        images: [midnightResetImages.lye],
+        steps: [
+          'Weigh the formula-confirmed water in a stable, heat-rated lye-resistant polypropylene or stainless-steel vessel. Weigh NaOH separately in a dry compatible container.',
+          'Slowly add the NaOH to the water while stirring. Continue until dissolved, then set the solution in a ventilated, restricted-access place to cool.',
+          'For skin contact, rinse immediately with plenty of running water and follow the NaOH safety data sheet; do not neutralize skin with vinegar. For eye exposure, irrigate immediately and seek urgent medical assistance.',
+        ],
+      },
+      {
+        heading: 'Blend only to a stable thin emulsion',
+        paragraphs: [
+          'The goal is fluid, uniform batter with no oil streaks—not pudding. A thin stream should level quickly, while remaining fully emulsified.',
+        ],
+        images: [midnightResetImages.emulsify],
+        steps: [
+          'With the immersion blender switched off, pour the cooled lye solution into the oils. Tilt the blender to release trapped air, then keep its bell below the surface.',
+          'Alternate short blender pulses with hand stirring. Stop when the batter is homogeneous and shows no oily streaks or separation.',
+          'If using a suitable fragrance, hand-stir it into the full batch now and work promptly. Omit it for the unscented version.',
+        ],
+        bullets: [
+          'If a brief pause brings separation, stir and pulse a little more.',
+          'Cool shea butter can thicken a batch quickly. Fully melt hard fats, avoid excess blending, and choose a documented slow-moving fragrance—or keep the batch unscented.',
+        ],
+      },
+      {
+        heading: 'Divide the batter into ivory, charcoal, and lavender',
+        paragraphs: [
+          'Keep ivory as the dominant background, charcoal as the secondary color, and lavender as a small accent. Divide the emulsified batter by weight before adding the color dispersions: approximately 65% ivory, 25% charcoal, and 10% lavender.',
+        ],
+        images: [midnightResetImages.divide],
+        steps: [
+          'Leave the largest portion naturally ivory. Scrape the charcoal slurry into the medium portion and the mica slurry into the smallest portion.',
+          'Hand-stir each colored portion until the shade is even, scraping the cups so all reserved olive oil returns to the recipe.',
+          'Check for a fluid light trace that pours easily but can briefly hold a broad band. Gently hand-stir waiting portions; avoid repeatedly stick-blending them.',
+        ],
+        bullets: [
+          'The colored portions will be slightly heavier after their dispersion oil is returned, so treat the 65/25/10 split as approximate.',
+          'Mica strength, oil color, charcoal grade, and gel affect the final shades.',
+        ],
+      },
+      {
+        heading: 'Pour broad bands while the batter is fluid',
+        paragraphs: [
+          'Build the loaf from repeated broad ivory bands with narrower charcoal and lavender accents. Unlike a crisp layered soap, this design needs all colors workable when the hanger passes through them.',
+        ],
+        images: [midnightResetImages.pour],
+        steps: [
+          'Pour a shallow ivory foundation along the mold, then a narrower charcoal band and a much smaller lavender ribbon.',
+          'Repeat the ivory, charcoal, and lavender pours in two or three loose rounds until most batter is used. Keep the pitchers close to the mold for control.',
+          'Do not pause for a hard crust between bands. If the batter thickens, spoon it gently in loose bands; if the hanger would tear the mixture, simplify the design rather than forcing the tool through.',
+        ],
+      },
+      {
+        heading: 'Make one controlled hanger-tool movement',
+        paragraphs: [
+          'The hanger’s lower bar runs along the loaf length. Its movement travels across the loaf’s width: down near one long side, across low through the batter, then up near the opposite long side. This makes one broad U-shaped sweep.',
+        ],
+        images: [midnightResetImages.hanger],
+        steps: [
+          'Hold both upright ends. Lower the bar close to one long side, nearly to the bottom without scraping the mold.',
+          'Move slowly across the lower batter toward the opposite long side, then raise the tool toward the surface and lift it out carefully.',
+          'For a first trial, stop after one sweep. An optional second gentle pass changes the pattern, but repeated passes may blend charcoal, lavender, and ivory into gray.',
+          'Add any reserved top batter and smooth lightly. Do not stir deeply into the loaf again.',
+        ],
+        table: {
+          caption: 'Hanger-tool orientation and movement',
+          headers: ['Tool setup', 'Movement', 'What to expect'],
+          rows: [
+            ['Lower bar runs along the loaf length.', 'Down at one long side; across near the bottom; up at the other side.', 'Broad curved ribbons appear when the loaf is cut across its length.'],
+          ],
+        },
+      },
+      {
+        heading: 'Unmold, cut, cure, and assess the bars',
+        paragraphs: [
+          'Set the mold level in a secure place and cover loosely without touching the batter. Do not use an oven or heating pad for this reference batch. Avoid heavy insulation in warm rooms and watch for overheating, swelling, or cracks.',
+        ],
+        images: [midnightResetImages.cut],
+        steps: [
+          'Begin checking after 24–48 hours. Wait longer if the loaf is soft or sticky. Wear gloves, support the loaf, and peel the silicone away only when it releases cleanly.',
+          'Mark slices about 2–2.5 cm thick and cut straight down with a smooth non-serrated blade or soap cutter. Wipe between cuts; if the loaf smears, wait longer.',
+          'Arrange bars with gaps on a clean, nonreactive curing surface. Cure with airflow for about 4–6 weeks or longer as needed, in a dry place out of direct sun. Do not seal uncured bars in gift packaging.',
+          'Do not use a batch with unexplained leaking liquid, oily pockets, caustic crystals, or separation. Curing time alone does not correct excess lye; pH strips alone cannot certify the absence of excess alkali.',
+        ],
+      },
+      {
+        heading: 'Troubleshooting and batch notes',
+        paragraphs: [
+          'Cut faces and cure times vary with the formula, mold, temperature, humidity, trace, tool movement, and colorants. Record the oil identities, weights, NaOH purity, calculator settings, scent product and amount, colorant lots, temperatures, hanger direction, unmold date, and cure observations. Change one variable at a time.',
+        ],
+        table: {
+          caption: 'Keep the charcoal and lavender ribbons distinct',
+          headers: ['What you notice', 'What to review'],
+          rows: [
+            ['The loaf is mostly gray.', 'There may have been too many hanger movements or the bands were too fluid. Keep ivory dominant and try one pass.'],
+            ['Lavender disappears.', 'The shade may be too pale, buried by charcoal, or overworked. Use a cold-process-stable mica and restrained movement.'],
+            ['Batter thickens quickly.', 'Review blending, cool hard fats, and any accelerating scent. Fully melt oils and use short pulses.'],
+            ['Charcoal has specks.', 'The powder may not have been completely wetted. Smooth the slurry before it enters batter.'],
+            ['The loaf remains soft.', 'Wait before unmolding. If softness is unusual, review the formula, scale readings, and process conditions.'],
+            ['A light surface film appears.', 'It may be soda ash, but distinguish it from crystals, leaking liquid, or separation before assuming it is cosmetic.'],
+          ],
+        },
+      },
+    ],
+    ingredients: [
+      { id: 'olive-oil', name: 'Olive oil · 225 g', searchTerm: 'regular olive oil for cold process soap making', note: 'Reserve 10 g from this total for the charcoal and mica dispersions.' },
+      { id: 'coconut-oil-76', name: 'Coconut oil (76°) · 125 g', searchTerm: '76 degree coconut oil for cold process soap making', note: 'Use regular 76° coconut oil, not fractionated coconut oil.' },
+      { id: 'shea-butter', name: 'Shea butter · 125 g', searchTerm: 'shea butter for cold process soap making' },
+      { id: 'castor-oil', name: 'Castor oil · 25 g', searchTerm: 'castor oil for cold process soap making' },
+      { id: 'sodium-hydroxide', name: 'Sodium hydroxide (NaOH) · 68.6 g', searchTerm: 'sodium hydroxide beads for soap making', note: 'Verify purity and recalculate for your exact oil SAP values and superfat.' },
+      { id: 'distilled-water', name: 'Distilled water · 139.3 g', searchTerm: 'distilled water for cold process soap making', note: 'Amount paired with the PDF’s 68.6 g NaOH at 33% lye concentration.' },
+      { id: 'activated-charcoal', name: 'Cosmetic-grade activated charcoal · 1.0 g', searchTerm: 'cosmetic grade activated charcoal powder for cold process soap making' },
+      { id: 'lavender-mica', name: 'Lavender mica · 0.3 g', searchTerm: 'lavender mica cold process soap colorant' },
+      { id: 'optional-lavender-fragrance', name: 'Optional lavender fragrance · 0 g in the unscented version', searchTerm: 'slow moving non discoloring lavender fragrance oil for cold process soap', note: 'The PDF mentions a 10 g possible target only if the exact product’s supplier and IFRA Category 9 guidance allow it.' },
+    ],
+    equipment: [
+      { id: 'digital-scale', name: 'Digital scale · 0.1 g readability', searchTerm: '0.1 g digital scale for soap making' },
+      { id: 'lye-pitcher', name: 'Heat-rated lye-safe pitcher', searchTerm: 'heat rated polypropylene lye pitcher soap making' },
+      { id: 'stainless-steel-pot', name: 'Stainless-steel mixing pot', searchTerm: 'stainless steel soap making pot' },
+      { id: 'immersion-blender', name: 'Immersion blender', searchTerm: 'immersion blender cold process soap making' },
+      { id: 'batter-pitchers', name: 'Three batter-pouring pitchers', searchTerm: 'soap batter pouring pitchers set' },
+      { id: 'dispersion-cups', name: 'Two small dispersion cups', searchTerm: 'small cups for soap colorant dispersion' },
+      { id: 'silicone-spatula', name: 'Silicone spatulas', searchTerm: 'silicone spatula soap making' },
+      { id: 'thermometer', name: 'Thermometer', searchTerm: 'thermometer for cold process soap making' },
+      { id: 'supported-loaf-mold', name: 'Supported silicone loaf mold · at least 800 mL', searchTerm: 'supported silicone soap loaf mold 800 ml' },
+      { id: 'soap-cutter', name: 'Smooth soap cutter or non-serrated blade', searchTerm: 'soap loaf cutter soap making' },
+      { id: 'hanger-tool', name: 'Purpose-made smooth lye-safe hanger tool', searchTerm: 'soap making hanger swirl tool lye safe' },
+      { id: 'curing-rack', name: 'Nonreactive curing surface with airflow', searchTerm: 'nonreactive soap curing rack' },
+      { id: 'splash-goggles', name: 'Chemical splash goggles', searchTerm: 'chemical splash goggles sodium hydroxide' },
+      { id: 'chemical-gloves', name: 'Alkali-resistant gloves', searchTerm: 'alkali resistant gloves sodium hydroxide' },
+      { id: 'protective-clothing', name: 'Long sleeves, trousers, closed shoes, and apron', searchTerm: 'soap making protective apron long sleeve clothing' },
     ],
   },
 ];
