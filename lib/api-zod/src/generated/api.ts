@@ -9,6 +9,30 @@ import * as zod from 'zod';
 
 
 /**
+ * @summary Get the total number of successful calculator validations
+ */
+export const getCalculatorUsageResponseCountMin = 0;
+
+
+
+export const GetCalculatorUsageResponse = zod.object({
+  "count": zod.int().min(getCalculatorUsageResponseCountMin)
+})
+
+
+/**
+ * @summary Record a successful calculator validation
+ */
+export const recordCalculatorUsageResponseCountMin = 0;
+
+
+
+export const RecordCalculatorUsageResponse = zod.object({
+  "count": zod.int().min(recordCalculatorUsageResponseCountMin)
+})
+
+
+/**
  * @summary List manually curated starter-guide product links
  */
 export const listStarterGuideProductsResponseProductsItemTitleMax = 160;

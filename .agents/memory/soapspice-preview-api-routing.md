@@ -27,6 +27,12 @@ For any remaining backend-specific preview tests, use Replit's artifact proxy ra
 
 **How to apply:** Keep API-specific checks separate from the public static-site checks.
 
+The calculator-use counter is Replit-preview-only; it records successful validations through the existing API and database. Hostinger remains static and does not receive this counter.
+
+**Why:** The user chose preview-only counting rather than adding a separately hosted API for the public site.
+
+**How to apply:** Do not claim the Hostinger site has a shared persistent count unless the user approves and configures a backend there.
+
 A push to GitHub `main` does not by itself confirm that Hostinger has rebuilt the public site.
 
 **Why:** After a successful source push, the new recipe route still returned 404 and Hostinger served an older build.

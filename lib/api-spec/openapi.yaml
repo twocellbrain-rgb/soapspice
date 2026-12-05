@@ -21,6 +21,27 @@ tags:
   - name: calculator products
     description: Public ingredient-matched product recommendations managed by staff
 paths:
+  /calculator-usage:
+    get:
+      operationId: getCalculatorUsage
+      tags: [calculator usage]
+      summary: Get the total number of successful calculator validations
+      responses:
+        "200":
+          description: Aggregate calculator validation count
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/CalculatorUsage" }
+    post:
+      operationId: recordCalculatorUsage
+      tags: [calculator usage]
+      summary: Record a successful calculator validation
+      responses:
+        "200":
+          description: Updated aggregate calculator validation count
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/CalculatorUsage" }
   /starter-guide-products:
     get:
       operationId: listStarterGuideProducts
@@ -702,6 +723,12 @@ components:
           type: string
       required:
         - status
+    CalculatorUsage:
+      type: object
+      additionalProperties: false
+      properties:
+        count: { type: integer, minimum: 0 }
+      required: [count]
     Ingredient:
       type: object
       properties:

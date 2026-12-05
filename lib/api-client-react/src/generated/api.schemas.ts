@@ -458,6 +458,11 @@ export interface HealthStatus {
   status: string;
 }
 
+export interface CalculatorUsage {
+  /** @minimum 0 */
+  count: number;
+}
+
 export type IngredientCategory = typeof IngredientCategory[keyof typeof IngredientCategory];
 
 

@@ -1,7 +1,12 @@
 import { type ReactNode, useEffect, useMemo, useRef, useState } from 'react';
 import { CALCULATOR_PATH, readCalculatorDraft, RESULTS_PATH, writeCalculatorDraft, type CalculatorDraft } from '@/lib/calculator-draft';
 import { ResultsHeader, ResultsRecovery } from '@/components/CalculatorResultsChrome';
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { QueryClient, QueryClientProvider, useQueryClient } from '@tanstack/react-query';
+import {
+  getGetCalculatorUsageQueryKey,
+  useGetCalculatorUsage,
+  useRecordCalculatorUsage,
+} from '@workspace/api-client-react';
 import {
   ArrowRight,
   BookOpen,
@@ -17,6 +22,7 @@ import {
   ShieldCheck,
   Sparkles,
   Trash2,
+  UsersRound,
   X,
 } from 'lucide-react';
 import { Link, Route, Switch, Router as WouterRouter, useLocation, useParams } from 'wouter';
@@ -324,6 +330,23 @@ function IngredientDetailPage() {
 function CalculatorPage({ mode = 'edit' }: { mode?: 'edit' | 'results' }) {
   const ingredients = bundledIngredientCatalog;
   const [, setLocation] = useLocation();
+  const queryClient = useQueryClient();
+  const calculatorUsage = useGetCalculatorUsage({
+    query: {
+      queryKey: getGetCalculatorUsageQueryKey(),
+      enabled: mode === 'edit',
+      refetchOnMount: 'always',
+      refetchOnWindowFocus: true,
+      retry: 1,
+    },
+  });
+  const recordCalculatorUsage = useRecordCalculatorUsage({
+    mutation: {
+      onSuccess: (updatedCount) => {
+        queryClient.setQueryData(getGetCalculatorUsageQueryKey(), updatedCount);
+      },
+    },
+  });
   const [draft] = useState(readCalculatorDraft);
   const seeded = useRef(false);
   const [superfat, setSuperfat] = useState(draft?.superfat ?? 5);
@@ -488,6 +511,9 @@ function CalculatorPage({ mode = 'edit' }: { mode?: 'edit' | 'results' }) {
         setSaveFeedback('Could not open results because browser session storage is unavailable. Allow site storage and validate again. Your inputs are still here.');
         return;
       }
+      // Recording is deliberately non-blocking: a counter outage must never
+      // prevent the calculator from opening valid results.
+      recordCalculatorUsage.mutate();
       setLocation(RESULTS_PATH);
     }
   };
@@ -672,6 +698,21 @@ function CalculatorPage({ mode = 'edit' }: { mode?: 'edit' | 'results' }) {
           </ol>
         </nav>
         <div className="space-y-6">
+          <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[hsl(var(--primary)/.18)] bg-white px-5 py-4 shadow-card" data-testid="calculator-usage-counter" aria-live="polite">
+            <div className="flex items-center gap-3">
+              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[hsl(var(--primary)/.1)] text-[hsl(var(--primary))]"><UsersRound size={19} aria-hidden="true" /></span>
+              <div>
+                <p className="text-sm font-bold text-[hsl(var(--foreground))]">SoapSpice calculator activity</p>
+                <p className="text-xs text-[hsl(var(--muted-foreground))]">Counts successful formula checks, not unique people.</p>
+              </div>
+            </div>
+            <div className="flex items-center gap-3">
+              <strong className="font-data text-2xl text-[hsl(var(--primary))]" data-testid="calculator-usage-count">
+                {calculatorUsage.data?.count.toLocaleString() ?? (calculatorUsage.isPending ? '…' : calculatorUsage.isError ? 'Unavailable' : '—')}
+              </strong>
+              {calculatorUsage.isError && <button type="button" onClick={() => void calculatorUsage.refetch()} className="text-xs font-bold text-[hsl(var(--primary))] underline underline-offset-2">Retry</button>}
+            </div>
+          </div>
           <div id="calculator-step-oils" className="print-card scroll-mt-32 rounded-3xl border border-[hsl(var(--border))] bg-white p-5 shadow-card sm:p-7">
             <div className="flex flex-col justify-between gap-4 border-b border-[hsl(var(--border))] pb-6 sm:flex-row sm:items-start"><div><p className="text-xs font-bold uppercase tracking-[.16em] text-[hsl(var(--primary))]">Step 01</p><h2 className="mt-2 font-display text-3xl">Choose your ingredients</h2><p className="mt-1 text-sm text-[hsl(var(--muted-foreground))]">Enter the weight of each oil in grams or ounces. Their sum determines the formula size, NaOH, and liquid.</p></div><div className="flex items-center gap-2"><select aria-label="Add an ingredient" value={selectedId} onChange={(event) => setSelectedId(event.target.value)} className="h-11 max-w-[190px] rounded-full border border-[hsl(var(--input))] bg-[hsl(var(--background))] px-4 text-sm outline-none focus:ring-2 focus:ring-[hsl(var(--primary))]" data-testid="select-add-ingredient"><option value="">Add an ingredient</option>{available.map((ingredient) => <option key={ingredient.id} value={ingredient.id}>{ingredient.name}</option>)}</select><button type="button" onClick={addOil} disabled={!selectedId} className={`${buttonPrimary} h-11 px-4`} data-testid="button-add-ingredient"><Plus size={17} /> Add</button></div></div>
             {ingredients.length > 0 && <div className="pt-6">
