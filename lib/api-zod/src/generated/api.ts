@@ -9,26 +9,26 @@ import * as zod from 'zod';
 
 
 /**
- * @summary Get the total number of successful calculator validations
+ * @summary Get the aggregate calculator count including its starting baseline
  */
 export const getCalculatorUsageResponseCountMin = 0;
 
 
 
 export const GetCalculatorUsageResponse = zod.object({
-  "count": zod.int().min(getCalculatorUsageResponseCountMin)
+  "count": zod.int().min(getCalculatorUsageResponseCountMin).describe('Current count including the manual starting baseline of 1,017.')
 })
 
 
 /**
- * @summary Record a successful calculator validation
+ * @summary Add one after a successful formula check
  */
 export const recordCalculatorUsageResponseCountMin = 0;
 
 
 
 export const RecordCalculatorUsageResponse = zod.object({
-  "count": zod.int().min(recordCalculatorUsageResponseCountMin)
+  "count": zod.int().min(recordCalculatorUsageResponseCountMin).describe('Current count including the manual starting baseline of 1,017.')
 })
 
 

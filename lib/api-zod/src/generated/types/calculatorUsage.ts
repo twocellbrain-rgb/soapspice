@@ -7,6 +7,9 @@
  */
 
 export interface CalculatorUsage {
-  /** @minimum 0 */
+  /**
+     * Current count including the manual starting baseline of 1,017.
+     * @minimum 0
+     */
   count: number;
 }

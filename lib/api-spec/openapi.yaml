@@ -25,7 +25,7 @@ paths:
     get:
       operationId: getCalculatorUsage
       tags: [calculator usage]
-      summary: Get the total number of successful calculator validations
+      summary: Get the aggregate calculator count including its starting baseline
       responses:
         "200":
           description: Aggregate calculator validation count
@@ -35,7 +35,7 @@ paths:
     post:
       operationId: recordCalculatorUsage
       tags: [calculator usage]
-      summary: Record a successful calculator validation
+      summary: Add one after a successful formula check
       responses:
         "200":
           description: Updated aggregate calculator validation count
@@ -727,7 +727,10 @@ components:
       type: object
       additionalProperties: false
       properties:
-        count: { type: integer, minimum: 0 }
+        count:
+          type: integer
+          minimum: 0
+          description: Current count including the manual starting baseline of 1,017.
       required: [count]
     Ingredient:
       type: object

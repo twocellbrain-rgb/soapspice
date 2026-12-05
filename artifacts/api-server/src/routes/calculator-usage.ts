@@ -5,6 +5,7 @@ import { GetCalculatorUsageResponse, RecordCalculatorUsageResponse } from "@work
 
 const router: IRouter = Router();
 const CALCULATOR_ID = "cold-process-soap";
+const STARTING_BASELINE = 1017;
 
 router.get("/calculator-usage", async (_req, res): Promise<void> => {
   const [usage] = await db
@@ -13,13 +14,13 @@ router.get("/calculator-usage", async (_req, res): Promise<void> => {
     .where(eq(calculatorUsageTable.id, CALCULATOR_ID))
     .limit(1);
 
-  res.json(GetCalculatorUsageResponse.parse({ count: usage?.count ?? 0 }));
+  res.json(GetCalculatorUsageResponse.parse({ count: usage?.count ?? STARTING_BASELINE }));
 });
 
 router.post("/calculator-usage", async (_req, res): Promise<void> => {
   const [usage] = await db
     .insert(calculatorUsageTable)
-    .values({ id: CALCULATOR_ID, count: 1 })
+    .values({ id: CALCULATOR_ID, count: STARTING_BASELINE + 1 })
     .onConflictDoUpdate({
       target: calculatorUsageTable.id,
       set: { count: sql`${calculatorUsageTable.count} + 1` },

@@ -703,7 +703,7 @@ function CalculatorPage({ mode = 'edit' }: { mode?: 'edit' | 'results' }) {
               <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[hsl(var(--primary)/.1)] text-[hsl(var(--primary))]"><UsersRound size={19} aria-hidden="true" /></span>
               <div>
                 <p className="text-sm font-bold text-[hsl(var(--foreground))]">SoapSpice calculator activity</p>
-                <p className="text-xs text-[hsl(var(--muted-foreground))]">Counts successful formula checks, not unique people.</p>
+                <p className="text-xs text-[hsl(var(--muted-foreground))]">Manual starting baseline: 1,017; each successful formula check adds one.</p>
               </div>
             </div>
             <div className="flex items-center gap-3">

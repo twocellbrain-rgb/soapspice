@@ -80,7 +80,7 @@ export const getGetCalculatorUsageUrl = () => {
 }
 
 /**
- * @summary Get the total number of successful calculator validations
+ * @summary Get the aggregate calculator count including its starting baseline
  */
 export const getCalculatorUsage = async ( options?: Parameters<typeof customFetch>[1]): Promise<CalculatorUsage> => {
 
@@ -127,7 +127,7 @@ export type GetCalculatorUsageQueryError = ErrorType<unknown>
 
 
 /**
- * @summary Get the total number of successful calculator validations
+ * @summary Get the aggregate calculator count including its starting baseline
  */
 
 export function useGetCalculatorUsage<TData = Awaited<ReturnType<typeof getCalculatorUsage>>, TError = ErrorType<unknown>>(
@@ -157,7 +157,7 @@ export const getRecordCalculatorUsageUrl = () => {
 }
 
 /**
- * @summary Record a successful calculator validation
+ * @summary Add one after a successful formula check
  */
 export const recordCalculatorUsage = async ( options?: Parameters<typeof customFetch>[1]): Promise<CalculatorUsage> => {
 
@@ -209,7 +209,7 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
 
     /**
- * @summary Record a successful calculator validation
+ * @summary Add one after a successful formula check
  */
 export const useRecordCalculatorUsage = <TError = ErrorType<unknown>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof recordCalculatorUsage>>, TError,void, TContext>, request?: SecondParameter<typeof customFetch>}
