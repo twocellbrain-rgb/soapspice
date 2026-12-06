@@ -68,6 +68,58 @@ export type PublishedSoapmakingPost = {
   }>;
 };
 
+const soapmakingEssentialsImages = {
+  cover: {
+    src: '/images/soapmaking-essentials-cover.jpeg',
+    alt: 'Soapmaking scale, protective gloves, safety goggles, tools, recipe notes, and finished bars arranged on a worktop',
+    width: 1536,
+    height: 1024,
+    caption: 'A prepared workspace supports careful formulation, weighing, handling, and curing.',
+  },
+  calculator: {
+    src: '/images/soapmaking-essentials-calculator.jpeg',
+    alt: 'A soapmaker reviewing a formula beside measured oils, small weighing cups, and a written batch record',
+    width: 1536,
+    height: 1024,
+    caption: 'Review the exact oil identities, weights, alkali, and calculator settings before weighing.',
+  },
+  scale: {
+    src: '/images/soapmaking-essentials-scale.jpeg',
+    alt: 'A gloved soapmaker weighing a container of oils on a digital scale',
+    width: 1536,
+    height: 1024,
+    caption: 'Tare the empty vessel, add ingredients slowly, and record the settled mass.',
+  },
+  ppe: {
+    src: '/images/soapmaking-essentials-ppe.jpeg',
+    alt: 'A soapmaker wearing splash goggles, chemical-resistant gloves, long sleeves, and an apron',
+    width: 1536,
+    height: 1024,
+    caption: 'Use eye, hand, and skin protection suited to the actual chemical and work conditions.',
+  },
+  lyeHandling: {
+    src: '/images/soapmaking-essentials-lye-handling.jpeg',
+    alt: 'A gloved maker slowly adding measured sodium hydroxide to water in a compatible pitcher',
+    width: 1536,
+    height: 1024,
+    caption: 'Add sodium hydroxide to water slowly in a stable, compatible vessel—never water to dry alkali.',
+  },
+  tools: {
+    src: '/images/soapmaking-essentials-tools.jpeg',
+    alt: 'Dedicated soapmaking tools including a stainless-steel pot, compatible pitcher, scale, goggles, gloves, spatulas, blender, and supported mold',
+    width: 1536,
+    height: 1024,
+    caption: 'Prepare dedicated, compatible tools and a supported mold before mixing begins.',
+  },
+  curing: {
+    src: '/images/soapmaking-essentials-curing.jpeg',
+    alt: 'Finished soap bars spaced apart on an open rack to allow air circulation during curing',
+    width: 1536,
+    height: 1024,
+    caption: 'Leave space around curing bars so air can circulate over their surfaces.',
+  },
+};
+
 const freshStartSageImages = {
   cover: {
     src: '/images/fresh-start-sage-swirl-cover.jpg',
@@ -4952,6 +5004,204 @@ export const publishedSoapmakingPosts: PublishedSoapmakingPost[] = [
       { id: 'splash-goggles', name: 'Chemical splash goggles', searchTerm: 'chemical splash goggles sodium hydroxide' },
       { id: 'chemical-gloves', name: 'Alkali-resistant gloves', searchTerm: 'alkali resistant gloves sodium hydroxide' },
       { id: 'protective-clothing', name: 'Long sleeves, trousers, closed shoes, and apron', searchTerm: 'soap making protective apron long sleeve clothing' },
+    ],
+  },
+  {
+    slug: 'soapmaking-essentials-calculator-safety-curing',
+    title: 'Soapmaking Essentials: Calculator, Scale, Safety & Curing',
+    seoTitle: 'Soapmaking Essentials: Calculator & Safety | SoapSpice',
+    seoDescription: 'Learn how soap calculators, accurate scales, protective gear, lye-safe tools, curing, and batch records work together in cold-process soapmaking.',
+    kind: 'article',
+    collection: 'SoapSpice 2027 Recipes',
+    excerpt: 'A practical guide to the safeguards behind a more controlled cold-process batch: formula checks, accurate weighing, protective equipment, compatible tools, patient curing, and clear records.',
+    publishedAt: '2026-12-06',
+    author: 'SoapSpice',
+    image: soapmakingEssentialsImages.cover,
+    body: [
+      {
+        heading: 'The foundations behind a dependable batch',
+        paragraphs: [
+          'Colorful swirls may catch the eye, but a dependable bar begins before the first pour. Cold-process soapmaking combines recipe calculation, a chemical reaction, careful weighing, and controlled handling. A photograph cannot show whether those foundations were correct.',
+          'This SoapSpice guide explains what the main safeguards do, what they cannot do, and how they fit together. It is an educational guide—not a complete soap recipe, a substitute for a product safety data sheet, or a certification that any formula or batch is safe.',
+        ],
+        table: {
+          caption: 'What each safeguard controls—and what it cannot guarantee',
+          headers: ['Essential', 'What it helps control', 'What it cannot do'],
+          rows: [
+            ['Soap calculator', 'Estimated alkali and liquid from the selected oils and settings.', 'Catch a wrong oil selection, prove weighing was correct, or certify a batch.'],
+            ['Digital scale', 'The actual ingredient mass added to the batch.', 'Choose a suitable formula or repair a calculation error.'],
+            ['Gloves and goggles', 'Reduce skin and eye exposure during handling.', 'Make splashes, incompatible containers, or unsafe practices acceptable.'],
+            ['Suitable tools', 'Contain hot alkaline liquid and support controlled mixing.', 'Prevent every spill or replace suitable protective equipment.'],
+            ['Temperature and observation', 'Track melting, batter consistency, and working conditions.', 'Prove saponification is complete or soap is safe.'],
+            ['Curing and airflow', 'Support water loss and development of bar performance.', 'Fix excess alkali, missing ingredients, or a separated batch.'],
+            ['Batch record', 'Preserve intended amounts, actual weights, and observations.', 'Replace accurate measuring or a proper finished-batch assessment.'],
+          ],
+        },
+        bullets: [
+          'Work in order: verify the formula, prepare the workspace, put on protective gear, weigh and check, mix carefully, allow the loaf to set, cut when appropriate, cure, then assess.',
+          'An accurately calculated recipe can still be made incorrectly if the scale is in the wrong unit. Good weighing cannot rescue a formula that identifies the wrong oil.',
+          'Goggles reduce exposure if a splash occurs; preventing splashes and following the product safety data sheet still matter.',
+        ],
+      },
+      {
+        heading: 'Check the chemistry in the soap calculator',
+        paragraphs: [
+          'Different fats require different alkali amounts. A calculator uses saponification values—often called SAP values—to estimate the sodium hydroxide (NaOH) requirement. Replacing coconut oil with olive oil changes the formula even when the weight stays the same.',
+          'For a typical solid bar, select NaOH rather than potassium hydroxide (KOH), which is used for many liquid-soap formulas. Choose the exact oil types and weights, units, superfat or lye discount, and water method. Check the calculator’s purity assumption against the actual alkali product.',
+          'A 5% lye discount does not mean a finished bar is laboratory-confirmed to contain exactly 5% free oil. SAP references and ingredient composition vary, and the setting does not excuse weighing errors. Recalculate whenever an oil identity, weight, batch size, alkali type, purity assumption, superfat, or water setting changes.',
+        ],
+        images: [soapmakingEssentialsImages.calculator],
+        table: {
+          caption: 'Calculator settings that are easy to confuse',
+          headers: ['Setting', 'Meaning', 'Practical check'],
+          rows: [
+            ['Oil weight', 'Mass of fats before alkali, water, and additives.', '500 g of oils does not mean 500 g of finished soap.'],
+            ['Lye concentration', 'NaOH divided by NaOH plus water, expressed as a percentage.', 'Higher concentration means less water for the same NaOH amount.'],
+            ['Water as a percentage of oils', 'Water mass relative to oil mass.', 'This uses a different denominator than lye concentration.'],
+            ['Water-to-lye ratio', 'Water mass divided by alkali mass.', 'A 2:1 ratio means twice as much water as alkali, not oil.'],
+            ['Purity', 'Assumed active alkali fraction in the product.', 'Check supplier specifications; do not adjust the amount twice.'],
+            ['Fragrance allowance', 'Product-specific use guidance and formulation.', 'A lye calculator alone does not establish fragrance safety.'],
+          ],
+        },
+        bullets: [
+          'Math illustration only—not a recipe: if an independently verified formula required 70 g NaOH at 33% lye concentration, water would be 70 × (1 − 0.33) ÷ 0.33 = about 142.1 g.',
+          'For comparison, 33% water as a percentage of 500 g oils is 165 g. The same percentage describes two different settings.',
+          'If calculators disagree, compare oil entries, SAP tables, alkali-purity assumptions, water methods, and rounding. Do not average outputs or automatically choose the larger number.',
+          'For fragranced rinse-off soap, check the exact product’s supplier directions and relevant IFRA Category 9 documentation. A percentage of finished product is not automatically a percentage of oils.',
+        ],
+      },
+      {
+        heading: 'Weigh by mass and check every amount',
+        paragraphs: [
+          'Soapmaking formulas use mass, not cups or fluid ounces. Liquids have different densities, and spoonfuls of pellets vary. A scale connects the written formula to the amounts that actually enter the pot.',
+          'Set a dry scale on a level, solid worktop, choose the intended unit, check the battery, and confirm the scale can support the vessel plus ingredient load. Follow the manufacturer’s instructions for checking its performance; a bowl of water is not a calibration standard.',
+        ],
+        images: [soapmakingEssentialsImages.scale],
+        steps: [
+          'Read the ingredient name and unit on the formula, then confirm the identity on the actual container.',
+          'Place the correct empty vessel on the scale and press tare. Wait for the display to settle at zero.',
+          'Add the ingredient slowly, wait for a stable reading, and record the actual weight.',
+          'Compare the written amount with the formula before combining ingredients. Weigh separately where practical so a mistake is easier to catch.',
+        ],
+        bullets: [
+          'Display resolution is not the same as accuracy. A scale that shows 0.1 g is not automatically accurate to 0.1 g; choose equipment suited to the smallest important amount.',
+          'Watch for wrong units, auto-shutoff, overload, an unstable table, a vessel touching a wall, or a cord pulling on the platform. Keep the scale clean and dry.',
+          'If excess oil remains in a separate clean cup, correct it before mixing. If the wrong amount has entered a mixed oil blend, pause and recalculate from reliable actual weights before adding alkali.',
+          'Never guess how much to remove from a mixed lye solution. If you are unsure what entered the batch, stop, keep others away, and seek experienced help rather than adding ingredients by appearance.',
+        ],
+      },
+      {
+        heading: 'Protect eyes, hands, and covered skin',
+        paragraphs: [
+          'Use chemical splash goggles that fit around the eyes and are appropriate for the hazard. Ordinary glasses and open safety glasses leave gaps. A face shield can add protection but does not replace goggles.',
+          'Choose gloves whose manufacturer rates the material and thickness for sodium hydroxide at the working concentration, temperature, and exposure conditions. Inspect them before use and replace damaged or contaminated gloves. Do not assume every thin disposable glove is suitable.',
+          'Cover arms, legs, and feet. Overlap glove cuffs and sleeves, tie back hair, and remove dangling accessories. An apron protects clothing but does not protect uncovered arms. Keep contaminated gloves away from phones, faces, and door handles.',
+        ],
+        images: [soapmakingEssentialsImages.ppe],
+        bullets: [
+          'Keep suitable goggles and gloves on while handling dry alkali, hot solution, raw batter, and tool residue.',
+          'A calm-looking pot is not proof that it is safe to remove protective gear.',
+          'Keep children, pets, food, drinks, and interruptions out of the work area.',
+        ],
+      },
+      {
+        heading: 'Handle sodium hydroxide with a planned setup',
+        paragraphs: [
+          'Dissolving NaOH releases heat. Add the measured dry alkali slowly into water while gently stirring; never pour water onto dry NaOH. Keep your face back, avoid breathing dust or mist, and allow the solution to cool in a stable, ventilated, restricted-access place. Do not improvise with a tightly sealed hot container.',
+          'Use a vessel specifically compatible with hot alkali at the intended concentration, such as suitable stainless steel or heat-rated lye-resistant plastic. Do not use aluminum. Household glass can fail and release hot caustic liquid; a recycling code alone does not establish heat or chemical compatibility.',
+          'Keep dry alkali in its original, labeled, compatible container, tightly closed and secured away from moisture and incompatible materials. Keep water for immediate flushing accessible and follow the product safety data sheet and local emergency guidance.',
+        ],
+        images: [soapmakingEssentialsImages.lyeHandling],
+        bullets: [
+          'Plan ventilation that carries emissions away without blowing dry alkali or dust around. Follow the safety data sheet for respiratory protection; a cloth or simple dust mask is not a substitute for effective exposure control.',
+          'If skin or eye exposure occurs, begin flushing immediately with plenty of running water, remove contaminated clothing carefully, and seek urgent medical assistance. Do not delay help to search online.',
+          'Do not use vinegar or another chemical to neutralize skin or eyes. For ingestion, do not induce vomiting; seek immediate medical guidance.',
+          'The source guide cites ATSDR guidance of at least 15 minutes of skin flushing and 30 minutes for eyes. Continue irrigation as directed during medical care and do not delay emergency assistance to complete a timer.',
+        ],
+      },
+      {
+        heading: 'Choose dedicated tools and observe temperature',
+        paragraphs: [
+          'Use soap-dedicated equipment and check it before every batch. Stainless steel and suitable heat-rated, alkali-compatible plastic are common choices for the relevant tasks; follow each tool manufacturer’s compatibility guidance. Worn seals, crevices, and porous materials can retain residue.',
+          'Fully melt hard fats and follow the temperature range for the actual formula. A cool mixture can thicken when fats solidify—sometimes called false trace—while warm conditions or an accelerating fragrance may shorten working time. Temperature is a process observation, not a soap-safety test.',
+          'For an immersion blender, release trapped air before switching it on, keep the bell submerged, and alternate short pulses with hand stirring. Stop at the emulsion or trace needed for the design; blending longer can leave no time for controlled pouring.',
+          'Support flexible silicone molds so their sides do not bow. Put the mold level on a tray before pouring, leave headroom, and follow the recipe’s setting and insulation guidance. Heavy insulation is not automatically appropriate in a warm room.',
+        ],
+        images: [soapmakingEssentialsImages.tools],
+      },
+      {
+        heading: 'Treat curing and records as part of the process',
+        paragraphs: [
+          'A loaf may be firm enough to unmold while the bars still contain substantial water. Saponification and curing overlap, but they are not the same stage. Curing allows water loss and continued changes in bar structure and performance.',
+          'Many cold-process formulas are given about 4–6 weeks in a dry, airy place; actual needs depend on oils, water, bar size, and environment. Some olive-rich formulas benefit from longer. Follow the recipe and observations rather than relying on a universal countdown.',
+          'Space bars apart on a clean, nonreactive surface and avoid direct sun, heaters, damp towels, and bathroom splash. In humid conditions, choose a drier room with gentle airflow; a fan or dehumidifier can help manage conditions but cannot guarantee a shorter cure.',
+        ],
+        images: [soapmakingEssentialsImages.curing],
+        bullets: [
+          'Record the formula, ingredient identities and lots, NaOH purity assumption, actual weights, temperatures, fragrance product and amount, batch date, cut date, and cure observations.',
+          'Track whether bars become firmer and whether weight loss slows, using the same scale consistently. These observations are useful records, not proof that excess alkali is absent.',
+          'Do not rely on pH strips alone to establish that a batch is correctly formulated or free of harmful alkali pockets. Never taste fresh soap or use a tongue test.',
+        ],
+        table: {
+          caption: 'Shortcuts that do not confirm a safe, finished bar',
+          headers: ['Shortcut', 'Why it is unreliable'],
+          rows: [
+            ['“It looks hard, so it is ready.”', 'Hardness alone says little about formula accuracy or complete cure.'],
+            ['“I will add extra fragrance for a stronger scent.”', 'Fragrance limits are product-specific and may be exceeded.'],
+            ['“I used fewer oils, so I used the same lye.”', 'Alkali need depends on oil identities and weights, not the number of oils.'],
+            ['“The batter looks smooth, so the calculation must be right.”', 'Appearance cannot confirm ingredient balance.'],
+            ['“More curing fixes any mistake.”', 'Cure develops a correctly made bar; it does not undo every chemical or measurement error.'],
+          ],
+        },
+      },
+      {
+        heading: 'Use a final checklist before and after the batch',
+        paragraphs: [
+          'Before opening the alkali container, confirm the exact formula and units; review the calculator settings and product purity; check the scale; prepare and label compatible vessels; inspect gloves and goggles; cover exposed skin; plan ventilation and flushing access; support the mold; exclude children and pets; and have the formula and safety data sheet nearby.',
+          'During cleanup, keep suitable gloves and goggles on around raw residue. Secure tools so nobody mistakes them for food equipment, and follow supplier and local disposal guidance. Do not send concentrated alkali or large quantities of raw batter down a drain or mix residues with household cleaners.',
+          'Before packaging, review the batch record, appearance, and an appropriate cure. Keep a suspicious batch separate. Unexplained leaking liquid, oily pockets, crystals, separation, or uncertain ingredient weights call for isolation and experienced assessment—not gifting. A longer wait does not automatically correct excess alkali or missing oil.',
+        ],
+        table: {
+          caption: 'Soapmaking essentials to prepare',
+          headers: ['Item', 'Selection or setup check'],
+          rows: [
+            ['Calculator and batch sheet', 'Record exact oils and alkali, units, purity, superfat, water method, and settings.'],
+            ['Digital scale', 'Capacity, resolution, and performance suit the actual quantities.'],
+            ['Splash goggles and chemical-resistant gloves', 'Fit and material are appropriate for the actual splash and NaOH exposure conditions.'],
+            ['Protective clothing', 'Long sleeves with protected wrists, long trousers, closed shoes, and an apron.'],
+            ['Compatible vessels and spatulas', 'Material and heat suitability confirmed; no aluminum; leave enough headroom.'],
+            ['Thermometer and immersion blender', 'Observe recipe-appropriate conditions and blend with the head submerged.'],
+            ['Supported mold and cutter', 'Level, stable mold; safe, straight cutting setup.'],
+            ['Curing surface and labels', 'Nonreactive support, airflow, space between bars, and batch identification.'],
+            ['Safety data sheet and flushing water', 'Supplier safety information available and emergency access planned.'],
+          ],
+        },
+        bullets: [
+          'Confidence comes from a repeatable process: calculation, reliable weighing, compatible tools, protective equipment, careful handling, adequate cure, and complete records work together.',
+          'This guide is not a complete chemical-handling or emergency-response manual. Follow the current safety data sheet for each actual product and obtain urgent medical help for exposure.',
+        ],
+      },
+    ],
+    ingredients: [
+      {
+        id: 'sodium-hydroxide',
+        name: 'Sodium hydroxide (NaOH)',
+        searchTerm: 'sodium hydroxide beads for cold process soap making',
+        note: 'This is an educational guide, not a batch formula. Verify the product purity and safety data sheet; plan compatible tools and protective equipment before purchase or handling.',
+      },
+    ],
+    equipment: [
+      { id: 'digital-scale', name: 'Digital scale suited to your batch', searchTerm: 'reliable digital gram scale for soap making' },
+      { id: 'chemical-splash-goggles', name: 'Chemical splash goggles', searchTerm: 'chemical splash goggles for sodium hydroxide handling' },
+      { id: 'chemical-gloves', name: 'Chemical-resistant gloves', searchTerm: 'chemical resistant gloves sodium hydroxide soap making' },
+      { id: 'protective-clothing', name: 'Long sleeves, trousers, closed shoes, and apron', searchTerm: 'protective clothing apron soap making' },
+      { id: 'lye-pitcher', name: 'Heat-rated, lye-compatible pitcher', searchTerm: 'heat resistant polypropylene lye pitcher soap making' },
+      { id: 'stainless-steel-pot', name: 'Stainless-steel mixing pot', searchTerm: 'stainless steel soap making pot' },
+      { id: 'thermometer', name: 'Thermometer', searchTerm: 'thermometer cold process soap making' },
+      { id: 'immersion-blender', name: 'Immersion blender', searchTerm: 'immersion blender cold process soap making' },
+      { id: 'supported-loaf-mold', name: 'Supported silicone loaf mold', searchTerm: 'supported silicone soap loaf mold' },
+      { id: 'soap-cutter', name: 'Soap cutter or smooth, straight blade', searchTerm: 'soap loaf cutter handmade soap' },
+      { id: 'curing-rack', name: 'Nonreactive curing rack', searchTerm: 'nonreactive curing rack for handmade soap bars' },
     ],
   },
 ];

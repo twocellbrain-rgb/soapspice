@@ -144,7 +144,7 @@ test('generated sitemap includes every indexable canonical page and excludes ses
   assert.equal(new Set(urls).size, urls.length);
   assert.equal(lastmods.length, urls.length);
   assert.ok(lastmods.every(date => /^\d{4}-\d{2}-\d{2}$/.test(date)));
-  assert.deepEqual([...new Set(lastmods)], ['2026-12-05'], 'keep sitemap dates aligned with the latest meaningful public content update');
+  assert.deepEqual([...new Set(lastmods)], ['2026-12-06'], 'keep sitemap dates aligned with the latest meaningful public content update');
   for (const route of staticPaths.filter(route => !indexablePaths.includes(route))) {
     assert.ok(!urls.includes(pageSeo(route).canonical), route);
   }
@@ -410,7 +410,7 @@ test('Caribbean sunset layered recipe is indexable and uses one Amazon article l
   assert.ok(article.indexOf('id="post-shopping"') > article.indexOf('</article>'));
   const schema = JSON.parse(article.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
   assert.ok(schema['@graph'].some(entity => entity['@type'] === 'Article' && entity.headline === post.title && entity.image === seo.image));
-  assert.ok(sitemapXml().includes('<lastmod>2026-12-05</lastmod>'));
+  assert.ok(sitemapXml().includes('<lastmod>2026-12-06</lastmod>'));
 
   const heroImage = await readFile(new URL('images/caribbean-sunset-layered-soap.jpg', output));
   assert.deepEqual([...heroImage.subarray(0, 3)], [0xff, 0xd8, 0xff]);
@@ -471,7 +471,7 @@ test('unscented oatmeal recipe is indexable and uses one Amazon article link', a
   }
 });
 
-test('soapmaking oils article hides Further reading and preserves its images and Amazon affiliate link', async () => {
+test('soapmaking oils article preserves its citations, images, and Amazon affiliate link', async () => {
   const post = publishedSoapmakingPosts.find(entry => entry.slug === 'soapmaking-oils-explained');
   assert.ok(post);
   const route = `/recipes/${post.slug}`;
@@ -500,8 +500,8 @@ test('soapmaking oils article hides Further reading and preserves its images and
   assert.ok(article.includes('69.52 g'));
   assert.ok(article.includes('160.63 g'));
   assert.ok(article.includes('Soap Queen’s beginner guide'));
-  assert.ok(!article.includes('data-testid="post-citations"'));
-  assert.ok(!article.includes('Further reading'));
+  assert.ok(article.includes('data-testid="post-citations"'));
+  assert.ok(article.includes('Further reading'));
   assert.equal((article.match(/data-testid="article-section-image"/g) ?? []).length, 5);
   assert.equal((article.match(/data-testid="link-amazon-article-shopping"/g) ?? []).length, 1);
   assert.ok(!article.includes('data-testid="link-amazon-ingredient-'));
@@ -2151,6 +2151,77 @@ test('Midnight Reset joins the 2027 collection with all PDF images, source formu
   assert.equal(new Set(images.map(image => image.src)).size, 8, 'every extracted PDF image should be used once');
   for (const image of images) {
     assert.ok(article.includes(`src="${image.src}"`), `Image should appear in the rendered recipe: ${image.src}`);
+    await readFile(new URL(`.${image.src}`, output));
+  }
+});
+
+test('Soapmaking Essentials joins the 2027 collection with all PDF images and relevant Amazon links', async () => {
+  const post = publishedSoapmakingPosts.find(entry => entry.slug === 'soapmaking-essentials-calculator-safety-curing');
+  assert.ok(post, 'the Soapmaking Essentials guide should be published');
+  assert.equal(post.kind, 'article');
+  assert.equal(post.collection, 'SoapSpice 2027 Recipes');
+  const route = `/recipes/${post.slug}`;
+  assert.ok(indexablePaths.includes(route));
+  assert.ok(staticPaths.includes(route));
+  assert.ok((await readFile(new URL('sitemap.xml', output), 'utf8')).includes(pageSeo(route).canonical));
+
+  const index = await htmlFor('/recipes');
+  assert.ok(index.includes('data-testid="post-collection-soapspice-2027-recipes"'));
+  assert.ok(index.includes(`href="${route}"`));
+
+  const article = await htmlFor(route);
+  const seo = pageSeo(route);
+  assert.equal(seo.title, 'Soapmaking Essentials: Calculator & Safety | SoapSpice');
+  assert.ok(seo.description.length >= 130 && seo.description.length <= 160);
+  assert.equal(seo.canonical, `https://soapspice.com${route}/`);
+  assert.equal(seo.image, 'https://soapspice.com/images/soapmaking-essentials-cover.jpeg');
+  for (const phrase of [
+    'SoapSpice 2027 Recipes',
+    'not a complete soap recipe',
+    'Sodium hydroxide (NaOH)',
+    'potassium hydroxide (KOH)',
+    'Water-to-lye ratio',
+    '70 × (1 − 0.33) ÷ 0.33',
+    'Tare the empty vessel',
+    'chemical splash goggles',
+    'never pour water onto dry NaOH',
+    'Do not use aluminum',
+    'Do not use vinegar or another chemical',
+    '4–6 weeks',
+    'Do not rely on pH strips alone',
+    'batch record',
+  ]) assert.ok(article.includes(phrase), `Soapmaking Essentials guidance missing: ${phrase}`);
+
+  assert.equal((article.match(/data-testid="link-amazon-article-shopping"/g) ?? []).length, 1);
+  assert.ok(article.includes('Find what you need at Amazon'));
+  assert.ok(article.includes('As an Amazon Associate I earn from qualifying purchases.'));
+  assert.ok(article.includes('Affiliate link'));
+  assert.ok(article.includes('tag=soapspice1-20'));
+  for (const specialLink of [
+    'https://link.amazon/B0auKg6My',
+    'https://link.amazon/B03TSUJhI',
+    'https://link.amazon/B0cE7Qk6r',
+    'https://link.amazon/B0a6mpTMx',
+  ]) assert.ok(article.includes(`href="${specialLink}"`), `Missing supplied Amazon Special Link: ${specialLink}`);
+
+  const schema = JSON.parse(article.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+  assert.ok(schema['@graph'].some(entity =>
+    entity['@type'] === 'Article'
+    && entity.headline === post.title
+    && entity.articleSection === 'SoapSpice 2027 Recipes'
+    && entity.image === seo.image
+  ));
+  const images = [
+    post.image,
+    ...post.body.flatMap(section => [
+      ...(section.images ?? []),
+      ...(section.steps ?? []).flatMap(step => typeof step === 'string' ? [] : step.images ?? []),
+    ]),
+  ];
+  assert.equal(images.length, 7, 'the cover and all six included PDF illustrations should be used');
+  assert.equal(new Set(images.map(image => image.src)).size, 7, 'each extracted PDF image should be used once');
+  for (const image of images) {
+    assert.ok(article.includes(`src="${image.src}"`), `Image should appear in the rendered guide: ${image.src}`);
     await readFile(new URL(`.${image.src}`, output));
   }
 });
