@@ -95,7 +95,7 @@ export default function PublishedRecipesIndexPage() {
                 </div>
                 <div className="scp-post-grid">
                   {collection.posts.map((post, index) => (
-                    <article className="scp-post-card" key={post.slug} style={{ animationDelay: `${Math.min(index * 55, 275)}ms` }} data-testid={`card-published-post-${post.slug}`}>
+                    <article className={`scp-post-card scp-post-card-${post.kind}`} key={post.slug} style={{ animationDelay: `${Math.min(index * 55, 275)}ms` }} data-testid={`card-published-post-${post.slug}`}>
                       <Link href={`/recipes/${post.slug}`} className="scp-post-card-link" data-testid={`link-published-post-${post.slug}`}>
                         <div className="scp-post-card-image">
                           {post.image ? (

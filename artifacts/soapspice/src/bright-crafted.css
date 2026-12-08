@@ -452,6 +452,10 @@
  .scp-post-card { display:grid; grid-template-columns:minmax(110px,.7fr) 1.3fr; }
  .scp-post-card-link { display:grid; grid-template-columns:minmax(110px,.7fr) 1.3fr; }
  .scp-post-card-image,.scp-post-card-image img,.scp-card-art { min-height:100%; height:100%; }
+ .scp-post-card-recipe { display:block; }
+ .scp-post-card-recipe .scp-post-card-link { display:flex; flex-direction:column; }
+ .scp-post-card-recipe .scp-post-card-image { width:100%; min-height:0; height:auto; aspect-ratio:16 / 10; background:#f3f4e9; }
+ .scp-post-card-recipe .scp-post-card-image img { width:100%; height:100%; min-height:0; object-fit:contain; object-position:center; }
  .scp-post-card-copy { padding:16px; }
  .scp-post-card-copy h3 { font-size:21px; }
  .scp-post-excerpt { font-size:11px; }
