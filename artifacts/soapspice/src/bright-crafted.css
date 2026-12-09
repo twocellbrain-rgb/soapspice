@@ -466,10 +466,96 @@
  .scp-article-figure { margin-top:25px; }
   .scp-article-layout { margin-top:39px; grid-template-columns:1fr; gap:30px; }
   .scp-article-layout > * { grid-column:1 !important; grid-row:auto !important; }
+  .scp-article-layout.has-recipe-formula .scp-recipe-formula { order:0; }
+  .scp-article-layout.has-recipe-formula .scp-article-body,
+  .scp-article-layout:not(.has-recipe-formula) .scp-article-body { order:1; }
+  .scp-article-layout.has-recipe-formula .scp-article-aside,
+  .scp-article-layout:not(.has-recipe-formula) .scp-article-aside { order:2; }
+  .scp-article-layout > * { min-width:0; width:100%; }
   .scp-article-layout.has-recipe-formula { row-gap:24px; }
   .scp-article-layout.has-recipe-formula .scp-recipe-formula { margin-bottom:0; }
+  .scp-article-figure,
+  .scp-step-image { max-width:100%; }
+  .scp-article-figure img,
+  .scp-step-image img { display:block; width:100%; max-width:100%; height:auto; object-fit:contain; }
   .scp-step-images.is-multi { width:min(100%,520px); grid-template-columns:minmax(0,1fr); }
   .scp-article-aside-shopping { position:static; max-height:none; overflow:visible; }
+  .scp-recipe-formula .scp-formula-table-wrap {
+    overflow:visible;
+    border:0;
+    background:transparent;
+  }
+  .scp-recipe-formula .scp-formula-table {
+    display:block;
+    width:100%;
+    min-width:0;
+    table-layout:auto;
+  }
+  .scp-recipe-formula .scp-formula-table caption {
+    padding:12px 0 9px;
+  }
+  .scp-recipe-formula .scp-formula-table thead {
+    position:absolute;
+    width:1px;
+    height:1px;
+    padding:0;
+    margin:-1px;
+    overflow:hidden;
+    clip:rect(0,0,0,0);
+    white-space:nowrap;
+    border:0;
+  }
+  .scp-recipe-formula .scp-formula-table tbody {
+    display:grid;
+    gap:9px;
+  }
+  .scp-recipe-formula .scp-formula-table tbody tr {
+    display:grid;
+    min-width:0;
+    padding:11px;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:9px;
+    border:1px solid #e4e7dc;
+    background:#fffdf7;
+  }
+  .scp-recipe-formula .scp-formula-table tbody th,
+  .scp-recipe-formula .scp-formula-table tbody td {
+    width:auto !important;
+    min-width:0;
+    padding:0;
+    border:0;
+    white-space:normal;
+  }
+  .scp-recipe-formula .scp-formula-table tbody td:nth-child(2),
+  .scp-recipe-formula .scp-formula-table tbody td:nth-child(3) { white-space:normal; }
+  .scp-recipe-formula .scp-formula-table tbody th {
+    grid-column:1 / -1;
+  }
+  .scp-formula-ingredient-title {
+    grid-template-columns:minmax(0,1fr) 104px;
+    gap:7px;
+  }
+  .scp-formula-ingredient-title .scp-ingredient-amazon-wrap { width:104px; }
+  .scp-recipe-formula .scp-formula-table tbody td {
+    display:flex;
+    flex-direction:column;
+    gap:3px;
+    color:#173d3c;
+    font-weight:700;
+  }
+  .scp-recipe-formula .scp-formula-table tbody td::before {
+    color:#698078;
+    content:attr(data-label);
+    font-family:'Space Mono',monospace;
+    font-size:9px;
+    font-weight:400;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+  }
+  .scp-recipe-formula .scp-formula-table tbody td:empty::after {
+    content:'—';
+    color:#718079;
+  }
   .scp-sidebar-products { grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; }
   .scp-sidebar-product { padding:11px; border:1px solid #d9e1d4; background:#fffdf7; }
   .scp-sidebar-product:last-child { grid-column:1 / -1; }
@@ -493,6 +579,7 @@
  .scp-article-aside { grid-template-columns:1fr; }
  .scp-aside-rule,.scp-aside-small { grid-column:1; grid-row:auto; }
  .scp-aside-small { margin-top:-8px; }
+  .scp-recipe-formula { padding:15px 13px; }
 }
 @media(prefers-reduced-motion:reduce) {
  .scp-page *, .scp-page *::before, .scp-page *::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; scroll-behavior:auto !important; transition-duration:.01ms !important; }

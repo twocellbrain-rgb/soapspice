@@ -298,8 +298,8 @@ export default function PublishedSoapmakingPostPage() {
                               </div>
                               {item.note && <small>{item.note}</small>}
                             </th>
-                            <td>{item.amount}</td>
-                            <td>{item.oilShare ?? '—'}</td>
+                            <td data-label="Amount">{item.amount}</td>
+                            <td data-label="Oil share">{item.oilShare ?? '—'}</td>
                           </tr>
                         ))}
                       </tbody>
