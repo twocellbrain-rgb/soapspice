@@ -2225,3 +2225,75 @@ test('Soapmaking Essentials joins the 2027 collection with all PDF images and re
     await readFile(new URL(`.${image.src}`, output));
   }
 });
+
+test('Spring Meadow Lavender joins the 2027 collection with its full formula, PDF art, and affiliate links', async () => {
+  const post = publishedSoapmakingPosts.find(entry => entry.slug === 'spring-meadow-lavender-swirl-soap-recipe');
+  assert.ok(post, 'the Spring Meadow recipe should be published');
+  assert.equal(post.kind, 'recipe');
+  assert.equal(post.collection, 'SoapSpice 2027 Recipes');
+  assert.equal(post.recipeDetails.oilWeight, '500 g');
+  assert.equal(post.recipeDetails.formula.length, 11);
+  const route = `/recipes/${post.slug}`;
+  assert.ok(indexablePaths.includes(route));
+  assert.ok(staticPaths.includes(route));
+  assert.ok((await readFile(new URL('sitemap.xml', output), 'utf8')).includes(pageSeo(route).canonical));
+
+  const index = await htmlFor('/recipes');
+  assert.ok(index.includes('data-testid="post-collection-soapspice-2027-recipes"'));
+  assert.ok(index.includes(`href="${route}"`));
+
+  const article = await htmlFor(route);
+  const seo = pageSeo(route);
+  assert.equal(seo.title, 'Lavender Swirl Soap Recipe (500 g) | SoapSpice');
+  assert.ok(seo.description.length >= 130 && seo.description.length <= 160);
+  assert.equal(seo.canonical, `https://soapspice.com${route}/`);
+  assert.equal(seo.image, 'https://soapspice.com/images/spring-meadow-lavender-cover.jpg');
+  for (const phrase of [
+    'SoapSpice 2027 Recipes',
+    '69.02 g NaOH',
+    '164.99 g water',
+    '15.95 g lavender fragrance',
+    'Reserve 12 g',
+    'one broad, relaxed sweep',
+    'Never pour water onto dry lye',
+    'IFRA Category 9',
+    '4–6 weeks',
+  ]) assert.ok(article.includes(phrase), `Spring Meadow recipe content missing: ${phrase}`);
+
+  assert.equal((article.match(new RegExp(`data-testid="link-amazon-formula-${post.slug}-\\d+"`, 'g')) ?? []).length, post.recipeDetails.formula.length);
+  assert.equal((article.match(/data-testid="link-amazon-article-shopping"/g) ?? []).length, 1);
+  assert.ok(article.includes('Find what you need at Amazon'));
+  assert.ok(article.includes('As an Amazon Associate I earn from qualifying purchases.'));
+  assert.ok(article.includes('Affiliate link'));
+  for (const specialLink of [
+    'https://link.amazon/B05XVs4dh',
+    'https://link.amazon/B0ftBOaqY',
+    'https://link.amazon/B0auKg6My',
+    'https://link.amazon/B02mN4Vg5',
+    'https://link.amazon/B0evx9jDG',
+    'https://link.amazon/B03TSUJhI',
+    'https://link.amazon/B0cE7Qk6r',
+    'https://link.amazon/B0a6mpTMx',
+  ]) assert.ok(article.includes(`href="${specialLink}"`), `Missing supplied Amazon Special Link: ${specialLink}`);
+
+  const schema = JSON.parse(article.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+  assert.ok(schema['@graph'].some(entity =>
+    entity['@type'] === 'Article'
+    && entity.headline === post.title
+    && entity.articleSection === 'SoapSpice 2027 Recipes'
+    && entity.image === seo.image
+  ));
+  const images = [
+    post.image,
+    ...post.body.flatMap(section => [
+      ...(section.images ?? []),
+      ...(section.steps ?? []).flatMap(step => typeof step === 'string' ? [] : step.images ?? []),
+    ]),
+  ];
+  assert.equal(images.length, 8, 'the cover and all seven process illustrations should be included');
+  assert.equal(new Set(images.map(image => image.src)).size, 8, 'every extracted PDF image should be used once');
+  for (const image of images) {
+    assert.ok(article.includes(`src="${image.src}"`), `Image should appear in the rendered recipe: ${image.src}`);
+    await readFile(new URL(`.${image.src}`, output));
+  }
+});

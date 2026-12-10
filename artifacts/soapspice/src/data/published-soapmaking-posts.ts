@@ -290,6 +290,65 @@ const midnightResetImages = {
   },
 } satisfies Record<string, PublishedSoapmakingImage>;
 
+const springMeadowLavenderImages = {
+  cover: {
+    src: '/images/spring-meadow-lavender-cover.jpg',
+    alt: 'Ivory cold-process soap bars with lavender, blush-pink, and sage-green swirl ribbons displayed on a pale tray',
+    width: 1536,
+    height: 1024,
+    caption: 'Spring Meadow combines an ivory base with lilac, blush, and sage ribbons; the pattern varies in every bar.',
+  },
+  prepare: {
+    src: '/images/spring-meadow-lavender-prepare.jpg',
+    alt: 'A gloved soapmaker carefully adding sodium hydroxide to water in a compatible pitcher',
+    width: 1536,
+    height: 1024,
+    caption: 'Add sodium hydroxide slowly to water in a stable, compatible vessel while wearing protective equipment.',
+  },
+  oilsAndColors: {
+    src: '/images/spring-meadow-lavender-oils-colors.jpg',
+    alt: 'Measured oils, melted coconut oil and shea butter, lavender fragrance, scale, and a supported soap mold arranged for batching',
+    width: 1536,
+    height: 1024,
+    caption: 'Measure the five oils and prepare the mold before combining the cooled lye solution and oils.',
+  },
+  divide: {
+    src: '/images/spring-meadow-lavender-divide.jpg',
+    alt: 'Cold-process soap batter separated into ivory, lilac, blush-pink, and sage-green pouring pitchers',
+    width: 1536,
+    height: 1024,
+    caption: 'Keep ivory as the largest portion and prepare three smaller pastel colors for the swirl.',
+  },
+  swirl: {
+    src: '/images/spring-meadow-lavender-swirl.jpg',
+    alt: 'A silicone spatula making one broad sweep through pastel soap batter in an ivory base',
+    width: 1536,
+    height: 1024,
+    caption: 'One relaxed sweep draws the separate color pools into ribbons without overmixing.',
+  },
+  pour: {
+    src: '/images/spring-meadow-lavender-pour.jpg',
+    alt: 'Pastel ivory, lilac, pink, and sage soap batter being poured in a controlled stream into a loaf mold',
+    width: 1536,
+    height: 1024,
+    caption: 'Pour steadily along the length of the supported mold to carry the ribbons through the loaf.',
+  },
+  cut: {
+    src: '/images/spring-meadow-lavender-cut.jpg',
+    alt: 'A soapmaker using a straight cutter to slice a firm pastel-swirl loaf into bars',
+    width: 1536,
+    height: 1024,
+    caption: 'Cut only once the loaf is firm enough to hold its shape; each slice reveals a different swirl.',
+  },
+  cure: {
+    src: '/images/spring-meadow-lavender-cure.jpg',
+    alt: 'A cured pastel-swirl soap bar on a draining dish with other bars spaced on a curing rack',
+    width: 1536,
+    height: 1024,
+    caption: 'Leave bars spaced in a dry, airy place for the full cure, then assess the batch before use or gifting.',
+  },
+} satisfies Record<string, PublishedSoapmakingImage>;
+
 // Add owner-written, reviewed content here. Rebuild and redeploy to publish.
 // Keep external-source posts to SoapSpice-written summaries and citations.
 export const publishedSoapmakingPosts: PublishedSoapmakingPost[] = [
@@ -5202,6 +5261,206 @@ export const publishedSoapmakingPosts: PublishedSoapmakingPost[] = [
       { id: 'supported-loaf-mold', name: 'Supported silicone loaf mold', searchTerm: 'supported silicone soap loaf mold' },
       { id: 'soap-cutter', name: 'Soap cutter or smooth, straight blade', searchTerm: 'soap loaf cutter handmade soap' },
       { id: 'curing-rack', name: 'Nonreactive curing rack', searchTerm: 'nonreactive curing rack for handmade soap bars' },
+    ],
+  },
+  {
+    slug: 'spring-meadow-lavender-swirl-soap-recipe',
+    title: 'Spring Meadow Lavender Swirl Cold Process Soap Recipe',
+    seoTitle: 'Lavender Swirl Soap Recipe (500 g) | SoapSpice',
+    seoDescription: 'Make a pastel lavender swirl cold-process soap with a 500 g oil recipe, illustrated in-the-pot technique, exact calculator amounts, and careful lye safety.',
+    kind: 'recipe',
+    collection: 'SoapSpice 2027 Recipes',
+    excerpt: 'Create ivory bars with lilac, blush, and sage ribbons using one gentle in-the-pot sweep. This illustrated 500 g cold-process recipe covers the formula, color portions, lye handling, cutting, and cure.',
+    publishedAt: '2026-12-10',
+    author: 'SoapSpice',
+    image: springMeadowLavenderImages.cover,
+    recipeDetails: {
+      yield: 'About 7–8 bars, depending on mold size and cut thickness',
+      oilWeight: '500 g',
+      superfat: '5%',
+      cure: '4–6 weeks or longer as needed',
+      scent: 'Lavender fragrance oil · 15.95 g calculator reference',
+      validationNote: 'The supplied PDF records 69.02 g NaOH, 164.99 g water, and 15.95 g lavender fragrance using its stated oil/SAP references, 5% superfat, and SoapSpice liquid estimate. The NaOH amount assumes 100% purity. Confirm exact oil variants, supplier SAP values, NaOH purity, the fragrance product, and its current IFRA Category 9 limit; recalculate before making. This is a planning formula, not a certified or physically tested batch.',
+      showIngredientAmazonLinks: true,
+      formula: [
+        { name: 'Olive oil', amount: '200 g', oilShare: '40%', amazonLink: 'https://link.amazon/B05XVs4dh' },
+        { name: 'Coconut oil (76°)', amount: '125 g', oilShare: '25%', amazonLink: 'https://link.amazon/B0ftBOaqY' },
+        { name: 'Shea butter', amount: '75 g', oilShare: '15%', amazonSearchTerm: 'shea butter for cold process soap making' },
+        { name: 'Rice bran oil, refined', amount: '75 g', oilShare: '15%', amazonSearchTerm: 'refined rice bran oil for cold process soap making' },
+        { name: 'Castor oil', amount: '25 g', oilShare: '5%', amazonSearchTerm: 'castor oil for cold process soap making' },
+        { name: 'Sodium hydroxide (NaOH)', amount: '69.02 g', note: 'Calculator reference at 5% superfat; assumes 100% NaOH purity.', amazonLink: 'https://link.amazon/B0auKg6My' },
+        { name: 'Distilled water', amount: '164.99 g', note: 'SoapSpice estimate based on 22% of the complete pre-saponification batch.', amazonSearchTerm: 'distilled water for cold process soap making' },
+        { name: 'Lavender fragrance oil', amount: '15.95 g', note: 'Use the exact documented product only after verifying its current supplier directions and IFRA Category 9 limit.', amazonLink: 'https://link.amazon/B02mN4Vg5' },
+        { name: 'Lilac mica', amount: '0.4 g', note: 'Use a colorant suitable for cold-process rinse-off soap and follow its supplier limit.', amazonLink: 'https://link.amazon/B0evx9jDG' },
+        { name: 'Blush-pink mica', amount: '0.3 g', note: 'Use a colorant suitable for cold-process rinse-off soap and follow its supplier limit.', amazonLink: 'https://link.amazon/B0evx9jDG' },
+        { name: 'Sage-green mica', amount: '0.2 g', note: 'Use a colorant suitable for cold-process rinse-off soap and follow its supplier limit.', amazonLink: 'https://link.amazon/B0evx9jDG' },
+      ],
+      notes: [
+        'Reserve 12 g from the measured 200 g olive oil for the three color dispersions: 4 g per color. This oil is part of the 200 g total, not extra.',
+        'The practical amounts in the PDF are rounded for scale readability: 69.0 g NaOH, 165.0 g water, and 15.9 g fragrance. Keep the exact calculator record and use a scale appropriate for the small mica amounts.',
+        'The colorant quantities are design starting points, not guaranteed shades. Check each product’s permitted rinse-off use rate; no dried buds, petals, glitter, sugar, or honey are required.',
+        'Fragrance limits apply to the finished consumer product. Do not assume a supplier percentage is based on oil weight, substitute a different fragrance, or add lavender essential oil on top.',
+        'The illustrated bars are a design reference. Color, scent, lather, working time, and cut patterns vary with the actual ingredients and process.',
+      ],
+    },
+    body: [
+      {
+        heading: 'A pastel spring swirl with an ivory base',
+        paragraphs: [
+          'Spring Meadow uses ivory as the background, lilac as the main accent, and smaller blush-pink and sage ribbons. Separate color pools and one broad spatula sweep create the in-the-pot swirl.',
+          'Coconut and castor oils are included for the lather profile, while olive oil, rice bran oil, and shea butter round out the blend. The illustrated design is a reference rather than a promise of identical colors, lather, or scent.',
+        ],
+      },
+      {
+        heading: 'Review the formula before weighing',
+        paragraphs: [
+          'The five base oils total 500 g: 200 g olive oil, 125 g coconut oil, 75 g shea butter, 75 g refined rice bran oil, and 25 g castor oil. The source guide records 5% superfat, 69.02 g NaOH, 164.99 g water, and 15.95 g lavender fragrance.',
+          'The listed NaOH assumes 100% sodium hydroxide purity and the source formula’s SAP references. Confirm the exact supplier variants and current SAP information, check the actual NaOH purity, then validate the complete formula in the calculator before making. If an input differs, use the recalculated NaOH and liquid amounts together.',
+        ],
+        bullets: [
+          'Weigh every ingredient by mass; do not substitute cups, spoons, or volume measures.',
+          'The water amount uses SoapSpice’s 22%-of-complete-batch estimate, which includes fragrance weight; it is not 22% of oil weight.',
+          'Use only the specific lavender fragrance that was documented, and verify current cold-process behavior and the supplier’s IFRA Category 9 guidance before using it.',
+        ],
+      },
+      {
+        heading: 'Prepare the mold, tools, and lye safely',
+        paragraphs: [
+          'Set a straight silicone loaf mold in a rigid support with at least 900 mL usable capacity and headroom. An inside size near 18 × 7 × 7 cm is a reference. Prepare a scale, thermometer, compatible lye vessel, stainless-steel mixing pot, immersion blender, four pouring pitchers, three small color cups, and silicone spatulas.',
+          'Wear chemical splash goggles, alkali-resistant gloves, long sleeves covering the wrists, long trousers, and closed shoes. Ventilate the work area, protect the surface, keep children and pets away, and use dedicated soapmaking tools. Do not use aluminum or household glass for hot lye mixing.',
+        ],
+        images: [springMeadowLavenderImages.prepare],
+        steps: [
+          'Weigh the calculator-confirmed water into a stable, heat-rated lye-compatible vessel. Weigh sodium hydroxide separately in a dry compatible container.',
+          'Slowly add the sodium hydroxide to the water while stirring gently. Never pour water onto dry lye. Let the hot solution cool safely in a ventilated, restricted-access place; do not seal it airtight while hot.',
+          'Follow the sodium hydroxide safety data sheet. For skin exposure, rinse immediately with plenty of running water; do not neutralize skin with vinegar. For eye exposure, irrigate immediately and seek urgent medical assistance.',
+        ],
+      },
+      {
+        heading: 'Melt the oils and prepare the three colors',
+        paragraphs: [
+          'Weigh the five oils separately. Keep the 12 g of reserved olive oil within the 200 g total; it will return through the color slurries.',
+        ],
+        images: [springMeadowLavenderImages.oilsAndColors],
+        steps: [
+          'Gently melt 125 g coconut oil and 75 g shea butter in the stainless-steel pot until fully liquid with no solid flecks.',
+          'Remove the pot from heat and mix in 188 g olive oil, 75 g refined rice bran oil, and 25 g castor oil. Keep the reserved 12 g olive oil aside.',
+          'In separate cups, disperse 0.4 g lilac mica in 4 g reserved olive oil, 0.3 g blush-pink mica in 4 g oil, and 0.2 g sage-green mica in the final 4 g oil. Stir each smooth and avoid airborne powder.',
+          'Weigh the exact lavender fragrance into a compatible cup. Set it beside the four pouring pitchers before mixing the lye solution with the oils.',
+        ],
+      },
+      {
+        heading: 'Emulsify and divide the batter',
+        paragraphs: [
+          'Let the oils and lye solution approach 38–43°C (100–109°F), while keeping the hard fats fully liquid. They do not need to be exactly the same temperature. Thickening from cooling fats can resemble trace without proving stable emulsification.',
+        ],
+        images: [springMeadowLavenderImages.divide],
+        steps: [
+          'With the immersion blender switched off, slowly add the cooled lye solution to the oils. Tilt the blender to release trapped air and keep its bell submerged.',
+          'Alternate short blender pulses with hand stirring until the batter is uniform and stable, with no oil streaks or separation. Stop at thin emulsion or very light trace.',
+          'Hand-stir in the weighed lavender fragrance. If the batter begins to thicken, work promptly and simplify the top rather than adding water or oil.',
+          'Divide the batter by weight into about 50% ivory, 25% lilac, 15% blush, and 10% sage. Before the color slurries are added, the PDF gives rough portions of 369 g, 184.5 g, 110.7 g, and 73.8 g; handling loss can change these amounts.',
+          'Scrape each full color slurry into its designated portion and stir gently. Keep the largest portion ivory and return all 12 g of reserved olive oil to the batch.',
+        ],
+        bullets: [
+          'Keep the color portions fluid and distinct. Repeatedly blending them uses up the swirl window.',
+          'The approximate color percentages change slightly when the reserved dispersion oil is returned.',
+        ],
+      },
+      {
+        heading: 'Make one broad in-the-pot sweep',
+        paragraphs: [
+          'Pour lilac, blush, and sage into the ivory batter at three separate points. Keep the streams controlled and close to the surface; some color may remain near the top while some enters deeper.',
+        ],
+        images: [springMeadowLavenderImages.swirl],
+        steps: [
+          'Insert a silicone spatula and draw one broad, relaxed sweep through the batter. Reach into the batter rather than stirring only the surface.',
+          'Stop while the colors remain separate. Do not whisk or continue stirring until the pitcher looks like a finished bar; the mold pour will stretch the pools into ribbons.',
+          'Move directly to the mold. Fluid batter tends toward finer ribbons, while slightly thicker batter can make broader shapes; a small trial is the way to learn how the actual materials behave.',
+        ],
+      },
+      {
+        heading: 'Pour the loaf and let it set',
+        paragraphs: [
+          'Bring the pitcher close to the supported mold and pour one controlled stream along its length. Move steadily from end to end and keep the stream low to carry the pastel ribbons through the ivory base.',
+        ],
+        images: [springMeadowLavenderImages.pour],
+        steps: [
+          'Scrape the pitcher to transfer the batter, keeping the last attractive ribbons for the top if practical. Do not fill past the mold’s safe working level.',
+          'Tap the supported mold gently on the protected worktop to release larger air pockets. Leave it level in a secure place with a loose rigid cover that does not touch the batter.',
+          'Avoid heavy insulation in a warm room and do not force heat with an oven or heating pad. Watch for overheating, swelling, or cracking; remove external insulation if needed and let the loaf cool safely.',
+        ],
+      },
+      {
+        heading: 'Unmold and cut the pastel reveal',
+        paragraphs: [
+          'Begin checking after 24–48 hours, but do not unmold by the clock if the loaf remains soft or sticky. The water level and room conditions may require more time.',
+        ],
+        images: [springMeadowLavenderImages.cut],
+        steps: [
+          'Keep gloves on while handling fresh soap. Support the loaf, loosen the silicone sides, and peel the liner away only when the soap feels firm and holds its shape.',
+          'Mark slices around 2–2.5 cm thick. Use a smooth, non-serrated cutter and press straight down; wipe the blade between cuts.',
+          'If the loaf smears, stop and wait longer rather than squeezing it. An 18 cm loaf may yield about 7–8 bars depending on slice size and trimming.',
+        ],
+      },
+      {
+        heading: 'Cure, assess, and enjoy the finished bars',
+        paragraphs: [
+          'Place bars on a clean, nonreactive curing surface with gaps for airflow. Cure for about 4–6 weeks or longer as needed in a dry, airy place away from direct sunlight and heat. Humid rooms can slow water loss.',
+          'Before use or gifting, review the batch record and inspect the soap. Do not use bars with unexplained leaking liquid, oil pockets, crystals, or separation; isolate a suspicious batch and seek experienced help. Time alone does not correct excess lye, and pH strips alone cannot certify safety.',
+        ],
+        images: [springMeadowLavenderImages.cure],
+        bullets: [
+          'Actual lather depends on cure, water hardness, use, and the finished batch; the recipe does not claim laboratory-tested lather.',
+          'A draining soap dish helps a cured bar dry between uses.',
+          'Lavender sprigs in the display are props, not ingredients. Label the fragrance and ingredients accurately.',
+        ],
+      },
+      {
+        heading: 'Troubleshoot the first spring swirl',
+        paragraphs: [
+          'The batter and finished pattern can change with room conditions, oil variants, fragrance behavior, colorants, and how much the batter was blended. Record observations before deciding what to adjust on a future batch.',
+        ],
+        table: {
+          caption: 'Common Spring Meadow issues',
+          headers: ['What you notice', 'What to review'],
+          rows: [
+            ['Pastels blend into gray', 'Use less stirring, keep ivory dominant, and stop after one broad sweep.'],
+            ['Batter thickens rapidly', 'Fully melt the hard fats, avoid over-blending, and verify the exact fragrance behavior.'],
+            ['Loaf is still soft after 48 hours', 'Wait before unmolding. If softness is unusual or persistent, review the calculation and conditions.'],
+            ['Color specks remain', 'Improve the mica dispersion before adding it to batter and scrape in all reserved oil.'],
+            ['Scent differs after cure', 'Evaluate a cured trial bar and do not exceed the exact product’s permitted use rate.'],
+          ],
+        },
+      },
+    ],
+    ingredients: [
+      { id: 'olive-oil', name: 'Olive oil · 200 g', searchTerm: 'regular olive oil for cold process soap making', note: 'Reserve 12 g from this measured amount for the three mica dispersions.', amazonLink: 'https://link.amazon/B05XVs4dh' },
+      { id: 'coconut-oil-76', name: 'Coconut oil (76°) · 125 g', searchTerm: '76 degree coconut oil for soap making', note: 'Use regular 76° coconut oil, not fractionated coconut oil.', amazonLink: 'https://link.amazon/B0ftBOaqY' },
+      { id: 'shea-butter', name: 'Shea butter · 75 g', searchTerm: 'shea butter for cold process soap making' },
+      { id: 'rice-bran-oil', name: 'Refined rice bran oil · 75 g', searchTerm: 'refined rice bran oil for cold process soap making' },
+      { id: 'castor-oil', name: 'Castor oil · 25 g', searchTerm: 'castor oil for cold process soap making' },
+      { id: 'sodium-hydroxide', name: 'Sodium hydroxide (NaOH) · 69.02 g', searchTerm: 'sodium hydroxide beads for soap making', note: 'Calculator reference assumes 100% purity; check the exact product and recalculate if needed.', amazonLink: 'https://link.amazon/B0auKg6My' },
+      { id: 'distilled-water', name: 'Distilled water · 164.99 g', searchTerm: 'distilled water for cold process soap making', note: 'Uses the stated 22%-of-complete-batch liquid estimate.' },
+      { id: 'lavender-fragrance-oil', name: 'Lavender fragrance oil · 15.95 g', searchTerm: 'lavender fragrance oil for cold process soap making', note: 'Use only after checking the exact product’s current behavior, directions, and IFRA Category 9 limit.', amazonLink: 'https://link.amazon/B02mN4Vg5' },
+      { id: 'lilac-mica', name: 'Lilac mica · 0.4 g', searchTerm: 'lilac mica for cold process soap colorant', amazonLink: 'https://link.amazon/B0evx9jDG' },
+      { id: 'blush-pink-mica', name: 'Blush-pink mica · 0.3 g', searchTerm: 'blush pink mica for cold process soap colorant', amazonLink: 'https://link.amazon/B0evx9jDG' },
+      { id: 'sage-green-mica', name: 'Sage-green mica · 0.2 g', searchTerm: 'sage green mica for cold process soap colorant', amazonLink: 'https://link.amazon/B0evx9jDG' },
+    ],
+    equipment: [
+      { id: 'digital-scale', name: 'Digital scale suitable for small colorant weights', searchTerm: '0.1 g digital scale for soap making' },
+      { id: 'lye-pitcher', name: 'Heat-rated, lye-compatible pitcher', searchTerm: 'heat resistant polypropylene lye pitcher soap making', amazonLink: 'https://link.amazon/B0cE7Qk6r' },
+      { id: 'stainless-steel-pot', name: 'Stainless-steel mixing pot', searchTerm: 'stainless steel soap making pot' },
+      { id: 'thermometer', name: 'Thermometer', searchTerm: 'thermometer for cold process soap making' },
+      { id: 'immersion-blender', name: 'Immersion blender', searchTerm: 'immersion blender cold process soap making' },
+      { id: 'pouring-pitchers', name: 'Four pouring pitchers', searchTerm: 'soap batter pouring pitchers set of four' },
+      { id: 'color-cups', name: 'Three small color cups', searchTerm: 'small cups for soap colorant dispersion' },
+      { id: 'silicone-spatulas', name: 'Silicone spatulas', searchTerm: 'silicone spatulas for soap making' },
+      { id: 'supported-loaf-mold', name: 'Supported silicone loaf mold · at least 900 mL', searchTerm: 'supported silicone soap loaf mold', amazonLink: 'https://link.amazon/B0a6mpTMx' },
+      { id: 'soap-cutter', name: 'Smooth soap cutter or non-serrated blade', searchTerm: 'soap loaf cutter for handmade soap', amazonLink: 'https://link.amazon/B0a6mpTMx' },
+      { id: 'curing-rack', name: 'Nonreactive curing surface or rack', searchTerm: 'nonreactive soap curing rack' },
+      { id: 'splash-goggles', name: 'Chemical splash goggles', searchTerm: 'chemical splash goggles sodium hydroxide' },
+      { id: 'chemical-gloves', name: 'Alkali-resistant gloves', searchTerm: 'alkali resistant gloves sodium hydroxide', amazonLink: 'https://link.amazon/B03TSUJhI' },
     ],
   },
 ];
