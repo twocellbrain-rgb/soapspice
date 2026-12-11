@@ -349,6 +349,44 @@ const springMeadowLavenderImages = {
   },
 } satisfies Record<string, PublishedSoapmakingImage>;
 
+const blushRibbonLavenderImages = {
+  cover: {
+    src: '/images/blush-ribbon-lavender-p1.jpeg',
+    alt: 'Ivory soap bars with flowing blush-pink ribbons arranged on a pale tray beside lavender sprigs',
+    width: 1536,
+    height: 1024,
+    caption: 'Blush ribbons descend through an ivory base; the lavender scent does not determine the soap color.',
+  },
+  workspace: {
+    src: '/images/blush-ribbon-lavender-p2.jpeg',
+    alt: 'Olive oil, solid coconut oil, a supported loaf mold, scale, fragrance, splash goggles, and protective gloves arranged for soapmaking',
+    width: 1536,
+    height: 1024,
+    caption: 'Prepare the ingredients, mold, scale, and suitable protective equipment before starting.',
+  },
+  lye: {
+    src: '/images/blush-ribbon-lavender-p4.jpeg',
+    alt: 'A gloved soapmaker slowly adding sodium hydroxide to water in a lye-compatible pitcher',
+    width: 1536,
+    height: 1024,
+    caption: 'Add sodium hydroxide slowly to water in a stable, compatible vessel; never pour water onto dry lye.',
+  },
+  blend: {
+    src: '/images/blush-ribbon-lavender-p5.jpeg',
+    alt: 'A protected soapmaker using an immersion blender in an oil-and-lye mixture beside pastel color cups and a supported mold',
+    width: 1536,
+    height: 1024,
+    caption: 'Use short blender pulses and hand stirring to keep the batter fluid for the ribbon design.',
+  },
+  designGuide: {
+    src: '/images/blush-ribbon-lavender-p7.jpeg',
+    alt: 'Four-panel guide showing ivory and pink batter portions, an ivory mold pour, pink ribbon pours, and sliced finished soap',
+    width: 1254,
+    height: 1254,
+    caption: 'The visual guide shows the sequence from batter division to pouring and cutting.',
+  },
+} satisfies Record<string, PublishedSoapmakingImage>;
+
 // Add owner-written, reviewed content here. Rebuild and redeploy to publish.
 // Keep external-source posts to SoapSpice-written summaries and citations.
 export const publishedSoapmakingPosts: PublishedSoapmakingPost[] = [
@@ -5461,6 +5499,185 @@ export const publishedSoapmakingPosts: PublishedSoapmakingPost[] = [
       { id: 'curing-rack', name: 'Nonreactive curing surface or rack', searchTerm: 'nonreactive soap curing rack' },
       { id: 'splash-goggles', name: 'Chemical splash goggles', searchTerm: 'chemical splash goggles sodium hydroxide' },
       { id: 'chemical-gloves', name: 'Alkali-resistant gloves', searchTerm: 'alkali resistant gloves sodium hydroxide', amazonLink: 'https://link.amazon/B03TSUJhI' },
+    ],
+  },
+  {
+    slug: 'blush-ribbon-two-oil-lavender-soap-recipe',
+    title: 'Blush Ribbon Two-Oil Lavender Soap Recipe',
+    seoTitle: 'Two-Oil Lavender Soap Recipe (500 g) | SoapSpice',
+    seoDescription: 'Make a two-oil lavender soap with olive and coconut oils, a pink drop swirl, exact 500 g batch weights, lye safety, cutting, and cure guidance.',
+    kind: 'recipe',
+    collection: 'SoapSpice 2027 Recipes',
+    excerpt: 'Create an ivory cold-process soap with soft blush-pink ribbons using olive oil, coconut oil, and a controlled drop swirl. Includes the 500 g formula, safety steps, and curing guidance.',
+    publishedAt: '2026-12-11',
+    author: 'SoapSpice',
+    image: blushRibbonLavenderImages.cover,
+    recipeDetails: {
+      yield: 'About 7–8 bars, depending on loaf length and slice thickness',
+      oilWeight: '500 g',
+      superfat: '5%',
+      cure: 'Plan 6–8 weeks or longer, then assess the cured batch',
+      scent: 'Lavender fragrance oil · 15.94 g reference amount',
+      validationNote: 'The supplied guide records 68.68 g NaOH, 164.89 g distilled water, and 15.94 g lavender fragrance for 400 g olive oil and 100 g coconut oil at 5% superfat. The NaOH amount assumes 100% purity and the guide’s SAP references. Confirm the exact oil variants, supplier SAP values, NaOH purity, and the fragrance’s current IFRA Category 9 limit, then validate the complete formula in the SoapSpice calculator before making. This is a planning reference, not a certified or physically tested batch.',
+      showIngredientAmazonLinks: true,
+      formula: [
+        { name: 'Olive oil', amount: '400 g', oilShare: '80%', note: 'Reserve 4 g from this measured amount for the mica dispersion; it is not extra oil.', amazonLink: 'https://link.amazon/B05XVs4dh' },
+        { name: 'Coconut oil (76°)', amount: '100 g', oilShare: '20%', note: 'Use regular 76° coconut oil, not fractionated coconut oil.', amazonLink: 'https://link.amazon/B0ftBOaqY' },
+        { name: 'Sodium hydroxide (NaOH)', amount: '68.68 g', note: 'Guide reference at 5% superfat; assumes 100% NaOH purity. Recalculate for the actual materials.', amazonLink: 'https://link.amazon/B0auKg6My' },
+        { name: 'Distilled water', amount: '164.89 g', note: 'Guide estimate based on the stated SoapSpice liquid method; revalidate if the formula changes.', amazonSearchTerm: 'distilled water for cold process soap making' },
+        { name: 'Lavender fragrance oil', amount: '15.94 g', note: 'Use only after checking the exact product’s current supplier directions and IFRA Category 9 limit.', amazonLink: 'https://link.amazon/B02mN4Vg5' },
+        { name: 'Rose-pink mica', amount: '0.4 g', note: 'Use a colorant suitable for cold-process rinse-off soap and follow its supplier limit; disperse in 4 g reserved olive oil.', amazonLink: 'https://link.amazon/B0evx9jDG' },
+      ],
+      notes: [
+        'The two base oils total 500 g: 400 g olive oil and 100 g regular 76° coconut oil. Do not substitute fractionated coconut oil or add another base oil without recalculating.',
+        'The 4 g olive oil used to disperse mica comes from the 400 g olive oil total. The mica is a design addition, not a base oil.',
+        'The guide’s stated lye amount assumes 100% NaOH purity. Confirm supplier SAP data and exact ingredients in the calculator before making; do not rely on appearance or an old saved result.',
+        'The fragrance weight is tied to the documented lavender product. Verify the product identity, cold-process behavior, and its current IFRA Category 9 maximum before use; do not substitute another fragrance at the same weight.',
+        'Color strength, working time, unmolding, and the final ribbon pattern vary with materials and conditions. The included photographs illustrate the intended method and appearance.',
+      ],
+    },
+    body: [
+      {
+        heading: 'A soft pink drop swirl with two base oils',
+        paragraphs: [
+          'Blush Ribbon pairs an ivory base with narrow rose-pink streams that descend through the loaf. A simple, controlled pour makes the design approachable, while the high-olive formula benefits from patient unmolding and a longer cure.',
+          'The lavender fragrance is the scent, not the color. The recipe uses olive oil and regular 76° coconut oil as its base fats; sodium hydroxide, water, fragrance, and a small amount of cosmetic mica are also required.',
+        ],
+      },
+      {
+        heading: 'Review the complete 500 g formula',
+        paragraphs: [
+          'The guide specifies 400 g olive oil and 100 g regular 76° coconut oil. It records 68.68 g sodium hydroxide at 5% superfat, 164.89 g distilled water, and 15.94 g of the documented lavender fragrance. Rose-pink mica is a 0.4 g design addition.',
+          'These are source-guide reference weights, not a substitute for a fresh calculation. The listed NaOH assumes 100% purity and specific SAP references. Verify the exact oil variants and current supplier SAP values, check the NaOH purity, and validate the whole formula before weighing. If any input changes, use the recalculated lye and liquid amounts.',
+        ],
+        table: {
+          caption: 'Guide reference amounts for one loaf',
+          headers: ['Ingredient', 'Amount', 'Use'],
+          rows: [
+            ['Olive oil', '400 g', 'Base oil; reserve 4 g from this total for the mica slurry.'],
+            ['Coconut oil (76°)', '100 g', 'Base oil; do not use fractionated coconut oil.'],
+            ['Sodium hydroxide (NaOH)', '68.68 g', 'Guide reference only; assumes 100% purity and must be recalculated.'],
+            ['Distilled water', '164.89 g', 'Guide reference; revalidate the complete formula before making.'],
+            ['Lavender fragrance oil', '15.94 g', 'Only the documented product, after checking current use limits.'],
+            ['Rose-pink mica', '0.4 g', 'Disperse in 4 g of the olive oil already counted above.'],
+          ],
+        },
+        bullets: [
+          'Weigh all ingredients by mass on suitable, checked scales; do not use cups or spoons.',
+          'Use the calculator’s chosen units consistently and confirm total oils are 500 g.',
+          'Check fragrance limits for the exact product and finished rinse-off soap category; never assume a generic percentage is safe.',
+        ],
+      },
+      {
+        heading: 'Prepare your workspace and lye solution',
+        paragraphs: [
+          'Set a straight silicone loaf mold in a rigid support, level it, and confirm it has at least 900 mL usable capacity with headroom. Gather compatible vessels, a stainless-steel pot, scale, thermometer, immersion blender, pitchers, color cup, and dedicated soapmaking tools.',
+          'Wear chemical splash goggles, compatible alkali-resistant gloves, long sleeves covering the wrists, long trousers, and closed shoes. Work with ventilation, away from children, pets, food, and interruptions. Follow the current NaOH safety data sheet. Do not use aluminum or household glass for hot lye solution.',
+        ],
+        images: [blushRibbonLavenderImages.workspace, blushRibbonLavenderImages.lye],
+        steps: [
+          'Weigh the freshly validated distilled-water amount into a stable, heat-rated, lye-compatible vessel. Weigh sodium hydroxide separately in a dry compatible cup.',
+          'Slowly add the sodium hydroxide to the water while gently stirring. Never pour water onto dry lye. Keep your face away from dust and mist, and let the hot solution cool in a secure, ventilated place. Do not seal it airtight while hot.',
+          'For skin exposure, flush immediately with plenty of water; do not neutralize skin with vinegar. Eye exposure needs immediate irrigation and urgent medical assistance.',
+        ],
+      },
+      {
+        heading: 'Melt the oils and disperse the pink mica',
+        paragraphs: [
+          'Set aside exactly 4 g from the 400 g olive oil for the mica slurry. Add the remaining 396 g olive oil and all 100 g coconut oil to the main pot. The reserved olive oil is already included in the base-oil total.',
+        ],
+        steps: [
+          'Gently melt the coconut oil completely, then remove the pot from heat and stir in the main olive oil.',
+          'Disperse 0.4 g rose-pink mica smoothly into the reserved 4 g olive oil. Avoid raising mica dust and use a colorant labeled for cold-process rinse-off soap.',
+          'Let the oils and lye solution approach roughly 35–40°C (95–104°F), keeping coconut oil fully liquid. The temperatures need not match exactly.',
+          'Weigh the exact lavender fragrance into a compatible cup and set it within reach before combining the lye solution and oils.',
+        ],
+      },
+      {
+        heading: 'Emulsify while keeping the batter fluid',
+        paragraphs: [
+          'With the blender switched off, add the lye solution to the oils. Tilt the blender to release trapped air, keep its bell submerged, and alternate short pulses with hand stirring. Stop when the mixture is uniform and stable with no oily streaks.',
+        ],
+        images: [blushRibbonLavenderImages.blend],
+        steps: [
+          'If the batter separates after a brief pause, stir and pulse a little more until it remains evenly emulsified.',
+          'Hand-stir in the validated 15.94 g fragrance reference only if the exact product and permitted use rate have been confirmed.',
+          'Stop blending at thin trace so the batter can pour. A thick batter can make chunky blobs rather than soft descending ribbons.',
+        ],
+      },
+      {
+        heading: 'Pour the ivory base and pink ribbons',
+        paragraphs: [
+          'Split the fragranced batter approximately 75% ivory and 25% pink, about 559.1 g and 186.4 g before adding the mica slurry. Stir the slurry into the smaller portion and leave the larger portion uncolored.',
+        ],
+        images: [blushRibbonLavenderImages.designGuide],
+        steps: [
+          'Pour roughly two thirds of the ivory portion into the supported mold to make a foundation.',
+          'Pour narrow pink streams along the loaf from a modest, controlled height. Keep the stream splash-free and work close to the mold first.',
+          'Add remaining ivory between pink passes, using all portions while the batter is fluid.',
+          'Tap the supported mold lightly and smooth the top. An optional shallow surface line is enough; do not stir deeply through the loaf after pouring.',
+        ],
+        bullets: [
+          'If pink stays on top, the batter may be too thick; if it disappears, reduce extra stirring and keep a larger ivory portion.',
+          'The guide’s visual sequence illustrates the process; ingredient amounts come from the written formula, not the image.',
+        ],
+      },
+      {
+        heading: 'Unmold, cut, and cure patiently',
+        paragraphs: [
+          'Leave the loaf level in a secure place with a loose rigid cover that does not touch the batter. Avoid heavy insulation in a warm room and do not use an oven or heating pad. Monitor for overheating, swelling, or cracking and let it cool safely if needed.',
+          'Start checking after 48–72 hours, but high-olive soap may need longer. Unmold only when the loaf releases cleanly and supports itself. Keep gloves on while handling fresh soap; if it is soft or sticky, leave it in the mold.',
+        ],
+        steps: [
+          'Mark slices about 2–2.5 cm thick and use a smooth, non-serrated soap cutter on a stable surface. Wipe between cuts.',
+          'If the loaf smears or dents, stop and wait. An 18 cm loaf may yield about 7–8 bars depending on slice thickness and trimming.',
+          'Cure bars spaced apart on a nonreactive surface in a dry, airy room away from direct sun and heaters. Plan 6–8 weeks or longer as a cautious starting schedule, not a tested endpoint.',
+          'Before use or gifting, inspect the batch record and normal appearance. Isolate soap with unexplained liquid, oily pockets, caustic crystals, or separation and seek experienced assessment. Cure time alone does not correct excess lye.',
+        ],
+        bullets: [
+          'Keep a batch record with actual weights, ingredient lots, NaOH purity, temperatures, date, and cure observations.',
+          'Use a draining dish so a cured bar can dry between uses.',
+          'No therapeutic or sensitive-skin claims are made for this recipe.',
+        ],
+      },
+      {
+        heading: 'Troubleshoot the first drop swirl',
+        paragraphs: [
+          'Working time and finished appearance depend on the actual fragrance, temperature, emulsion, and how much the batter was blended. Record what happened before changing a future batch.',
+        ],
+        table: {
+          caption: 'Common first-batch observations',
+          headers: ['Observation', 'What to review'],
+          rows: [
+            ['Pink stays on top', 'The batter may be too thick; keep it fluid and pour controlled narrow streams.'],
+            ['Pink disappears into the base', 'Reduce extra stirring and keep a larger ivory portion.'],
+            ['Loaf remains soft after a few days', 'Allow more setting time; review weights and conditions if softness persists unusually.'],
+            ['Batter thickens quickly', 'Avoid excess blending, keep coconut oil fully melted, and verify exact fragrance behavior.'],
+            ['Early lather seems low', 'Allow an appropriate cure and assess a trial bar; water hardness and use also matter.'],
+          ],
+        },
+      },
+    ],
+    ingredients: [
+      { id: 'olive-oil', name: 'Olive oil · 400 g', searchTerm: 'olive oil for cold process soap making', note: 'Reserve 4 g from the total for the mica slurry.', amazonLink: 'https://link.amazon/B05XVs4dh' },
+      { id: 'coconut-oil-76', name: 'Coconut oil (76°) · 100 g', searchTerm: 'regular 76 degree coconut oil for soap making', note: 'Not fractionated coconut oil.', amazonLink: 'https://link.amazon/B0ftBOaqY' },
+      { id: 'sodium-hydroxide', name: 'Sodium hydroxide (NaOH) · 68.68 g reference', searchTerm: 'sodium hydroxide beads for soap making', note: 'Reference assumes 100% purity; verify and recalculate before making.', amazonLink: 'https://link.amazon/B0auKg6My' },
+      { id: 'distilled-water', name: 'Distilled water · 164.89 g reference', searchTerm: 'distilled water for cold process soap making', note: 'Revalidate the whole formula before making.' },
+      { id: 'lavender-fragrance-oil', name: 'Lavender fragrance oil · 15.94 g reference', searchTerm: 'lavender fragrance oil for cold process soap making', note: 'Confirm exact product identity, current directions, and IFRA Category 9 limit.', amazonLink: 'https://link.amazon/B02mN4Vg5' },
+      { id: 'rose-pink-mica', name: 'Rose-pink mica · 0.4 g', searchTerm: 'rose pink mica for cold process soap colorant', note: 'Disperse in 4 g of olive oil already included in the formula.', amazonLink: 'https://link.amazon/B0evx9jDG' },
+    ],
+    equipment: [
+      { id: 'digital-scale', name: 'Reliable gram scale and precision scale for small colorant weights', searchTerm: 'accurate gram scale and 0.01g precision scale for soap making' },
+      { id: 'chemical-splash-goggles', name: 'Chemical splash goggles', searchTerm: 'chemical splash goggles for sodium hydroxide handling' },
+      { id: 'chemical-gloves', name: 'Compatible alkali-resistant gloves', searchTerm: 'alkali resistant gloves sodium hydroxide soap making', amazonLink: 'https://link.amazon/B03TSUJhI' },
+      { id: 'protective-clothing', name: 'Long sleeves, trousers, and closed shoes', searchTerm: 'protective clothing for soap making sodium hydroxide' },
+      { id: 'lye-pitcher', name: 'Heat-rated, lye-compatible vessel', searchTerm: 'heat resistant polypropylene lye pitcher soap making', amazonLink: 'https://link.amazon/B0cE7Qk6r' },
+      { id: 'stainless-steel-pot', name: 'Stainless-steel mixing pot', searchTerm: 'stainless steel soap making pot' },
+      { id: 'thermometer', name: 'Thermometer', searchTerm: 'thermometer for cold process soap making' },
+      { id: 'immersion-blender', name: 'Immersion blender', searchTerm: 'immersion blender cold process soap making' },
+      { id: 'supported-loaf-mold', name: 'Supported silicone loaf mold · at least 900 mL', searchTerm: 'supported silicone soap loaf mold', amazonLink: 'https://link.amazon/B0a6mpTMx' },
+      { id: 'soap-cutter', name: 'Smooth soap cutter or non-serrated blade', searchTerm: 'soap loaf cutter for handmade soap', amazonLink: 'https://link.amazon/B0a6mpTMx' },
+      { id: 'curing-rack', name: 'Nonreactive curing surface or rack', searchTerm: 'nonreactive soap curing rack' },
     ],
   },
 ];
