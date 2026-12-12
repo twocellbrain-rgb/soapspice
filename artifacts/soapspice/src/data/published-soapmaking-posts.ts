@@ -387,6 +387,44 @@ const blushRibbonLavenderImages = {
   },
 } satisfies Record<string, PublishedSoapmakingImage>;
 
+const seaGlassSpoonSwirlImages = {
+  cover: {
+    src: '/images/sea-glass-spoon-swirl-cover.jpeg',
+    alt: 'Finished ivory soap bars with flowing sea-glass aqua swirls arranged on a pale tray',
+    width: 1536,
+    height: 1024,
+    caption: 'The finished bars show broad aqua and ivory patches; each cut reveals a different pattern.',
+  },
+  workspace: {
+    src: '/images/sea-glass-spoon-swirl-ingredients-workspace.jpeg',
+    alt: 'Olive oil, coconut oil, a supported loaf mold, scale, fragrance, splash goggles, and gloves arranged for soapmaking',
+    width: 1536,
+    height: 1024,
+    caption: 'Prepare the weighed oils, supported mold, scale, and protective equipment before mixing.',
+  },
+  lye: {
+    src: '/images/sea-glass-spoon-swirl-lye-safety.jpeg',
+    alt: 'A protected soapmaker slowly adding sodium hydroxide to water in a compatible pitcher',
+    width: 1536,
+    height: 1024,
+    caption: 'Add sodium hydroxide slowly to water in a stable, lye-compatible vessel—never water to dry lye.',
+  },
+  blending: {
+    src: '/images/sea-glass-spoon-swirl-oils-blending.jpeg',
+    alt: 'A protected soapmaker blending pale soap batter in a stainless-steel pot beside aqua color cups and a supported loaf mold',
+    width: 1536,
+    height: 1024,
+    caption: 'Use brief submerged pulses and hand stirring to keep the batter workable for spooning.',
+  },
+  designGuide: {
+    src: '/images/sea-glass-spoon-swirl-spoon-swirl-guide.jpeg',
+    alt: 'Four-panel guide showing ivory and aqua portions, alternating spoonfuls in a mold, broad patches, and sliced sea-glass soap',
+    width: 1254,
+    height: 1254,
+    caption: 'Follow the four views from divided batter to alternating spoonfuls, broad patches, and the later cut loaf.',
+  },
+} satisfies Record<string, PublishedSoapmakingImage>;
+
 // Add owner-written, reviewed content here. Rebuild and redeploy to publish.
 // Keep external-source posts to SoapSpice-written summaries and citations.
 export const publishedSoapmakingPosts: PublishedSoapmakingPost[] = [
@@ -5675,6 +5713,186 @@ export const publishedSoapmakingPosts: PublishedSoapmakingPost[] = [
       { id: 'stainless-steel-pot', name: 'Stainless-steel mixing pot', searchTerm: 'stainless steel soap making pot' },
       { id: 'thermometer', name: 'Thermometer', searchTerm: 'thermometer for cold process soap making' },
       { id: 'immersion-blender', name: 'Immersion blender', searchTerm: 'immersion blender cold process soap making' },
+      { id: 'supported-loaf-mold', name: 'Supported silicone loaf mold · at least 900 mL', searchTerm: 'supported silicone soap loaf mold', amazonLink: 'https://link.amazon/B0a6mpTMx' },
+      { id: 'soap-cutter', name: 'Smooth soap cutter or non-serrated blade', searchTerm: 'soap loaf cutter for handmade soap', amazonLink: 'https://link.amazon/B0a6mpTMx' },
+      { id: 'curing-rack', name: 'Nonreactive curing surface or rack', searchTerm: 'nonreactive soap curing rack' },
+    ],
+  },
+  {
+    slug: 'sea-glass-spoon-swirl-two-oil-lavender-soap-recipe',
+    title: 'Sea Glass Spoon Swirl Two-Oil Lavender Soap Recipe',
+    seoTitle: 'Sea Glass Spoon Swirl Soap Recipe | SoapSpice',
+    seoDescription: 'Make a sea-glass spoon-swirl cold-process soap with olive and coconut oils, lavender scent, exact 500 g formula, lye safety, and illustrated pouring steps.',
+    kind: 'recipe',
+    collection: 'SoapSpice 2027 Recipes',
+    excerpt: 'Create broad aqua-and-ivory patches with a beginner-friendly spoon swirl using a two-oil olive and coconut base, lavender fragrance, and a carefully validated 500 g formula.',
+    publishedAt: '2026-12-12',
+    author: 'SoapSpice',
+    image: seaGlassSpoonSwirlImages.cover,
+    recipeDetails: {
+      yield: 'About 7–8 bars, depending on loaf size and slice thickness',
+      oilWeight: '500 g',
+      superfat: '5%',
+      cure: 'Plan 6–8 weeks or longer, then assess the cured batch',
+      scent: 'Lavender fragrance oil · 15.94 g guide reference',
+      validationNote: 'The supplied guide records 68.68 g NaOH and 164.89 g distilled water for 400 g olive oil and 100 g regular 76° coconut oil at 5% superfat, plus 15.94 g lavender fragrance. The NaOH amount assumes 100% purity and the guide’s SAP references. Confirm the exact oil variants, supplier SAP values, NaOH purity, and the fragrance’s current IFRA Category 9 limit, then validate the complete formula in the SoapSpice calculator before making. This is a planning reference, not a certified or physically tested batch.',
+      showIngredientAmazonLinks: true,
+      formula: [
+        { name: 'Olive oil', amount: '400 g', oilShare: '80%', note: 'Reserve 4 g from this measured amount for the aqua mica dispersion; it is not extra oil.', amazonLink: 'https://link.amazon/B05XVs4dh' },
+        { name: 'Coconut oil (76°)', amount: '100 g', oilShare: '20%', note: 'Use regular 76° coconut oil, not fractionated coconut oil.', amazonLink: 'https://link.amazon/B0ftBOaqY' },
+        { name: 'Sodium hydroxide (NaOH)', amount: '68.68 g', note: 'Guide reference at 5% superfat; assumes 100% NaOH purity. Recalculate for actual materials.', amazonLink: 'https://link.amazon/B0auKg6My' },
+        { name: 'Distilled water', amount: '164.89 g', note: 'Guide reference using the SoapSpice liquid estimate; revalidate if any formula input changes.', amazonSearchTerm: 'distilled water for cold process soap making' },
+        { name: 'Lavender fragrance oil', amount: '15.94 g', note: 'Use only after checking the exact product’s current supplier directions and IFRA Category 9 limit.', amazonLink: 'https://link.amazon/B02mN4Vg5' },
+        { name: 'Aqua mica', amount: '0.5 g', note: 'Disperse in 4 g reserved olive oil; use a colorant approved for cold-process rinse-off soap at its supplier rate.', amazonLink: 'https://link.amazon/B0evx9jDG' },
+      ],
+      notes: [
+        'The two base oils total 500 g: 400 g olive oil and 100 g regular 76° coconut oil. Do not substitute fractionated coconut oil or add another base oil without recalculating.',
+        'The 4 g olive oil used to disperse the aqua mica comes from the 400 g olive oil total. It is not additional oil.',
+        'The listed NaOH assumes 100% purity and the guide’s oil SAP references. Confirm supplier data and actual NaOH purity, then validate the full formula in the calculator before weighing.',
+        'The fragrance amount is tied to the documented lavender product. Verify product identity, current cold-process guidance, and the IFRA Category 9 maximum before use; do not substitute another fragrance at the same weight.',
+        'The mica amount is a color starting point, not a guaranteed shade. Follow the exact colorant supplier’s permitted rate for cold-process rinse-off soap.',
+        'Pattern, scent, working time, unmolding, and lather vary with actual materials and process conditions. The supplied images illustrate the intended method and appearance.',
+      ],
+    },
+    body: [
+      {
+        heading: 'A sea-glass spoon swirl with two base oils',
+        paragraphs: [
+          'This beginner-friendly design pairs an ivory base with aqua spoonfuls to create broad, chunky patches rather than fine ribbons. The two-oil base uses olive oil and regular 76° coconut oil; lavender fragrance and aqua mica add scent and color.',
+          'An olive-rich bar may take longer to unmold and benefits from a patient cure. The illustrated finished bars are a design reference, not a promise of identical color, lather, or scent.',
+        ],
+      },
+      {
+        heading: 'Review the complete 500 g formula',
+        paragraphs: [
+          'The guide specifies 400 g olive oil and 100 g regular 76° coconut oil. It records 68.68 g sodium hydroxide at 5% superfat, 164.89 g distilled water, 15.94 g of the documented lavender fragrance, and 0.5 g aqua mica. Reserve 4 g from the olive oil for dispersing the mica.',
+          'These are guide reference weights, not a substitute for a fresh calculation. The listed NaOH assumes 100% purity and specific SAP references. Verify the exact oil variants and current supplier SAP information, check actual NaOH purity, and validate the entire formula in the calculator before making. If any input changes, use the recalculated lye and liquid amounts.',
+        ],
+        table: {
+          caption: 'Guide reference amounts for one loaf',
+          headers: ['Ingredient', 'Amount', 'Use'],
+          rows: [
+            ['Olive oil', '400 g', 'Base oil; reserve 4 g from this total for the mica slurry.'],
+            ['Coconut oil (76°)', '100 g', 'Base oil; do not use fractionated coconut oil.'],
+            ['Sodium hydroxide (NaOH)', '68.68 g', 'Guide reference only; assumes 100% purity and must be recalculated.'],
+            ['Distilled water', '164.89 g', 'Guide reference; validate the whole formula before making.'],
+            ['Lavender fragrance oil', '15.94 g', 'Use only after checking the exact product’s current guidance and use limit.'],
+            ['Aqua mica', '0.5 g', 'Disperse in 4 g of the olive oil already counted above.'],
+          ],
+        },
+        bullets: [
+          'Weigh every ingredient by mass on suitable, checked scales; do not use cups or spoons.',
+          'Use the calculator’s selected units consistently and confirm the total oils equal 500 g.',
+          'Check the exact fragrance’s current IFRA Category 9 limit and colorant supplier rate; do not assume a generic percentage is appropriate.',
+        ],
+      },
+      {
+        heading: 'Prepare the workspace and lye solution',
+        paragraphs: [
+          'Set a straight silicone loaf mold in a rigid support, level it, and confirm at least 900 mL usable capacity with headroom. Prepare a suitable scale, heat-rated lye-compatible vessel, stainless-steel pot, thermometer, immersion blender, dedicated spoons or spatulas, and protective equipment.',
+          'Wear chemical splash goggles, compatible alkali-resistant gloves, long sleeves covering the wrists, long trousers, and closed shoes. Work with ventilation, away from children, pets, food, and interruptions. Follow the current sodium hydroxide safety data sheet. Do not use aluminum or household glass for lye solution.',
+        ],
+        images: [seaGlassSpoonSwirlImages.workspace, seaGlassSpoonSwirlImages.lye],
+        steps: [
+          'Weigh the freshly validated distilled-water amount into a stable, heat-rated, lye-compatible vessel. Weigh sodium hydroxide separately in a dry compatible cup.',
+          'Slowly add sodium hydroxide to the water while stirring gently. Never pour water onto dry lye. Keep your face away from dust and mist, and let the solution cool in a secure, ventilated place. Do not seal it airtight while hot.',
+          'Follow the product safety data sheet. For skin exposure, flush immediately with plenty of water; do not neutralize skin with vinegar. Eye exposure needs immediate irrigation and urgent medical assistance.',
+        ],
+      },
+      {
+        heading: 'Melt the oils and prepare the aqua color',
+        paragraphs: [
+          'Set aside exactly 4 g from the 400 g olive oil for the mica slurry. Put the remaining olive oil and all 100 g coconut oil into the main pot. The reserved oil remains part of the base-oil total.',
+        ],
+        images: [seaGlassSpoonSwirlImages.blending],
+        steps: [
+          'Gently melt the coconut oil completely, then remove the pot from heat and mix in the olive oil.',
+          'Disperse 0.5 g aqua mica smoothly into the reserved 4 g olive oil. Avoid raising powder dust and use a colorant labeled for cold-process rinse-off soap.',
+          'Let the oils and lye solution approach roughly 35–40°C (95–104°F), keeping the coconut oil fully liquid. They do not need to match exactly.',
+          'Weigh the documented lavender fragrance into a compatible cup and set it within reach. Confirm the exact product and permitted use rate before the batch begins.',
+        ],
+      },
+      {
+        heading: 'Emulsify and scent the batter',
+        paragraphs: [
+          'With the immersion blender switched off, slowly add the cooled lye solution to the oils. Tilt the blender to release trapped air, keep the bell submerged, and alternate short pulses with hand stirring. Stop when the mixture is uniform and stable with no oily streaks.',
+        ],
+        steps: [
+          'If the batter separates after a brief pause, stir and pulse a little more until it remains evenly emulsified.',
+          'Hand-stir in the validated fragrance amount only if the exact product and current permitted use rate have been confirmed.',
+          'Stop blending while the batter is still pourable. Thick batter can make stiff lumps instead of settled spoon patches.',
+        ],
+      },
+      {
+        heading: 'Create the broad sea-glass spoon pattern',
+        paragraphs: [
+          'Divide the emulsified batter approximately 60% ivory and 40% aqua, then stir the full mica slurry into the smaller portion. Keep separate spoons or spatulas for the colors so the ivory stays light.',
+        ],
+        images: [seaGlassSpoonSwirlImages.designGuide],
+        steps: [
+          'Let both portions thicken slightly until they resemble soft pouring custard and leave a light mound briefly. They should still slide from a spoon.',
+          'Place a spoonful of ivory into the supported mold, then add a spoonful of aqua beside it and partly over it.',
+          'Continue alternating offset spoonfuls along the loaf. Lower each spoon close to the batter to avoid splashing and aim for broad patches rather than precise layers.',
+          'Tap the supported mold gently, fill visible corners, and smooth the top. Do not whisk or use a hanger tool; the spoon placements create this design.',
+        ],
+        bullets: [
+          'If large air gaps appear, the batter may be too stiff or the mold may need gentle settling. Work sooner next time; do not add extra water to thin it.',
+          'The visual guide shows the later cutting stage too. Keep the fresh soap in its supported mold until it is firm enough to unmold safely.',
+        ],
+      },
+      {
+        heading: 'Set, cut, and cure the bars patiently',
+        paragraphs: [
+          'Leave the loaf level in a secure place with a loose rigid cover that does not touch the batter. Avoid heavy insulation in a warm room and do not use an oven or heating pad. Watch for overheating, swelling, or cracking and let the loaf cool safely if needed.',
+        ],
+        steps: [
+          'Start checking after 48–72 hours, but do not unmold by the clock if the loaf remains soft or sticky. This olive-rich formula may need longer to release cleanly.',
+          'Keep gloves on while handling fresh soap. Support the loaf as you peel back the silicone mold; cut only when it holds its shape.',
+          'Mark slices about 2–2.5 cm thick and use a smooth, non-serrated cutter on a stable surface. If the loaf smears or dents, stop and wait.',
+          'Cure bars spaced apart on a nonreactive surface in a dry, airy place away from direct sun and heaters. Plan 6–8 weeks or longer as a cautious starting schedule, not a tested endpoint.',
+        ],
+        bullets: [
+          'Keep a batch record with actual weights, ingredient lots, NaOH purity, temperatures, making date, and cure observations.',
+          'Unexplained leaking liquid, oily pockets, crystals, separation, or uncertain weights require isolating the batch and getting experienced assessment. Cure time alone does not correct excess lye.',
+          'Use a draining dish so a cured bar can dry between uses. No therapeutic or sensitive-skin claims are made for this recipe.',
+        ],
+      },
+      {
+        heading: 'Troubleshoot the first spoon swirl',
+        paragraphs: [
+          'Working time and the finished pattern depend on the actual fragrance, temperatures, stable emulsion, and how much the batter was blended. Record what happened before changing a future batch.',
+        ],
+        table: {
+          caption: 'Common sea-glass spoon-swirl observations',
+          headers: ['Observation', 'What to review'],
+          rows: [
+            ['Large air gaps between spoonfuls', 'The batter may have been too stiff or not settled enough; work sooner and tap the supported mold gently.'],
+            ['Colors blend into one shade', 'Use less stirring after coloring and keep the ivory and aqua portions distinct.'],
+            ['Loaf remains soft after a few days', 'Allow more setting time; review weights and process conditions if softness persists unusually.'],
+            ['Batter thickens quickly', 'Avoid excess blending, keep coconut oil fully melted, and verify the exact fragrance behavior.'],
+            ['Early lather seems low', 'Allow an appropriate cure and assess a trial bar; water hardness and use also affect lather.'],
+          ],
+        },
+      },
+    ],
+    ingredients: [
+      { id: 'olive-oil', name: 'Olive oil · 400 g', searchTerm: 'olive oil for cold process soap making', note: 'Reserve 4 g from the total for the aqua mica slurry.', amazonLink: 'https://link.amazon/B05XVs4dh' },
+      { id: 'coconut-oil-76', name: 'Coconut oil (76°) · 100 g', searchTerm: 'regular 76 degree coconut oil for soap making', note: 'Use regular coconut oil, not fractionated coconut oil.', amazonLink: 'https://link.amazon/B0ftBOaqY' },
+      { id: 'sodium-hydroxide', name: 'Sodium hydroxide (NaOH) · 68.68 g reference', searchTerm: 'sodium hydroxide beads for soap making', note: 'Reference assumes 100% purity; verify and recalculate before making.', amazonLink: 'https://link.amazon/B0auKg6My' },
+      { id: 'distilled-water', name: 'Distilled water · 164.89 g reference', searchTerm: 'distilled water for cold process soap making', note: 'Revalidate the complete formula before making.' },
+      { id: 'lavender-fragrance-oil', name: 'Lavender fragrance oil · 15.94 g reference', searchTerm: 'lavender fragrance oil for cold process soap making', note: 'Confirm exact product identity, current directions, and IFRA Category 9 limit.', amazonLink: 'https://link.amazon/B02mN4Vg5' },
+      { id: 'aqua-mica', name: 'Aqua mica · 0.5 g', searchTerm: 'aqua mica for cold process soap colorant', note: 'Disperse in 4 g olive oil already included in the formula; follow supplier limits.', amazonLink: 'https://link.amazon/B0evx9jDG' },
+    ],
+    equipment: [
+      { id: 'digital-scale', name: 'Suitable digital gram scale', searchTerm: 'reliable digital gram scale for soap making' },
+      { id: 'chemical-splash-goggles', name: 'Chemical splash goggles', searchTerm: 'chemical splash goggles for sodium hydroxide handling' },
+      { id: 'chemical-gloves', name: 'Compatible alkali-resistant gloves', searchTerm: 'alkali resistant gloves sodium hydroxide soap making', amazonLink: 'https://link.amazon/B03TSUJhI' },
+      { id: 'protective-clothing', name: 'Long sleeves, trousers, and closed shoes', searchTerm: 'protective clothing for soap making sodium hydroxide' },
+      { id: 'lye-pitcher', name: 'Heat-rated, lye-compatible vessel', searchTerm: 'heat resistant polypropylene lye pitcher soap making', amazonLink: 'https://link.amazon/B0cE7Qk6r' },
+      { id: 'stainless-steel-pot', name: 'Stainless-steel mixing pot', searchTerm: 'stainless steel soap making pot' },
+      { id: 'thermometer', name: 'Thermometer', searchTerm: 'thermometer for cold process soap making' },
+      { id: 'immersion-blender', name: 'Immersion blender', searchTerm: 'immersion blender cold process soap making' },
+      { id: 'spoons-and-spatulas', name: 'Separate spoons or spatulas for each color', searchTerm: 'soap making silicone spoons spatulas set' },
       { id: 'supported-loaf-mold', name: 'Supported silicone loaf mold · at least 900 mL', searchTerm: 'supported silicone soap loaf mold', amazonLink: 'https://link.amazon/B0a6mpTMx' },
       { id: 'soap-cutter', name: 'Smooth soap cutter or non-serrated blade', searchTerm: 'soap loaf cutter for handmade soap', amazonLink: 'https://link.amazon/B0a6mpTMx' },
       { id: 'curing-rack', name: 'Nonreactive curing surface or rack', searchTerm: 'nonreactive soap curing rack' },
