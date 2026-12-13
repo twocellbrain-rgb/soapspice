@@ -425,6 +425,37 @@ const seaGlassSpoonSwirlImages = {
   },
 } satisfies Record<string, PublishedSoapmakingImage>;
 
+const violetTrioImages = {
+  cover: {
+    src: '/images/violet-trio-lavender-cover.jpeg',
+    alt: 'Finished cold-process soap bars with three horizontal layers of deep violet, lilac, and natural ivory',
+    width: 1536,
+    height: 1024,
+    caption: 'The finished bars show the deep-violet, lilac, and ivory layers; colors and edges vary between batches.',
+  },
+  workspace: {
+    src: '/images/violet-trio-lavender-workspace.jpeg',
+    alt: 'Olive oil, coconut oil, a supported loaf mold, scale, lavender fragrance, safety goggles, and gloves arranged for soapmaking',
+    width: 1536,
+    height: 1024,
+    caption: 'Gather the weighed oils, supported mold, scale, fragrance, and protective equipment before starting.',
+  },
+  blending: {
+    src: '/images/violet-trio-lavender-blending.jpeg',
+    alt: 'A protected soapmaker blending pale soap batter in a stainless-steel pot beside violet and lilac color cups',
+    width: 1536,
+    height: 1024,
+    caption: 'Use short, submerged blender pulses and hand stirring to keep the batter fluid for dividing.',
+  },
+  layerGuide: {
+    src: '/images/violet-trio-lavender-layer-guide.jpeg',
+    alt: 'Four-panel guide showing violet, lilac, and ivory batter portions, pouring the bottom and middle layers, and cutting the finished loaf',
+    width: 1254,
+    height: 1254,
+    caption: 'Follow the four views from the three prepared portions to pouring and cutting the later firm loaf.',
+  },
+} satisfies Record<string, PublishedSoapmakingImage>;
+
 // Add owner-written, reviewed content here. Rebuild and redeploy to publish.
 // Keep external-source posts to SoapSpice-written summaries and citations.
 export const publishedSoapmakingPosts: PublishedSoapmakingPost[] = [
@@ -5893,6 +5924,191 @@ export const publishedSoapmakingPosts: PublishedSoapmakingPost[] = [
       { id: 'thermometer', name: 'Thermometer', searchTerm: 'thermometer for cold process soap making' },
       { id: 'immersion-blender', name: 'Immersion blender', searchTerm: 'immersion blender cold process soap making' },
       { id: 'spoons-and-spatulas', name: 'Separate spoons or spatulas for each color', searchTerm: 'soap making silicone spoons spatulas set' },
+      { id: 'supported-loaf-mold', name: 'Supported silicone loaf mold · at least 900 mL', searchTerm: 'supported silicone soap loaf mold', amazonLink: 'https://link.amazon/B0a6mpTMx' },
+      { id: 'soap-cutter', name: 'Smooth soap cutter or non-serrated blade', searchTerm: 'soap loaf cutter for handmade soap', amazonLink: 'https://link.amazon/B0a6mpTMx' },
+      { id: 'curing-rack', name: 'Nonreactive curing surface or rack', searchTerm: 'nonreactive soap curing rack' },
+    ],
+  },
+  {
+    slug: 'violet-trio-two-oil-lavender-soap-recipe',
+    title: 'Violet Trio Two-Oil Lavender Soap Recipe',
+    seoTitle: 'Violet Trio Cold Process Soap Recipe | SoapSpice',
+    seoDescription: 'Make a three-layer violet, lilac, and ivory cold-process soap with olive oil, coconut oil, lavender fragrance, guide weights, safety notes, and illustrated steps.',
+    kind: 'recipe',
+    collection: 'SoapSpice 2027 Recipes',
+    excerpt: 'Create three clean horizontal layers of deep violet, lilac, and natural ivory with a two-oil olive and coconut base, lavender fragrance, and a careful beginner-friendly pour.',
+    publishedAt: '2026-12-13',
+    author: 'SoapSpice',
+    image: violetTrioImages.cover,
+    recipeDetails: {
+      yield: 'About 7–8 bars, depending on slice thickness and trimming',
+      oilWeight: '500 g',
+      superfat: '5%',
+      cure: 'Plan 6–8 weeks or longer, then assess the cured batch',
+      scent: 'Lavender fragrance oil · 15.94 g guide reference',
+      validationNote: 'The supplied guide records 68.68 g NaOH and 164.89 g distilled water for 400 g olive oil and 100 g regular 76° coconut oil at 5% superfat, plus 15.94 g of the documented lavender fragrance. The NaOH reference assumes 100% purity and the guide’s SAP values. Confirm the exact oil variants, current supplier SAP data, NaOH purity, and the fragrance’s current IFRA Category 9 limit; then validate the complete formula in the SoapSpice calculator before making. This is a planning reference, not a certified or physically tested batch.',
+      showIngredientAmazonLinks: true,
+      formula: [
+        { name: 'Olive oil', amount: '400 g', oilShare: '80%', note: 'Reserve 8 g from this total for the two color dispersions; it is not extra oil.', amazonLink: 'https://link.amazon/B05XVs4dh' },
+        { name: 'Coconut oil (76°)', amount: '100 g', oilShare: '20%', note: 'Use regular 76° coconut oil, not fractionated coconut oil.', amazonLink: 'https://link.amazon/B0ftBOaqY' },
+        { name: 'Sodium hydroxide (NaOH)', amount: '68.68 g', note: 'Guide reference at 5% superfat; assumes 100% purity. Recalculate for actual materials.', amazonLink: 'https://link.amazon/B0auKg6My' },
+        { name: 'Distilled water', amount: '164.89 g', note: 'Guide reference using the SoapSpice liquid estimate; revalidate if any formula input changes.', amazonSearchTerm: 'distilled water for cold process soap making' },
+        { name: 'Lavender fragrance oil', amount: '15.94 g', note: 'Use only after checking the exact product’s current supplier directions and IFRA Category 9 limit.', amazonLink: 'https://link.amazon/B02mN4Vg5' },
+        { name: 'Violet mica', amount: '0.5 g', note: 'Disperse in 4 g of olive oil already included in the formula; follow the colorant supplier’s rate.', amazonLink: 'https://link.amazon/B0evx9jDG' },
+        { name: 'Lilac mica', amount: '0.2 g', note: 'Disperse in the other 4 g of olive oil already included in the formula; follow the colorant supplier’s rate.', amazonLink: 'https://link.amazon/B0evx9jDG' },
+      ],
+      notes: [
+        'The base oils total 500 g: 400 g olive oil and 100 g regular 76° coconut oil. Do not substitute fractionated coconut oil or add a third base oil without recalculating.',
+        'The 8 g of olive oil used for the color slurries is taken from the 400 g total: use 4 g for violet mica and 4 g for lilac mica.',
+        'The listed NaOH assumes 100% purity and the guide’s oil SAP references. Confirm supplier data and actual NaOH purity, then validate the full formula in the calculator before weighing.',
+        'The fragrance amount is tied to the documented lavender product. Verify product identity, current cold-process guidance, and the IFRA Category 9 maximum before use; do not substitute another fragrance at the same weight.',
+        'The mica amounts are color starting points, not guaranteed shades. Follow the exact colorant supplier’s permitted rate for cold-process rinse-off soap.',
+        'Pattern, working time, unmolding, and lather vary with actual materials and process conditions. The supplied images illustrate the intended method and appearance.',
+      ],
+    },
+    body: [
+      {
+        heading: 'A beginner three-layer lavender soap',
+        paragraphs: [
+          'Violet Trio uses a simple two-oil base and separates the soap batter into deep violet, lilac, and natural ivory. The design is made with three horizontal pours rather than a complex swirl, so the main skill is waiting for each layer to support the next while keeping the remaining batter fluid.',
+          'This olive-rich formula can take longer to firm and unmold. The finished bars in the guide are a visual reference; your colors, layer edges, scent, and lather can differ.',
+        ],
+      },
+      {
+        heading: 'Review the complete 500 g formula',
+        paragraphs: [
+          'The guide specifies 400 g olive oil and 100 g regular 76° coconut oil. It records 68.68 g sodium hydroxide at 5% superfat, 164.89 g distilled water, and 15.94 g of its documented lavender fragrance. Add 0.5 g violet mica and 0.2 g lilac mica, each dispersed in 4 g olive oil reserved from the 400 g total.',
+          'These are guide reference amounts, not a substitute for a fresh calculation. The NaOH figure assumes 100% purity and specific SAP references. Verify the exact oil variants and supplier SAP information, check actual NaOH purity, and validate the complete formula in the calculator before making. Recalculate if any input changes.',
+        ],
+        table: {
+          caption: 'Guide reference amounts for one loaf',
+          headers: ['Ingredient', 'Amount', 'Use'],
+          rows: [
+            ['Olive oil', '400 g', 'Base oil; reserve 8 g total for both mica slurries.'],
+            ['Coconut oil (76°)', '100 g', 'Base oil; use regular coconut oil, not fractionated.'],
+            ['Sodium hydroxide (NaOH)', '68.68 g', 'Guide reference only; assumes 100% purity and must be recalculated.'],
+            ['Distilled water', '164.89 g', 'Guide reference; validate the complete formula before making.'],
+            ['Lavender fragrance oil', '15.94 g', 'Use only after checking the exact product’s current guidance and permitted rate.'],
+            ['Violet mica', '0.5 g', 'Disperse in 4 g of the olive oil already counted above.'],
+            ['Lilac mica', '0.2 g', 'Disperse in the other 4 g of the olive oil already counted above.'],
+          ],
+        },
+        bullets: [
+          'Weigh every ingredient by mass on suitable, checked scales; do not use cups or spoons.',
+          'Check that the selected oils, units, superfat, and fragrance inputs match your intended batch before validating.',
+          'Confirm the exact fragrance’s current IFRA Category 9 limit and the mica supplier’s permitted rate; the calculator is not a compliance certificate.',
+        ],
+      },
+      {
+        heading: 'Prepare a safe workspace and lye solution',
+        paragraphs: [
+          'Set a straight silicone loaf mold in a rigid support, level it, and confirm at least 900 mL usable capacity with headroom. Gather a suitable gram scale, heat-rated lye-compatible vessel, stainless-steel pot, thermometer, immersion blender, dedicated spoons or spatulas, and protective equipment.',
+          'Wear chemical splash goggles, compatible alkali-resistant gloves, long sleeves covering the wrists, long trousers, and closed shoes. Work with ventilation, away from children, pets, food, and interruptions. Follow the current sodium hydroxide safety data sheet. Do not use aluminum or household glass for lye solution.',
+        ],
+        images: [violetTrioImages.workspace],
+        steps: [
+          'Weigh the freshly validated distilled-water amount into a stable, heat-rated, lye-compatible vessel. Weigh sodium hydroxide separately in a dry compatible cup.',
+          'Slowly add sodium hydroxide to the water while stirring gently. Never pour water onto dry lye. Keep your face away from dust and mist, and let the solution cool in a secure, ventilated place. Do not seal it airtight while hot.',
+          'Follow the product safety data sheet. For skin exposure, flush immediately with plenty of water; do not neutralize skin with vinegar. Eye exposure needs immediate irrigation and urgent medical assistance.',
+        ],
+      },
+      {
+        heading: 'Melt the oils and prepare both colors',
+        paragraphs: [
+          'Measure 8 g from the 400 g olive oil and divide it into two 4 g portions for the mica dispersions. Add the remaining 392 g olive oil and all 100 g coconut oil to the main pot; the reserved oil is already counted in the 500 g oil total.',
+        ],
+        images: [violetTrioImages.blending],
+        steps: [
+          'Gently melt the coconut oil completely, remove it from the heat, and add the main olive oil.',
+          'Disperse the violet mica in one 4 g portion of reserved olive oil and the lilac mica in the other 4 g portion. Avoid raising powder dust and use colorants approved for cold-process rinse-off soap.',
+          'Let the oils and lye solution approach roughly 35–40°C (95–104°F), keeping the coconut oil fully liquid. The temperatures do not need to match exactly.',
+          'Measure the documented lavender fragrance into a compatible cup. Confirm the exact product’s current cold-process directions and permitted use rate before continuing.',
+        ],
+      },
+      {
+        heading: 'Emulsify, scent, and divide the batter',
+        paragraphs: [
+          'With the immersion blender switched off, slowly add the cooled lye solution to the oils. Tilt the blender to release trapped air, keep the bell submerged, and alternate short pulses with hand stirring. Stop when the batter is uniform and stable with no oily streaks.',
+        ],
+        steps: [
+          'If the batter separates after a brief pause, stir and pulse a little more until it remains evenly emulsified.',
+          'Hand-stir in the verified lavender fragrance amount. Do not add a substitute fragrance at the same weight without checking its own supplier guidance and limit.',
+          'Divide the batter into three approximately equal portions, about 247.2 g each before the mica dispersions. Stir violet into the first portion, lilac into the second, and leave the third natural ivory.',
+          'Keep the waiting portions gently stirred. Stop blending while the batter remains pourable; thick batter can prevent neat layers.',
+        ],
+      },
+      {
+        heading: 'Pour the violet, lilac, and ivory layers',
+        paragraphs: [
+          'Pour the violet portion first into the level supported mold. Let its surface begin to support the next layer without forming a hard crust. A tiny test dab of lilac near the surface can help you judge whether it is ready to hold the middle layer.',
+        ],
+        images: [violetTrioImages.layerGuide],
+        steps: [
+          'Pour the violet layer and settle it gently. Keep the lilac and ivory portions fluid with occasional hand stirring.',
+          'When the first layer supports a small test dab, pour lilac slowly over the back of a wide spatula held close to the surface.',
+          'Let the lilac layer support a tiny dab of ivory, then pour the ivory over the back of the spatula to finish.',
+          'Use all of the final portion and smooth lightly. Avoid deep top decoration, heavy tapping, or poking through the layers.',
+        ],
+        bullets: [
+          'The high-olive batter may take time to thicken. Judge the layer support by the batter rather than following a fixed number of minutes.',
+          'If the final portion becomes too thick, spoon it gently rather than dropping heavy lumps from a height. A two-layer design is a simpler next attempt.',
+          'The cutting panel shows a later, firm loaf. Keep the fresh soap in its supported mold until it is ready to unmold.',
+        ],
+      },
+      {
+        heading: 'Set, cut, and cure patiently',
+        paragraphs: [
+          'Leave the loaf level in a secure place with a loose rigid cover that does not touch the batter. Avoid heavy insulation in warm rooms, and do not use an oven or heating pad. Monitor for overheating, swelling, or cracking and allow it to cool safely if needed.',
+        ],
+        steps: [
+          'Start checking after 48–72 hours, but do not unmold by the clock if the loaf remains soft or sticky. This olive-rich formula may need longer to release cleanly.',
+          'Keep gloves on while handling fresh soap. Support the loaf as you peel back the silicone mold, and cut only once it holds its shape.',
+          'Mark slices about 2–2.5 cm thick and use a smooth, non-serrated cutter on a stable surface. If the loaf smears or dents, stop and wait.',
+          'Cure bars spaced apart on a nonreactive surface in a dry, airy place away from direct sun and heaters. Plan 6–8 weeks or longer as a cautious starting schedule, not a tested endpoint.',
+        ],
+        bullets: [
+          'Keep a batch record with actual weights, ingredient lots, NaOH purity, temperatures, making date, and cure observations.',
+          'Unexplained leaking liquid, oily pockets, crystals, separation, or uncertain weights require isolating the batch and seeking experienced assessment. Cure time alone does not correct excess lye.',
+          'Use a draining dish so a cured bar can dry between uses. No therapeutic or sensitive-skin claims are made for this recipe.',
+        ],
+      },
+      {
+        heading: 'Troubleshoot the first layered batch',
+        paragraphs: [
+          'The time between pours depends on the actual fragrance, temperatures, stable emulsion, and how much the batter was blended. Record what happened before changing a later batch.',
+        ],
+        table: {
+          caption: 'Common three-layer soap observations',
+          headers: ['Observation', 'What to review'],
+          rows: [
+            ['The next layer sinks', 'The lower layer may not have supported it yet; use a tiny test dab and allow more time without letting a hard crust form.'],
+            ['Layers break or separate', 'Keep the surfaces fresh enough to contact and pour slowly over a spatula close to the batter.'],
+            ['A waiting portion gets too thick', 'Reduce excess blending and keep waiting batter gently stirred; try the simpler two-layer version next time.'],
+            ['Loaf remains soft after a few days', 'Allow more setting time; review weights and process conditions if softness persists unusually.'],
+            ['Early lather seems low', 'Allow an appropriate cure and assess a trial bar; water hardness and use also affect lather.'],
+          ],
+        },
+      },
+    ],
+    ingredients: [
+      { id: 'olive-oil', name: 'Olive oil · 400 g', searchTerm: 'olive oil for cold process soap making', note: 'Reserve 8 g from this total, split into two 4 g color dispersions.', amazonLink: 'https://link.amazon/B05XVs4dh' },
+      { id: 'coconut-oil-76', name: 'Coconut oil (76°) · 100 g', searchTerm: 'regular 76 degree coconut oil for soap making', note: 'Use regular coconut oil, not fractionated coconut oil.', amazonLink: 'https://link.amazon/B0ftBOaqY' },
+      { id: 'sodium-hydroxide', name: 'Sodium hydroxide (NaOH) · 68.68 g reference', searchTerm: 'sodium hydroxide beads for soap making', note: 'Reference assumes 100% purity; verify and recalculate before making.', amazonLink: 'https://link.amazon/B0auKg6My' },
+      { id: 'distilled-water', name: 'Distilled water · 164.89 g reference', searchTerm: 'distilled water for cold process soap making', note: 'Revalidate the complete formula before making.' },
+      { id: 'lavender-fragrance-oil', name: 'Lavender fragrance oil · 15.94 g reference', searchTerm: 'lavender fragrance oil for cold process soap making', note: 'Confirm exact product identity, current directions, and IFRA Category 9 limit.', amazonLink: 'https://link.amazon/B02mN4Vg5' },
+      { id: 'violet-mica', name: 'Violet mica · 0.5 g', searchTerm: 'violet mica for cold process soap colorant', note: 'Disperse in 4 g olive oil already included in the formula; follow supplier limits.', amazonLink: 'https://link.amazon/B0evx9jDG' },
+      { id: 'lilac-mica', name: 'Lilac mica · 0.2 g', searchTerm: 'lilac mica for cold process soap colorant', note: 'Disperse in the other 4 g olive oil already included in the formula; follow supplier limits.', amazonLink: 'https://link.amazon/B0evx9jDG' },
+    ],
+    equipment: [
+      { id: 'digital-scale', name: 'Suitable digital gram scale', searchTerm: 'reliable digital gram scale for soap making' },
+      { id: 'precision-scale', name: 'Precision scale for small mica weights', searchTerm: '0.01g precision scale for soap making mica' },
+      { id: 'chemical-splash-goggles', name: 'Chemical splash goggles', searchTerm: 'chemical splash goggles for sodium hydroxide handling' },
+      { id: 'chemical-gloves', name: 'Compatible alkali-resistant gloves', searchTerm: 'alkali resistant gloves sodium hydroxide soap making', amazonLink: 'https://link.amazon/B03TSUJhI' },
+      { id: 'protective-clothing', name: 'Long sleeves, trousers, and closed shoes', searchTerm: 'protective clothing for soap making sodium hydroxide' },
+      { id: 'lye-pitcher', name: 'Heat-rated, lye-compatible vessel', searchTerm: 'heat resistant polypropylene lye pitcher soap making', amazonLink: 'https://link.amazon/B0cE7Qk6r' },
+      { id: 'stainless-steel-pot', name: 'Stainless-steel mixing pot', searchTerm: 'stainless steel soap making pot' },
+      { id: 'thermometer', name: 'Thermometer', searchTerm: 'thermometer for cold process soap making' },
+      { id: 'immersion-blender', name: 'Immersion blender', searchTerm: 'immersion blender cold process soap making' },
       { id: 'supported-loaf-mold', name: 'Supported silicone loaf mold · at least 900 mL', searchTerm: 'supported silicone soap loaf mold', amazonLink: 'https://link.amazon/B0a6mpTMx' },
       { id: 'soap-cutter', name: 'Smooth soap cutter or non-serrated blade', searchTerm: 'soap loaf cutter for handmade soap', amazonLink: 'https://link.amazon/B0a6mpTMx' },
       { id: 'curing-rack', name: 'Nonreactive curing surface or rack', searchTerm: 'nonreactive soap curing rack' },
