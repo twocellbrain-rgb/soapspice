@@ -32,6 +32,7 @@ export type PublishedSoapmakingPost = {
     cure: string;
     scent: string;
     validationNote: string;
+    formulaCaption?: string;
     formula: Array<{
       name: string;
       amount: string;
@@ -453,6 +454,58 @@ const violetTrioImages = {
     width: 1254,
     height: 1254,
     caption: 'Follow the four views from the three prepared portions to pouring and cutting the later firm loaf.',
+  },
+} satisfies Record<string, PublishedSoapmakingImage>;
+
+const firstLightArchImages = {
+  cover: {
+    src: '/images/first-light-arch-cover.jpeg',
+    alt: 'Apricot-colored cold-process soap bars with cream half-round sunrise inserts rising from the bottom edge',
+    width: 1536,
+    height: 1024,
+    caption: 'First Light Arch uses one cream half-round insert inside each apricot-colored bar; the photo is a visual reference.',
+  },
+  workspace: {
+    src: '/images/first-light-workspace.jpeg',
+    alt: 'Supported loaf mold, half-round insert channel, soapmaking tools, protective gear, scales, and finished apricot-and-cream bars arranged on a worktop',
+    width: 1536,
+    height: 1024,
+    caption: 'Check the actual mold dimensions, supports, tool compatibility, and protective equipment before either session.',
+  },
+  mixingRoutine: {
+    src: '/images/first-light-mixing-routine.jpeg',
+    alt: 'Two-panel illustration showing sodium hydroxide being added to water and an immersion blender mixing soap batter',
+    width: 1774,
+    height: 887,
+    caption: 'Add sodium hydroxide to water, then emulsify the oils and cooled solution with the blender bell submerged.',
+  },
+  insertMold: {
+    src: '/images/first-light-insert-mold.jpeg',
+    alt: 'Two-panel illustration showing unscented cream soap poured into a supported half-round channel and the firm insert released',
+    width: 1254,
+    height: 1254,
+    caption: 'Make the cream insert first, allow it to firm, then release and dry-fit the half-round rod.',
+  },
+  archPlacement: {
+    src: '/images/first-light-arch-placement.jpeg',
+    alt: 'Two-panel illustration showing a cream half-round insert anchored flat-side down and apricot batter poured along both sides',
+    width: 1774,
+    height: 887,
+    caption: 'Seat the insert flat-side down on a thin film of batter and keep the gaps even on both sides.',
+  },
+  fillAndCut: {
+    src: '/images/first-light-fill-and-cut.jpeg',
+    alt: 'Two-panel illustration showing apricot batter covering the insert and a firm loaf being cut crosswise into bars',
+    width: 1774,
+    height: 887,
+    caption: 'Pour low over a spatula to cover the insert; cut the loaf only after it is firm enough to release cleanly.',
+  },
+  curing: {
+    src: '/images/first-light-curing.jpeg',
+    alt: 'Apricot-colored soap bars with cream sunrise inserts spaced out for curing, one loosely wrapped with a paper band',
+    width: 1536,
+    height: 1024,
+    caption: 'Keep the insert visible when wrapping, and cure the bars with space for airflow before assessing them.',
   },
 } satisfies Record<string, PublishedSoapmakingImage>;
 
@@ -6111,6 +6164,189 @@ export const publishedSoapmakingPosts: PublishedSoapmakingPost[] = [
       { id: 'immersion-blender', name: 'Immersion blender', searchTerm: 'immersion blender cold process soap making' },
       { id: 'supported-loaf-mold', name: 'Supported silicone loaf mold · at least 900 mL', searchTerm: 'supported silicone soap loaf mold', amazonLink: 'https://link.amazon/B0a6mpTMx' },
       { id: 'soap-cutter', name: 'Smooth soap cutter or non-serrated blade', searchTerm: 'soap loaf cutter for handmade soap', amazonLink: 'https://link.amazon/B0a6mpTMx' },
+      { id: 'curing-rack', name: 'Nonreactive curing surface or rack', searchTerm: 'nonreactive soap curing rack' },
+    ],
+  },
+  {
+    slug: 'first-light-arch-apricot-sunrise-soap-recipe',
+    title: 'First Light Arch Soap Recipe: Apricot Sunrise Bars',
+    seoTitle: 'First Light Arch Cold Process Soap Recipe | SoapSpice',
+    seoDescription: 'Make unscented apricot cold-process soap with a cream sunrise insert. Follow separate batch weights, mold setup, safe pouring, cutting, and curing steps.',
+    kind: 'recipe',
+    collection: 'SoapSpice 2027 Recipes',
+    excerpt: 'Build a cream half-round sunrise into apricot soap with two separate unscented batches: mold the insert first, then anchor it inside the fresh loaf.',
+    publishedAt: '2026-12-17',
+    author: 'SoapSpice',
+    image: firstLightArchImages.cover,
+    recipeDetails: {
+      yield: 'About 7–8 body-loaf bars, plus any surplus insert batter',
+      oilWeight: '100 g insert batch + 500 g body batch',
+      superfat: '5% for each separately calculated batch',
+      cure: 'Plan 4–6 weeks from the main pour, or longer if needed',
+      scent: 'Unscented; no fragrance or essential oil',
+      formulaCaption: 'Separate batches: cream insert first / apricot body second',
+      validationNote: 'The supplied guide lists 13.90 g NaOH and 32.13 g water for the 100 g insert batch, and 69.52 g NaOH and 160.63 g water for the 500 g body batch, each at 5% superfat. These references match SoapSpice’s current calculator logic and listed SAP values, assuming 100% NaOH purity. Supplier SAP entries still require review: confirm the exact oil variants, supplier data, and actual NaOH purity, then validate each complete batch separately before making. Never combine the two lye amounts or water amounts. This is a planning recipe, not a certified or physically batch-tested formula.',
+      showIngredientAmazonLinks: true,
+      formula: [
+        { name: 'Olive oil', amount: '45.00 g / 225.00 g', oilShare: '45% / 45%', note: 'Insert / body. Reserve 5.00 g from the body batch for the mica slurry; put the other 220.00 g in the body pot.', amazonLink: 'https://link.amazon/B05XVs4dh' },
+        { name: 'Palm oil (fruit oil)', amount: '30.00 g / 150.00 g', oilShare: '30% / 30%', note: 'Insert / body. Do not substitute palm kernel oil or shortening.', amazonLink: 'https://link.amazon/B0dSC1T4M' },
+        { name: 'Coconut oil (76°)', amount: '20.00 g / 100.00 g', oilShare: '20% / 20%', note: 'Insert / body. Use regular 76-degree coconut oil, not fractionated coconut oil.', amazonLink: 'https://link.amazon/B0ftBOaqY' },
+        { name: 'Castor oil', amount: '5.00 g / 25.00 g', oilShare: '5% / 5%', note: 'Insert / body.', amazonSearchTerm: 'pure castor oil for cold process soap making' },
+        { name: 'Sodium hydroxide (NaOH)', amount: '13.90 g / 69.52 g reference', note: 'Insert / body at 5% superfat. Reference assumes 100% purity; recalculate and validate separately.', amazonLink: 'https://link.amazon/B0auKg6My' },
+        { name: 'Distilled water', amount: '32.13 g / 160.63 g reference', note: 'Insert / body; use distilled water and revalidate each complete batch.', amazonSearchTerm: 'distilled water for cold process soap making' },
+        { name: 'Apricot mica', amount: '0 g / 0.50 g starting shade', note: 'Insert / body. Disperse in 5.00 g olive oil reserved from the body batch; follow the colorant supplier’s rinse-off rate.', amazonLink: 'https://link.amazon/B0evx9jDG' },
+      ],
+      notes: [
+        'The insert and body formulas are separate. Make the insert with its own 100 g oil total, NaOH, and water; make the body with its own 500 g oil total, NaOH, and water. Never combine lye or water amounts across the two sessions.',
+        'Each batch uses olive oil 45%, palm fruit oil 30%, regular 76° coconut oil 20%, and castor oil 5%. Confirm the exact oil identity and supplier SAP data before recalculating.',
+        'The NaOH references assume 100% purity. Use the actual material purity in a fresh calculation; do not adjust lye by eye.',
+        'The body’s 5 g olive-oil color slurry is part of its 225 g olive-oil amount. Add 220 g to the main pot and return the complete slurry; do not add extra oil.',
+        'Use only a cosmetic colorant suitable for cold-process rinse-off soap and stay within its supplier rate. The cream insert is uncolored.',
+        'This is an unscented edition. Do not add citrus oil, fragrance, essential oil, food coloring, glitter, or botanicals without a fresh formula and suitability review.',
+      ],
+    },
+    body: [
+      {
+        heading: 'Plan two sessions, not one combined batch',
+        paragraphs: [
+          'First Light Arch creates a solid cream half-round insert that rises from the bottom edge of each apricot-colored bar. Make a small, unscented insert batch in its own half-round channel. Once the rod is firm enough to handle, make a separate unscented body batch and anchor the rod along the bottom of the loaf mold.',
+          'This is an intermediate design because the insert must release intact and stay centered while the body batter is poured. Practice a plain batch first. The guide estimates about 30–45 minutes for the insert and 45–60 minutes for the body, plus setting and curing time; actual timing varies.',
+          'The formula table lists the insert amounts first and the body amounts second. Keep two batch records and weigh each column independently. The extra insert batter goes into a small spare mold; use only one continuous rod in the main loaf.',
+        ],
+        table: {
+          caption: 'Ingredient weights: insert batch first / body batch second',
+          headers: ['Ingredient', 'Insert · 100 g oils', 'Body · 500 g oils', 'Use'],
+          rows: [
+            ['Olive oil', '45.00 g', '225.00 g', 'Reserve 5.00 g from body olive oil for mica.'],
+            ['Palm oil (fruit oil)', '30.00 g', '150.00 g', 'Use palm fruit oil, not palm kernel or shortening.'],
+            ['Coconut oil (76°)', '20.00 g', '100.00 g', 'Regular coconut oil; not fractionated.'],
+            ['Castor oil', '5.00 g', '25.00 g', 'Complete each oil blend to 100% of its batch.'],
+            ['Total oils', '100.00 g', '500.00 g', 'Two separate batches.'],
+            ['Sodium hydroxide (NaOH)', '13.90 g reference', '69.52 g reference', '5% superfat; assumes 100% purity. Recalculate each batch.'],
+            ['Distilled water', '32.13 g reference', '160.63 g reference', 'Separate water amount for each lye solution.'],
+            ['Apricot mica', 'None', '0.50 g starting shade', 'Disperse body mica in 5.00 g reserved olive oil.'],
+            ['Fragrance / essential oil', 'None', 'None', 'This edition is unscented.'],
+          ],
+        },
+      },
+      {
+        heading: 'Prepare compatible molds and full protective gear',
+        paragraphs: [
+          'Use a straight silicone loaf mold in a rigid support with at least 1 litre usable capacity and headroom. The guide suggests an inside size near 18 × 7 × 8 cm, but check the actual volume and dimensions before batching. Level the mold.',
+          'For the insert, use a dedicated soap-compatible silicone half-round trough about 3 cm across, 1.5 cm deep, and 18 cm long. Support it so it cannot roll or spread. Have a small spare cavity ready for excess insert or body batter; never force excess into a full mold.',
+          'Wear chemical splash goggles, compatible alkali-resistant gloves, sleeves covering the wrists, long trousers, and closed shoes. Ventilate and keep children, pets, food, and interruptions away. Keep protective gear on during raw-soap handling and cleanup.',
+        ],
+        images: [firstLightArchImages.workspace],
+        bullets: [
+          'Use a stable gram scale and a precision scale for small mica weights; check scale performance, not only displayed resolution.',
+          'Use heat-rated, lye-compatible polypropylene or stainless steel for the solution. Do not use aluminum or household glass.',
+          'Keep dedicated soapmaking tools separate from food equipment, and follow each tool and chemical manufacturer’s compatibility guidance.',
+        ],
+      },
+      {
+        heading: 'Repeat the safe mixing routine for each batch',
+        paragraphs: [
+          'Make the insert and body as two independent cold-process batches. Do not combine their NaOH, water, or oil weights. For each session, use only the freshly validated amounts in its column.',
+        ],
+        images: [firstLightArchImages.mixingRoutine],
+        steps: [
+          'Weigh that batch’s distilled water into a stable compatible vessel. Weigh its sodium hydroxide separately into a dry compatible cup.',
+          'Slowly add sodium hydroxide to the water while stirring gently—never water onto dry NaOH. Avoid dust and mist, keep your face back, and let the solution cool securely. Do not seal a hot lye pitcher airtight.',
+          'Fully melt and mix the palm oil before weighing. Melt the hard oils, combine them with that batch’s other oils, and aim for both the oils and lye solution to be near 38–43°C (100–110°F), with all hard fats liquid.',
+          'With the blender off, add the lye solution to the oils. Release trapped air from the blender bell and keep it submerged. Alternate short pulses with stirring until no oily streaks remain and the emulsion stays uniform after a pause.',
+          'Do not treat thickening from cooling fats alone as proof of a stable emulsion. If the mixture separates, pause and continue gentle stirring and short submerged pulses until it is uniform.',
+        ],
+      },
+      {
+        heading: 'Session A: pour and release the cream insert',
+        paragraphs: [
+          'Use only the insert-batch column. Leave this batter uncolored and unscented so it forms the natural cream sunrise. The trough’s open flat face becomes the underside of the finished half-round rod.',
+        ],
+        images: [firstLightArchImages.insertMold],
+        steps: [
+          'At light trace, pour the 100 g oil insert batter into the supported half-round channel. Smooth the open top flat without mounding it above the rim.',
+          'Pour leftover insert batter into the spare mold; do not force it into the channel. Keep the trough level and protected while it sets.',
+          'Start checking for release after 24–48 hours, but allow longer if the insert remains soft. With gloves on, peel the flexible silicone away only when the rod holds its shape without bending, denting, or tearing.',
+          'Trim one continuous half-cylinder to about 17.5 cm for an 18 cm loaf mold, with square ends. Dry-fit it flat-side down and dome up, centered along the mold floor with apricot space on both sides.',
+          'Make the body only when the insert is firm enough to handle. Keep it clean and protected while waiting; test the fit and contact rather than assuming a dusty or fully cured insert will bond.',
+        ],
+      },
+      {
+        heading: 'Session B: anchor the arch and pour the apricot body',
+        paragraphs: [
+          'Make the body with its own freshly validated 500 g oil batch. Keep the batter fluid and light. The insert must sit on the mold floor as a solid half-disc, not float above a thick base or form a hollow U.',
+        ],
+        images: [firstLightArchImages.archPlacement],
+        steps: [
+          'Reserve 5.00 g from the body batch’s 225.00 g olive oil. Disperse 0.50 g apricot mica in that reserved portion, then add the full slurry to the stable body emulsion and hand-stir until uniform. The remaining 220.00 g olive oil goes into the main pot. Add no extra oil.',
+          'Spread only a very thin film of fresh apricot batter along the mold floor centerline. Set the firm cream rod flat-side down, curved dome up, with equal space at both sides.',
+          'Spoon a little body batter gently along each side to anchor the rod. Hold it steady with a silicone spatula if needed. If it rolls or lifts, stop and reseat it before the mold is full.',
+          'Pour the remaining body batter low over a broad spatula, alternating sides until the insert is covered. Fill evenly, tap only gently, stop below the rim, and put any extra in the spare cavity.',
+          'Leave the loaf level with a loose cover that does not touch the batter. Avoid heavy insulation in a warm room and do not force gel in an oven. If it swells or cracks from heat, remove insulation safely and let it cool.',
+        ],
+      },
+      {
+        heading: 'Unmold, cut, and cure before assessing',
+        paragraphs: [
+          'Check for clean release after about 24–48 hours, but wait longer if the loaf smears, dents, or remains soft. Keep gloves on while handling fresh soap. Support the loaf as you release it from the mold.',
+        ],
+        images: [firstLightArchImages.fillAndCut, firstLightArchImages.curing],
+        steps: [
+          'When firm, cut crosswise into slices about 2–2.5 cm thick using a smooth cutter or wire on a stable surface. An 18 cm loaf may yield roughly 7–8 slices before trimming.',
+          'Look for the cream sunrise rising from the bottom edge on each cut face. If the insert separates or pulls out, keep the trial for assessment and revise contact and anchoring before another batch.',
+          'Cure the bars for at least 4–6 weeks from the main pour, or longer if needed. Space them apart on a nonreactive surface in a dry, airy room away from direct sun and heaters; turn periodically if airflow underneath is restricted.',
+          'Record actual weights, ingredient lots, NaOH purity, temperatures, and dates. Cure helps a correctly made bar lose water and develop structure; it cannot correct excess lye or separation.',
+          'Assess the fully cured batch before gifting. Isolate soap with unexplained liquid pockets, leakage, crystals, or oily separation and seek experienced assessment; do not use or gift questionable bars.',
+        ],
+        bullets: [
+          'Keep the cream insert visible when wrapping with a narrow breathable paper band, and identify ingredients accurately.',
+          'Store finished bars dry and use a draining dish between uses.',
+          'Firmness or pH strips alone do not certify safety. This article makes no therapeutic or sensitive-skin claims.',
+        ],
+      },
+      {
+        heading: 'Troubleshoot the arch design',
+        paragraphs: [
+          'Keep the design simple: one uncolored insert, one apricot body, no scent, no glitter, and no decorative top. The sunrise effect comes from the half-round mold and how the insert is placed.',
+        ],
+        table: {
+          caption: 'Common observations and what to review',
+          headers: ['What you notice', 'What to review'],
+          rows: [
+            ['The sunrise floats', 'Use only a thin anchoring smear and seat the insert flat-side down on the mold floor.'],
+            ['The rod rolls or shifts', 'Check the flat face and mold level; support both sides gently with fresh body batter.'],
+            ['Gaps form around the insert', 'Keep body batter fluid and pour low along both sides to reduce trapped air.'],
+            ['The insert tears during release', 'Allow more setting time and peel silicone gently; do not force a soft rod.'],
+            ['The cream insert detaches', 'Review cleanliness, age, contact, and handling; trial the bond before gifting or sale.'],
+            ['Apricot is too pale or dark', 'Test the mica and oil color, and stay within the supplier’s permitted rate.'],
+            ['The loaf is soft or looks suspect', 'Wait if it is simply setting; isolate it for assessment if leaking or separated.'],
+          ],
+        },
+      },
+    ],
+    ingredients: [
+      { id: 'olive-oil', name: 'Olive oil · 45 g insert / 225 g body', searchTerm: 'olive oil for cold process soap making', note: 'Reserve 5 g from the body amount for the mica slurry.', amazonLink: 'https://link.amazon/B05XVs4dh' },
+      { id: 'palm-oil', name: 'Palm oil (fruit oil) · 30 g / 150 g', searchTerm: 'palm fruit oil for cold process soap making', note: 'Not palm kernel oil or shortening.', amazonLink: 'https://link.amazon/B0dSC1T4M' },
+      { id: 'coconut-oil-76', name: 'Coconut oil (76°) · 20 g / 100 g', searchTerm: 'regular 76 degree coconut oil for soap making', note: 'Not fractionated coconut oil.', amazonLink: 'https://link.amazon/B0ftBOaqY' },
+      { id: 'castor-oil', name: 'Castor oil · 5 g / 25 g', searchTerm: 'pure castor oil for cold process soap making' },
+      { id: 'sodium-hydroxide', name: 'Sodium hydroxide (NaOH) · 13.90 g / 69.52 g reference', searchTerm: 'sodium hydroxide beads for soap making', note: 'Guide reference assumes 100% purity; recalculate and validate each batch.', amazonLink: 'https://link.amazon/B0auKg6My' },
+      { id: 'distilled-water', name: 'Distilled water · 32.13 g / 160.63 g reference', searchTerm: 'distilled water for cold process soap making', note: 'Use a separate water amount for each batch.' },
+      { id: 'apricot-mica', name: 'Apricot mica · 0.50 g for body batch', searchTerm: 'apricot mica for cold process soap colorant', note: 'Disperse in 5 g olive oil already counted in the body formula.', amazonLink: 'https://link.amazon/B0evx9jDG' },
+    ],
+    equipment: [
+      { id: 'digital-scale', name: 'Accurate digital gram scale', searchTerm: 'accurate digital gram scale soap making' },
+      { id: 'precision-scale', name: 'Precision scale for mica', searchTerm: '0.01 g precision scale for soap making mica' },
+      { id: 'chemical-splash-goggles', name: 'Chemical splash goggles', searchTerm: 'chemical splash goggles sodium hydroxide' },
+      { id: 'chemical-gloves', name: 'Alkali-resistant gloves', searchTerm: 'alkali resistant gloves sodium hydroxide soap making', amazonLink: 'https://link.amazon/B03TSUJhI' },
+      { id: 'protective-clothing', name: 'Long sleeves, trousers, and closed shoes', searchTerm: 'protective clothing for soap making sodium hydroxide' },
+      { id: 'lye-pitcher', name: 'Heat-rated lye-compatible pitcher', searchTerm: 'heat resistant polypropylene lye pitcher soap making', amazonLink: 'https://link.amazon/B0cE7Qk6r' },
+      { id: 'stainless-steel-pot', name: 'Stainless-steel mixing pot', searchTerm: 'stainless steel soap making pot' },
+      { id: 'thermometer', name: 'Thermometer', searchTerm: 'thermometer for cold process soap making' },
+      { id: 'immersion-blender', name: 'Immersion blender', searchTerm: 'immersion blender cold process soap making' },
+      { id: 'supported-loaf-mold', name: 'Supported silicone loaf mold · 1 L or larger', searchTerm: 'supported silicone loaf mold cold process soap', amazonLink: 'https://link.amazon/B0a6mpTMx' },
+      { id: 'half-round-insert-mold', name: 'Supported half-round silicone insert channel', searchTerm: 'half round silicone soap insert mold' },
+      { id: 'soap-cutter', name: 'Smooth cutter or soap-cutting wire', searchTerm: 'soap loaf cutter wire for handmade soap', amazonLink: 'https://link.amazon/B0a6mpTMx' },
+      { id: 'spare-mold', name: 'Small spare cavity mold for extra batter', searchTerm: 'small silicone soap mold cavity' },
       { id: 'curing-rack', name: 'Nonreactive curing surface or rack', searchTerm: 'nonreactive soap curing rack' },
     ],
   },

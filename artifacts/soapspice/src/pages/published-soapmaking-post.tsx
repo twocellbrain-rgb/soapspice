@@ -262,7 +262,7 @@ export default function PublishedSoapmakingPostPage() {
                   </dl>
                   <div className="scp-formula-table-wrap">
                     <table className="scp-formula-table">
-                      <caption>Ingredients for one batch</caption>
+                      <caption>{post.recipeDetails.formulaCaption ?? 'Ingredients for one batch'}</caption>
                       <thead><tr><th scope="col">Ingredient</th><th scope="col">Amount</th><th scope="col">Oil share</th></tr></thead>
                       <tbody>
                         {post.recipeDetails.formula.map((item, formulaIndex) => (

@@ -144,7 +144,7 @@ test('generated sitemap includes every indexable canonical page and excludes ses
   assert.equal(new Set(urls).size, urls.length);
   assert.equal(lastmods.length, urls.length);
   assert.ok(lastmods.every(date => /^\d{4}-\d{2}-\d{2}$/.test(date)));
-  assert.deepEqual([...new Set(lastmods)], ['2026-12-13'], 'keep sitemap dates aligned with the latest meaningful public content update');
+  assert.deepEqual([...new Set(lastmods)], ['2026-12-17'], 'keep sitemap dates aligned with the latest meaningful public content update');
   for (const route of staticPaths.filter(route => !indexablePaths.includes(route))) {
     assert.ok(!urls.includes(pageSeo(route).canonical), route);
   }
@@ -410,7 +410,7 @@ test('Caribbean sunset layered recipe is indexable and uses one Amazon article l
   assert.ok(article.indexOf('id="post-shopping"') > article.indexOf('</article>'));
   const schema = JSON.parse(article.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
   assert.ok(schema['@graph'].some(entity => entity['@type'] === 'Article' && entity.headline === post.title && entity.image === seo.image));
-  assert.ok(sitemapXml().includes('<lastmod>2026-12-13</lastmod>'));
+  assert.ok(sitemapXml().includes('<lastmod>2026-12-17</lastmod>'));
 
   const heroImage = await readFile(new URL('images/caribbean-sunset-layered-soap.jpg', output));
   assert.deepEqual([...heroImage.subarray(0, 3)], [0xff, 0xd8, 0xff]);
@@ -2519,6 +2519,87 @@ test('Violet Trio joins the 2027 collection with all PDF illustrations and suppl
   ];
   assert.equal(images.length, 4, 'the cover and all three additional embedded PDF illustrations should be used');
   assert.equal(new Set(images.map(image => image.src)).size, 4, 'each extracted PDF image should be used once');
+  for (const image of images) {
+    assert.ok(article.includes(`src="${image.src}"`), `Image should appear in the rendered recipe: ${image.src}`);
+    const localImage = await readFile(new URL(`.${image.src}`, output));
+    assert.deepEqual([...localImage.subarray(0, 3)], [0xff, 0xd8, 0xff]);
+  }
+});
+
+test('First Light Arch joins the 2027 collection with both batches, all PDF images, and relevant Amazon links', async () => {
+  const post = publishedSoapmakingPosts.find(entry => entry.slug === 'first-light-arch-apricot-sunrise-soap-recipe');
+  assert.ok(post, 'the First Light Arch recipe should be published');
+  assert.equal(post.kind, 'recipe');
+  assert.equal(post.collection, 'SoapSpice 2027 Recipes');
+  assert.equal(post.recipeDetails.oilWeight, '100 g insert batch + 500 g body batch');
+  assert.equal(post.recipeDetails.formula.length, 7);
+
+  const route = `/recipes/${post.slug}`;
+  assert.ok(indexablePaths.includes(route));
+  assert.ok(staticPaths.includes(route));
+  assert.ok(sitemapXml().includes(pageSeo(route).canonical));
+
+  const index = await htmlFor('/recipes');
+  assert.ok(index.includes('data-testid="post-collection-soapspice-2027-recipes"'));
+  assert.ok(index.includes(`href="${route}"`));
+  assert.ok(index.includes(post.title));
+
+  const article = await htmlFor(route);
+  const seo = pageSeo(route);
+  assert.equal(seo.title, 'First Light Arch Cold Process Soap Recipe | SoapSpice');
+  assert.ok(seo.description.length >= 130 && seo.description.length <= 160);
+  assert.equal(seo.canonical, `https://soapspice.com${route}/`);
+  assert.equal(seo.image, 'https://soapspice.com/images/first-light-arch-cover.jpeg');
+  for (const phrase of [
+    'SoapSpice 2027 Recipes',
+    '45.00 g',
+    '225.00 g',
+    '13.90 g',
+    '69.52 g',
+    '32.13 g',
+    '160.63 g',
+    '100 g insert batch',
+    '500 g body batch',
+    'never water onto dry NaOH',
+    'Unscented',
+    '4–6 weeks',
+    'half-round',
+  ]) assert.ok(article.includes(phrase), `First Light Arch recipe content missing: ${phrase}`);
+  assert.ok(article.includes('Separate batches: cream insert first / apricot body second'));
+  assert.ok(article.includes('Never combine lye or water amounts across the two sessions.'));
+
+  assert.equal((article.match(new RegExp(`data-testid="link-amazon-formula-${post.slug}-\\d+"`, 'g')) ?? []).length, post.recipeDetails.formula.length);
+  assert.equal((article.match(/data-testid="link-amazon-article-shopping"/g) ?? []).length, 1);
+  assert.ok(article.includes('Find what you need at Amazon'));
+  assert.ok(article.includes('As an Amazon Associate I earn from qualifying purchases.'));
+  assert.ok(article.includes('Affiliate link'));
+  for (const specialLink of [
+    'https://link.amazon/B05XVs4dh',
+    'https://link.amazon/B0dSC1T4M',
+    'https://link.amazon/B0ftBOaqY',
+    'https://link.amazon/B0auKg6My',
+    'https://link.amazon/B0evx9jDG',
+    'https://link.amazon/B03TSUJhI',
+    'https://link.amazon/B0cE7Qk6r',
+    'https://link.amazon/B0a6mpTMx',
+  ]) assert.ok(article.includes(`href="${specialLink}"`), `Missing supplied Amazon Special Link: ${specialLink}`);
+
+  const schema = JSON.parse(article.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+  assert.ok(schema['@graph'].some(entity =>
+    entity['@type'] === 'Article'
+    && entity.headline === post.title
+    && entity.articleSection === 'SoapSpice 2027 Recipes'
+    && entity.image === seo.image
+  ));
+  const images = [
+    post.image,
+    ...post.body.flatMap(section => [
+      ...(section.images ?? []),
+      ...(section.steps ?? []).flatMap(step => typeof step === 'string' ? [] : step.images ?? []),
+    ]),
+  ];
+  assert.equal(images.length, 7, 'the cover and all six unique instructional PDF images should be used');
+  assert.equal(new Set(images.map(image => image.src)).size, 7, 'each extracted PDF image should be used once');
   for (const image of images) {
     assert.ok(article.includes(`src="${image.src}"`), `Image should appear in the rendered recipe: ${image.src}`);
     const localImage = await readFile(new URL(`.${image.src}`, output));
