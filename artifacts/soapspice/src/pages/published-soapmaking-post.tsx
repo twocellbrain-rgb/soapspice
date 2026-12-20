@@ -133,7 +133,7 @@ function ArticleBodySection({
         <h2 id={`article-${post.slug}-section-${index + 1}-heading`}>{section.heading}</h2>
         {section.paragraphs.map((paragraph, paragraphIndex) => <p key={`${post.slug}-paragraph-${index}-${paragraphIndex}`}>{paragraph}</p>)}
         {section.table && (
-          <div className="scp-formula-table-wrap">
+          <div className="scp-formula-table-wrap scp-content-table-wrap">
             <table className="scp-formula-table scp-content-table">
               <caption>{section.table.caption}</caption>
               <thead>
@@ -144,7 +144,7 @@ function ArticleBodySection({
                   <tr key={`${post.slug}-table-row-${index}-${rowIndex}`}>
                     {row.map((cell, cellIndex) => cellIndex === 0
                       ? <th scope="row" key={`${rowIndex}-${cellIndex}`}>{cell}</th>
-                      : <td key={`${rowIndex}-${cellIndex}`}>{cell}</td>)}
+                      : <td key={`${rowIndex}-${cellIndex}`} data-label={section.table?.headers[cellIndex] ?? ''}>{cell}</td>)}
                   </tr>
                 ))}
               </tbody>
